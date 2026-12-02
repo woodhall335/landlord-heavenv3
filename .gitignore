@@ -86,4 +86,5 @@ playwright-report/**
 test-results/**
 .lighthouseci/**
 /tmp/pdfs/
+/tmp/jay-schedule/
 tmp/sales003b/screenshots-pre-final.zip
