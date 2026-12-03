@@ -245,6 +245,7 @@ export interface Section13LandlordStep {
 
 export interface Section13ProposalStep {
   proposedRentAmount: number | null;
+  startDateMode?: 'recommended' | 'custom';
   proposedStartDate?: string | null;
   serviceDate?: string | null;
   serviceMethod?: 'hand_delivered' | 'post' | 'registered_post' | 'email' | 'other' | null;

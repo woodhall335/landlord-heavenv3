@@ -190,7 +190,7 @@ export function getDashboardDocumentTitle(documentType: string): string {
     inventory_schedule: 'Inventory Schedule',
     inventory_schedule_condition: 'Inventory & Schedule of Condition',
     renters_rights_information_sheet_2026: 'Renters\' Rights Act Information Sheet 2026',
-    deposit_protection_certificate: 'Deposit Protection Certificate',
+    deposit_protection_certificate: 'Deposit Protection Record',
     tenancy_deposit_information: 'Prescribed Information Pack',
     england_keys_handover_record: 'Keys & Handover Record',
     england_utilities_handover_sheet: 'Utilities & Meter Handover Sheet',

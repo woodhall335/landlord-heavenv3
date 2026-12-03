@@ -52,6 +52,46 @@ function buildComparable(
 }
 
 describe('buildSection13MarketCalculation', () => {
+  it('uses the current weekly proposal rather than a stale saved preview', () => {
+    const state = buildState();
+    state.tenancy.currentRentFrequency = 'weekly';
+    state.tenancy.currentRentAmount = 200;
+    state.proposal.proposedRentAmount = 400;
+    state.preview = { ...state.preview!, proposedRentMonthly: 900, validationIssues: [] };
+    const calculation = buildSection13MarketCalculation(state,
+      [1200, 1250, 1300].map(amount => buildComparable(amount)), new Date('2026-05-03T10:00:00Z'));
+    expect(calculation.saferRangeGuidance).toBeTruthy();
+    expect(calculation.challengeReasonSummary).toContain('above');
+  });
+
+  it('excludes future dates, invalid dates and 181-day-old rents even when marked for use', () => {
+    const state = buildState();
+    const now = new Date('2026-05-03T10:00:00Z');
+    const dateAgo = (days: number) => new Date(Date.UTC(2026, 4, 3 - days)).toISOString().slice(0, 10);
+    const comparables = [
+      buildComparable(1200, { id: 'boundary', sourceDateValue: dateAgo(180) }),
+      ...[dateAgo(181), '2026-05-04', '2026-02-31', null].map((date, index) =>
+        buildComparable(1250 + index * 10, { id: `invalid-${index}`, sourceDateValue: date,
+          metadata: { userUsageOverride: 'used', userUsageReason: 'Landlord requested inclusion' },
+        })),
+    ];
+    const calculation = buildSection13MarketCalculation(state, comparables, now);
+    expect(calculation.usedComparables.map(item => item.id)).toEqual(['boundary']);
+    expect(calculation.marketMedian).toBe(1200);
+    expect(calculation.freshnessWindowUsed).toBe(180);
+  });
+
+  it('supports an entirely historical 91–180-day set when no recent listings exist', () => {
+    const state = buildState();
+    const calculation = buildSection13MarketCalculation(state, [0, 1, 2].map(index =>
+      buildComparable(1200 + index * 50, { id: `historical-${index}`, sourceDateValue: '2026-01-20' })
+    ), new Date('2026-05-03T10:00:00Z'));
+    expect(calculation.usedComparableCount).toBe(3);
+    expect(calculation.freshnessWindowUsed).toBe(180);
+    expect(calculation.fresh90UsedCount).toBe(0);
+    expect(calculation.evidenceStrength).not.toBe('strong');
+  });
+
   it('calculates the median only from comparables marked as used in calculation', () => {
     const state = buildState();
     const comparables = [
@@ -113,7 +153,7 @@ describe('buildSection13MarketCalculation', () => {
     ).toBe(true);
   });
 
-  it('uses older fallback evidence up to 2 years only when current evidence is thin', () => {
+  it('keeps evidence older than 180 days out of the suggested rent', () => {
     const state = buildState();
     const comparables = [
       buildComparable(1200, { addressSnippet: 'Fresh 1', sortOrder: 0, sourceDateValue: '2026-04-25' }),
@@ -127,16 +167,16 @@ describe('buildSection13MarketCalculation', () => {
       new Date('2026-05-03T10:00:00.000Z')
     );
 
-    expect(calculation.freshnessWindowUsed).toBe(730);
-    expect(calculation.usedComparableCount).toBe(3);
-    expect(calculation.evidenceStrength).toBe('moderate');
-    expect(calculation.usedComparables.some((item) => item.freshnessBand === 'older_2_year_fallback')).toBe(true);
+    expect(calculation.freshnessWindowUsed).toBe(90);
+    expect(calculation.usedComparableCount).toBe(2);
+    expect(calculation.evidenceStrength).toBe('weak');
+    expect(calculation.contextComparables.some((item) => item.freshnessBand === 'older_2_year_fallback')).toBe(true);
     expect(
       calculation.explanationText.some((line) => line.includes('up to 2 years'))
-    ).toBe(true);
+    ).toBe(false);
   });
 
-  it('applies selected justification factors to the operative market range while preserving raw values', () => {
+  it('keeps property context from inflating the operative comparable range', () => {
     const state = buildState();
     state.adjustments.justificationFactors = ['excellent_condition', 'recent_refurbishment', 'parking_or_garage'];
     const comparables = [
@@ -152,10 +192,10 @@ describe('buildSection13MarketCalculation', () => {
     );
 
     expect(calculation.rawMarketMedian).toBe(1300);
-    expect(calculation.justificationAdjustmentPercent).toBe(25);
-    expect(calculation.marketMedian).toBe(1625);
-    expect(calculation.justifiedMarketHigh).toBe(1687.5);
-    expect(calculation.explanationText.some((line) => line.includes('increase the supportable range by 25%'))).toBe(true);
+    expect(calculation.justificationAdjustmentPercent).toBe(0);
+    expect(calculation.marketMedian).toBe(1300);
+    expect(calculation.justifiedMarketHigh).toBe(1350);
+    expect(calculation.explanationText.some((line) => line.includes('increase the supportable range by'))).toBe(false);
   });
 
   it('does not show older fallback copy when the used comparables are fresh partial matches', () => {
@@ -173,7 +213,7 @@ describe('buildSection13MarketCalculation', () => {
       new Date('2026-05-03T10:00:00.000Z')
     );
 
-    expect(calculation.freshnessWindowUsed).toBe(730);
+    expect(calculation.freshnessWindowUsed).toBe(90);
     expect(calculation.usedComparables.every((item) => item.freshnessBand === 'fresh_90')).toBe(true);
     expect(calculation.explanationText.some((line) => line.includes('Older fallback comparables'))).toBe(false);
   });

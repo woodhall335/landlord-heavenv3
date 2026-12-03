@@ -256,12 +256,12 @@
     </tr>
     <tr>
       <td>Inventory</td>
-      <td>{{inventory_customer_status}}{{#if inventory_document_id}}<br>ID: {{inventory_document_id}}{{/if}}</td>
+      <td>{{#if inventory_customer_status}}{{inventory_customer_status}}{{else}}Inventory status not recorded{{/if}}{{#if inventory_document_id}}<br>ID: {{inventory_document_id}}{{/if}}</td>
       <td>&#9744; Confirmed<br>Reference: __________</td>
     </tr>
     <tr>
       <td>Deposit</td>
-      <td>{{#if deposit_taken}}Deposit recorded as taken{{else}}No deposit recorded as taken{{/if}}{{#if deposit_scheme}}<br>Scheme: {{deposit_scheme}}{{/if}}</td>
+      <td>{{#if deposit_taken}}Deposit recorded as taken{{else}}{{#if deposit_taken_recorded}}No deposit recorded as taken{{else}}Deposit position not recorded{{/if}}{{/if}}{{#if deposit_scheme}}<br>Scheme: {{deposit_scheme}}{{/if}}</td>
       <td>&#9744; Confirmed<br>&#9744; Exception recorded</td>
     </tr>
     <tr>

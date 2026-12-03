@@ -276,8 +276,8 @@ function getEnglandResidentialLettingContents(args: GetPackContentsArgs): PackIt
       items.push(
         {
           key: 'deposit_protection_certificate',
-          title: 'Deposit Protection Certificate',
-          description: 'Standalone certificate confirming the deposit protection scheme details for England.',
+          title: 'Deposit Protection Record',
+          description: 'Landlord-supplied deposit details to check against the scheme-issued confirmation.',
           category: 'Guidance',
           required: true,
         },
@@ -921,8 +921,8 @@ function getEnglandASTContents(tier: 'standard' | 'premium', hasInventoryData?: 
 
   items.push({
     key: 'deposit_protection_certificate',
-    title: 'Deposit Protection Certificate',
-    description: 'Standalone certificate confirming the tenancy deposit protection scheme details for the England tenancy pack',
+    title: 'Deposit Protection Record',
+    description: 'Landlord-supplied deposit details to check against the scheme-issued confirmation',
     category: 'Guidance',
     required: true,
   });

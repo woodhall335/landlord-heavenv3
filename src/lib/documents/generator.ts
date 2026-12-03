@@ -11,6 +11,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import puppeteerCore from 'puppeteer-core';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { supportArtworkCssVariables } from './support-artwork';
 import { formatDateUK, normalizeDatesForRender, sanitizeISODatesInHTML, validateHtmlForPdfTextLayer } from './date-normalizer';
 import { applyPreviewLockToPdfBytes } from '@/lib/previews/preview-lock-rendering';
 import {
@@ -631,7 +632,7 @@ export function loadPrintCss(): string {
 
   for (const printCssPath of possiblePaths) {
     try {
-      cachedPrintCss = stripCssComments(readFileSync(printCssPath, 'utf-8'));
+      cachedPrintCss = `${supportArtworkCssVariables()}\n${stripCssComments(readFileSync(printCssPath, 'utf-8').replace(/\r\n/g, '\n'))}`;
       debugGenerationLog('[PRINT SYSTEM] Loaded print.css from:', printCssPath);
       debugGenerationLog('[PRINT SYSTEM] CSS length:', cachedPrintCss.length, 'characters');
       return cachedPrintCss;
@@ -643,7 +644,7 @@ export function loadPrintCss(): string {
   // Use fallback CSS if file cannot be loaded from any path
   console.warn('[PRINT SYSTEM] ⚠️  Could not load print.css from any path, using fallback CSS');
   console.warn('[PRINT SYSTEM] Tried paths:', possiblePaths);
-  cachedPrintCss = stripCssComments(FALLBACK_PRINT_CSS);
+  cachedPrintCss = `${supportArtworkCssVariables()}\n${stripCssComments(FALLBACK_PRINT_CSS)}`;
   return cachedPrintCss;
 }
 
@@ -675,8 +676,7 @@ type SupportDocumentFamily =
   | 'possession';
 
 function getSupportDocumentFamily(
-  templatePath: string,
-  data: Record<string, any>
+  templatePath: string
 ): SupportDocumentFamily {
   const normalizedPath = templatePath.replace(/\\/g, '/').toLowerCase();
   const tenancySegments = [
@@ -688,9 +688,8 @@ function getSupportDocumentFamily(
   ];
 
   if (
-    normalizedPath.includes('_shared/standalone/checklist_standalone.hbs') &&
-    typeof data.england_tenancy_purpose === 'string' &&
-    data.england_tenancy_purpose.trim().length > 0
+    normalizedPath.includes('_shared/standalone/checklist_standalone.hbs') ||
+    /\/ast_[^/]*\.hbs$/.test(normalizedPath)
   ) {
     return 'tenancy';
   }
@@ -709,6 +708,8 @@ function getSupportDocumentFamily(
 
   if (
     normalizedPath.includes('/templates/eviction/') ||
+    normalizedPath.endsWith('/eviction_case_summary.hbs') ||
+    normalizedPath.endsWith('/evidence_collection_checklist.hbs') ||
     normalizedPath.includes('/templates/possession/')
   ) {
     return 'possession';
@@ -774,11 +775,11 @@ function getSupportIllustrationDataUri(name: SupportIllustrationName): string | 
     '_shared',
     'print',
     'illustrations',
-    SUPPORT_ILLUSTRATION_FILES[name],
+    SUPPORT_ILLUSTRATION_FILES[name].replace(/\.webp$/, '.jpg'),
   );
 
   try {
-    const dataUri = `data:image/webp;base64,${readFileSync(illustrationPath).toString('base64')}`;
+    const dataUri = `data:image/jpeg;base64,${readFileSync(illustrationPath).toString('base64')}`;
     supportIllustrationDataUris.set(name, dataUri);
     return dataUri;
   } catch {
@@ -809,7 +810,7 @@ function buildSupportDocumentFamilyEndIllustration(family: SupportDocumentFamily
 
   const dataUri = getSupportIllustrationDataUri(illustrationName as SupportIllustrationName);
   return dataUri
-    ? `<div class="lh-fragment-end-illustration" aria-hidden="true"><img src="${dataUri}" alt="" /></div>`
+    ? `<style>@page lh-illustrated-support{margin:0 !important;}</style><div class="lh-fragment-end-illustration" aria-hidden="true"><img src="${dataUri}" alt="" /></div>`
     : '';
 }
 
@@ -940,7 +941,7 @@ export function applyPremiumSupportDocumentTheme(
     return html;
   }
 
-  const supportDocumentFamily = getSupportDocumentFamily(templatePath, data);
+  const supportDocumentFamily = getSupportDocumentFamily(templatePath);
   const bodyClasses = ['lh-support-doc'];
   if (supportDocumentFamily !== 'default') {
     bodyClasses.push(`lh-support-doc--${supportDocumentFamily}`);
@@ -951,8 +952,17 @@ export function applyPremiumSupportDocumentTheme(
     supportDocumentFamily,
     !html.includes('class="s8-artwork"'),
   );
+  const templateName = templatePath.replace(/\\/g, '/').split('/').pop() || '';
+  const isIllustratedGuide = data.compact_support_record === true ||
+    /(?:checklist|guide|guidance|summary|service_record_notes|service_instructions|evidence_index|court_bundle_index|pack_cover|interest_calculation|deposit_protection_certificate|tenancy_deposit_information)/i.test(templateName) ||
+    /\bguid(?:e|ance)\b/i.test(String(data.title || ''));
 
   if (isFullHtmlDocument(html)) {
+    const hasFooterArtwork = /class=["'][^"']*\b(?:s8-page-watermark|s8-closing-illustration|hearing-page-watermark|lh-fragment-end-illustration)\b/i.test(html);
+    const footerArtwork = !hasFooterArtwork && isIllustratedGuide
+      ? buildSupportDocumentFamilyEndIllustration(supportDocumentFamily)
+      : '';
+    if (footerArtwork) bodyClasses.push('lh-support-doc--illustrated');
     let themedHtml = injectSupportDocumentBodyClass(html, bodyClasses);
     themedHtml = injectSupportDocumentThemeStyles(themedHtml, loadPrintCss());
 
@@ -960,17 +970,13 @@ export function applyPremiumSupportDocumentTheme(
       themedHtml = themedHtml.replace(/<body\b[^>]*>/i, matched => `${matched}\n${chrome}\n`);
     }
 
+    if (footerArtwork) themedHtml = themedHtml.replace(/<\/body>/i, `${footerArtwork}\n</body>`);
     return injectSupportIllustrationSources(themedHtml);
   }
 
   const nonFullHtmlPrintCss = loadPrintCss();
-  const visibleTextLength = html
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim().length;
-  const endArtwork = visibleTextLength <= 1400
+  const visibleTextLength = html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').trim().length;
+  const endArtwork = isIllustratedGuide || visibleTextLength <= 1400
     ? buildSupportDocumentFamilyEndIllustration(supportDocumentFamily)
     : '';
   const fragmentBodyClasses = endArtwork
@@ -1159,7 +1165,8 @@ export function loadTemplate(templatePath: string): string {
   try {
     const templateContent = readFileSync(fullPath, 'utf-8');
     debugGenerationLog(`[TEMPLATE] Loading from: ${fullPath}`);
-    return templateContent;
+    // YAML headers describe the template; they are never customer-facing content.
+    return templateContent.replace(/^\uFEFF?---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n/, '');
   } catch (error: any) {
     throw new Error(`Failed to load template ${templatePath}: ${error.message}`);
   }

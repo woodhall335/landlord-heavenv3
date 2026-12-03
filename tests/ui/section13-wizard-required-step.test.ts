@@ -7,7 +7,7 @@ const sourcePath = join(
   process.cwd(),
   'src/components/wizard/flows/Section13WizardFlow.tsx'
 );
-const source = readFileSync(sourcePath, 'utf8');
+const source = readFileSync(sourcePath, 'utf8').replace(/\r\n/g, '\n');
 
 describe('Section 13 wizard required step source contract', () => {
   it('requires the core rent increase facts before continuing from step one', () => {
@@ -17,14 +17,14 @@ describe('Section 13 wizard required step source contract', () => {
     expect(source).toContain('Boolean(state.comparablesMeta.propertyType)');
     expect(source).toContain('state.tenancy.bedrooms != null');
     expect(source).toContain('state.tenancy.currentRentAmount != null');
-    expect(source).toContain('state.proposal.proposedRentAmount != null');
+    expect(source).toContain('Target new rent amount (optional)');
   });
 
   it('disables continue with a clear step-one completion message', () => {
     expect(source).toContain('const continueDisabled =');
     expect(source).toContain('disabled={continueDisabled}');
     expect(source).toContain(
-      'Complete the property address, town/city, postcode, property type, bedrooms, current rent, and target rent before continuing.'
+      'Complete the property address, town/city, postcode, property type, bedrooms, and current rent before continuing.'
     );
   });
 

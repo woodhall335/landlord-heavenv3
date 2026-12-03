@@ -1,5 +1,6 @@
 'use client';
 
+import { applySection13DateRecommendation } from '@/lib/section13/automation';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ReviewIllustration } from '../ReviewIllustration';
 import { useRouter } from 'next/navigation';
@@ -16,13 +17,13 @@ import {
 
 import { Button } from '@/components/ui/Button';
 import { RentJustificationBuilder } from '@/components/section13/RentJustificationBuilder';
+import { Section13FindingsPanel } from '@/components/section13/Section13FindingsPanel';
+import { buildSection13Findings } from '@/lib/section13/findings';
 import { WizardShellV3 } from '@/components/wizard/shared/WizardShellV3';
 import { useWizardStepViewTracking } from '@/components/wizard/shared/useWizardStepViewTracking';
-import { getCaseFacts } from '@/lib/wizard/facts-client';
 import { getSessionTokenHeaders } from '@/lib/session-token';
 import {
   createEmptySection13State,
-  getSection13StateFromFacts,
   normalizeSection13State,
 } from '@/lib/section13/facts';
 import {
@@ -32,7 +33,6 @@ import {
   getWeeklyEquivalent,
 } from '@/lib/section13/rules';
 import {
-  getConditionScenario,
   SECTION13_CONDITION_SCENARIOS,
   type Section13RentJustificationResult,
 } from '@/lib/section13/rent-justification';
@@ -138,13 +138,13 @@ const STEP_CONFIG: Array<{
     id: 'tenancy',
     label: 'Property',
     title: 'Property and rent basics',
-    description: 'Start with the property, postcode, bedroom count, current rent, and target rent so the market evidence can appear straight away.',
+    description: 'Start with the property, postcode, bedroom count, current rent. Choose a target now or check local listings first.',
   },
   {
     id: 'comparables',
     label: 'Market evidence',
-    title: 'Comparable listings and adjustments',
-    description: 'Pull local listings, review the thumbnails, edit the evidence, and adjust the comparables in one place.',
+    title: 'Check the market and choose your rent',
+    description: 'We check available listings and write the rent explanation for you. Review the evidence, then choose your rent.',
   },
   {
     id: 'proposal',
@@ -157,12 +157,6 @@ const STEP_CONFIG: Array<{
     label: 'Landlord',
     title: 'Landlord and agent details',
     description: 'Add the landlord contact details and any agent serving the notice.',
-  },
-  {
-    id: 'charges',
-    label: 'Charges',
-    title: 'Charges included in rent',
-    description: 'List only the charges included in the rent, not the ones the tenant pays separately.',
   },
   {
     id: 'preview_checkout',
@@ -387,10 +381,8 @@ function getStepCompleteState(
           Boolean(state.tenancy.propertyTownCity) &&
           Boolean(state.tenancy.postcodeRaw) &&
           Boolean(state.comparablesMeta.propertyType) &&
-          Boolean(state.comparablesMeta.propertySubtype || state.comparablesMeta.propertyType === 'other') &&
           state.tenancy.bedrooms != null &&
-          state.tenancy.currentRentAmount != null &&
-          state.proposal.proposedRentAmount != null,
+          state.tenancy.currentRentAmount != null,
         hasIssue: false,
       };
     case 'landlord':
@@ -539,26 +531,34 @@ export function Section13WizardFlow({
 
   const hasHydratedRef = useRef(false);
   const pendingSaveRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
   const saveResetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autoScrapeKeyRef = useRef<string | null>(null);
   const hasTrackedReviewRef = useRef(false);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
 
+  const automatedState = useMemo(() => applySection13DateRecommendation(state), [state]);
   const localPreview = useMemo(
-    () => computeSection13Preview(state, comparables),
-    [comparables, state]
+    () => computeSection13Preview(automatedState, comparables),
+    [comparables, automatedState]
   );
 
   const effectiveState = useMemo(
     () => ({
-      ...state,
+      ...automatedState,
       preview: localPreview,
     }),
-    [localPreview, state]
+    [localPreview, automatedState]
   );
 
   const displayedScrapeMessage =
     scrapeMessage || effectiveState.comparablesMeta.lastScrapeSummary || null;
+  const findings = useMemo(() => buildSection13Findings(automatedState, comparables, localPreview), [automatedState, comparables, localPreview]);
+  const renderFindings = (marketOnly = false) => <Section13FindingsPanel findings={findings} marketOnly={marketOnly}
+    onReview={(step) => setCurrentStepIndex(STEP_CONFIG.findIndex(item => item.id === step))}
+    onUseMedian={findings.suggestedRentAmount != null ? () => updateState(prev => ({
+      ...prev, proposal: { ...prev.proposal, proposedRentAmount: findings.suggestedRentAmount },
+    })) : undefined} />;
   const marketCalculation = effectiveState.preview?.marketCalculation || null;
   const comparableAssessmentMap = useMemo(() => {
     const map = new Map<string, Section13ComparableAssessment>();
@@ -627,30 +627,44 @@ export function Section13WizardFlow({
     async function hydrate() {
       setLoading(true);
 
+      try {
+      let localData: { state?: Section13State; comparables?: Section13Comparable[] } | null = null;
+      try {
       const localDraft =
         typeof window !== 'undefined'
           ? window.localStorage.getItem(getLocalStorageKey(caseId))
           : null;
-      const localData = localDraft ? JSON.parse(localDraft) : null;
-      const facts = await getCaseFacts(caseId);
-      const serverState = getSection13StateFromFacts(facts, product);
+      localData = localDraft ? JSON.parse(localDraft) : null;
+      } catch { /* A damaged or unavailable browser cache must not prevent server recovery. */ }
+      const response = await fetch('/api/section13/recalculate', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...getSessionTokenHeaders() },
+        body: JSON.stringify({ caseId, persist: false }),
+      });
+      if (!response.ok) throw new Error('Could not load your saved case. Reload before making changes.');
+      const serverData = await response.json();
+      const serverState = normalizeSection13State(serverData.state);
 
       if (cancelled) return;
 
-      setState(
-        normalizeSection13State(
-          localData?.state ? { ...serverState, ...localData.state } : serverState
-        )
+      const restoredState = normalizeSection13State(
+        localData?.state ? { ...serverState, ...localData.state } : serverState
       );
-      setComparables(Array.isArray(localData?.comparables) ? localData.comparables : []);
+      setState({ ...restoredState, proposal: { ...restoredState.proposal,
+        startDateMode: restoredState.proposal.startDateMode ||
+          (restoredState.proposal.proposedStartDate ? 'custom' : 'recommended'),
+      } });
+      setComparables(Array.isArray(localData?.comparables) ? localData.comparables : serverData.comparables || []);
 
-      const orderResponse = await fetch(`/api/orders/status?case_id=${caseId}`);
-      if (orderResponse.ok) {
-        setOrderStatus(await orderResponse.json());
-      }
+      void fetch(`/api/orders/status?case_id=${caseId}`).then(async orderResponse => {
+        if (orderResponse.ok && !cancelled) setOrderStatus(await orderResponse.json());
+      }).catch(() => {});
 
       hasHydratedRef.current = true;
-      setLoading(false);
+      } catch (error: any) {
+        if (!cancelled) setSaveError(error?.message || 'Could not restore your saved case.');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     }
 
     void hydrate();
@@ -661,11 +675,12 @@ export function Section13WizardFlow({
   }, [caseId, product]);
 
   async function persistDraft(options?: { awaitingPayment?: boolean }) {
+    if (!hasHydratedRef.current) return false;
     setSaving(true);
     setSaveState('saving');
     setSaveError(null);
 
-    try {
+    const save = saveQueueRef.current.catch(() => {}).then(async () => {
       const response = await fetch('/api/section13/save-step', {
         method: 'POST',
         headers: {
@@ -685,14 +700,20 @@ export function Section13WizardFlow({
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || 'Draft save failed');
       }
+    });
+    saveQueueRef.current = save;
+    try {
+      await save;
       setSaveState('saved');
       if (saveResetTimeoutRef.current) {
         clearTimeout(saveResetTimeoutRef.current);
       }
       saveResetTimeoutRef.current = setTimeout(() => setSaveState('idle'), 1600);
+      return true;
     } catch (error: any) {
       setSaveError(error?.message || 'Draft save failed');
       setSaveState('idle');
+      return false;
     } finally {
       setSaving(false);
     }
@@ -702,10 +723,12 @@ export function Section13WizardFlow({
     if (!hasHydratedRef.current) return;
 
     if (typeof window !== 'undefined') {
+      try {
       window.localStorage.setItem(
         getLocalStorageKey(caseId),
         JSON.stringify({ state: effectiveState, comparables })
       );
+      } catch { /* Server autosave remains available if local storage is blocked. */ }
     }
 
     setSaveState('saving');
@@ -739,8 +762,18 @@ export function Section13WizardFlow({
     setCheckoutError(null);
 
     try {
+      const missingStep = (['tenancy', 'proposal', 'landlord'] as const).find(
+        step => !getStepCompleteState(step, effectiveState, comparables).complete
+      );
+      if (missingStep || localPreview.validationIssues.length) {
+        setCurrentStepIndex(STEP_CONFIG.findIndex(step => step.id === (missingStep || 'proposal')));
+        throw new Error('Complete the missing details and correct the flagged notice dates before document preview.');
+      }
       trackCurrentStepComplete();
-      await persistDraft({ awaitingPayment: true });
+      if (pendingSaveRef.current) clearTimeout(pendingSaveRef.current);
+      if (!await persistDraft({ awaitingPayment: true })) {
+        throw new Error('Your latest changes could not be saved. Please retry before continuing.');
+      }
       const params = new URLSearchParams({
         product: effectiveState.selectedPlan,
         jurisdiction: jurisdiction,
@@ -1047,7 +1080,7 @@ export function Section13WizardFlow({
     const bedrooms = effectiveState.comparablesMeta.bedrooms ?? effectiveState.tenancy.bedrooms;
     const propertyType = effectiveState.comparablesMeta.propertyType || null;
     const propertySubtype = effectiveState.comparablesMeta.propertySubtype || null;
-    if (!postcode || !bedrooms) {
+    if (!postcode || bedrooms == null) {
       setSaveError('Enter the property postcode and bedroom count before checking local listings.');
       return;
     }
@@ -1175,12 +1208,13 @@ export function Section13WizardFlow({
   const mustCompleteCurrentStep =
     currentStep.id === 'tenancy' || currentStep.id === 'proposal' || currentStep.id === 'landlord';
   const continueDisabled =
+    !hasHydratedRef.current ||
     currentStepIndex === STEP_CONFIG.length - 1 ||
     (mustCompleteCurrentStep && !currentStepState.complete) ||
     checkoutLoading;
   const continueDisabledReason =
     currentStep.id === 'tenancy'
-      ? 'Complete the property address, town/city, postcode, property type, subtype, bedrooms, current rent, and target rent before continuing.'
+      ? 'Complete the property address, town/city, postcode, property type, bedrooms, and current rent before continuing.'
       : currentStep.id === 'proposal'
         ? 'Complete the tenant, tenancy date, service date, proposed start date, and service method before continuing.'
         : currentStep.id === 'landlord'
@@ -1253,7 +1287,7 @@ export function Section13WizardFlow({
     const bedrooms = effectiveState.comparablesMeta.bedrooms ?? effectiveState.tenancy.bedrooms;
     const propertyType = effectiveState.comparablesMeta.propertyType || '';
     const propertySubtype = effectiveState.comparablesMeta.propertySubtype || '';
-    if (!postcode || !bedrooms) return;
+    if (!postcode || bedrooms == null) return;
 
     const scrapeKey = `${postcode.trim().toUpperCase()}|${bedrooms}|${propertyType}|${propertySubtype}`;
     if (autoScrapeKeyRef.current === scrapeKey) return;
@@ -1371,7 +1405,7 @@ export function Section13WizardFlow({
                   value={effectiveState.comparablesMeta.propertyType || ''}
                   onChange={(event) => {
                     const nextPropertyType = event.target.value || null;
-                    const firstSubtype = getPropertySubtypeOptions(nextPropertyType)[0]?.value || null;
+                    const firstSubtype = null;
                     updateState((prev) => ({
                       ...prev,
                       comparablesMeta: {
@@ -1391,9 +1425,9 @@ export function Section13WizardFlow({
                 </select>
               </label>
               <label className="block space-y-2">
-                <span className="text-sm font-semibold text-[#27134a]">Property subtype</span>
+                <span className="text-sm font-semibold text-[#27134a]">Property subtype (optional)</span>
                 <select
-                  required={effectiveState.comparablesMeta.propertyType !== 'other'}
+
                   value={effectiveState.comparablesMeta.propertySubtype || ''}
                   onChange={(event) =>
                     updateState((prev) => ({
@@ -1451,12 +1485,13 @@ export function Section13WizardFlow({
                   <option value="monthly">Monthly</option>
                 </select>
               </label>
-              {renderTextInput('Target new rent amount', effectiveState.proposal.proposedRentAmount, (value) =>
+              {renderTextInput('Target new rent amount (optional)', effectiveState.proposal.proposedRentAmount, (value) =>
                 updateState((prev) => ({
                   ...prev,
                   proposal: { ...prev.proposal, proposedRentAmount: value ? Number(value) : null },
                 }))
-              , { type: 'number', step: '0.01', required: true })}
+              , { type: 'number', step: '0.01', required: false })}
+              <p className="text-sm text-gray-600">Not sure yet? Leave the target blank and choose after checking local listings.</p>
             </div>
           </div>
         );
@@ -1509,8 +1544,8 @@ export function Section13WizardFlow({
               )}
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
-              <h3 className="text-sm font-semibold text-gray-900">Agent details (optional)</h3>
+            <details className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
+              <summary className="cursor-pointer text-sm font-semibold text-gray-900">Add an agent (optional)</summary>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 {renderTextInput('Agent name', effectiveState.landlord.agentName, (value) =>
                   updateState((prev) => ({
@@ -1555,13 +1590,69 @@ export function Section13WizardFlow({
                   }))
                 )}
               </div>
-            </div>
+            </details>
+            <details className="rounded-xl border border-gray-200 p-4" open={effectiveState.includedCharges.some(charge => charge.included)}>
+              <summary className="cursor-pointer text-sm font-semibold">Bills or charges included in the rent (if any)</summary>
+              <div className="space-y-4">
+            <p className="text-sm text-gray-600">If the tenant pays all bills separately, leave these unchecked and continue.</p>
+            {effectiveState.includedCharges.map((charge) => (
+              <div key={charge.key} className="rounded-2xl border border-gray-200 p-4">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-semibold text-gray-900">{charge.label}</p>
+                    <p className="text-xs text-gray-600">Only include this if it is included within the rent.</p>
+                  </div>
+                  <label className="flex items-center gap-2 text-sm font-medium text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={charge.included}
+                      onChange={(event) =>
+                        updateState((prev) => ({
+                          ...prev,
+                          includedCharges: prev.includedCharges.map((item) =>
+                            item.key === charge.key
+                              ? { ...item, included: event.target.checked }
+                              : item
+                          ),
+                        }))
+                      }
+                    />
+                    Included
+                  </label>
+                </div>
+                {charge.included ? <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  {renderTextInput('Current charge', charge.currentAmount, (value) =>
+                    updateState((prev) => ({
+                      ...prev,
+                      includedCharges: prev.includedCharges.map((item) =>
+                        item.key === charge.key
+                          ? { ...item, currentAmount: value ? Number(value) : null }
+                          : item
+                      ),
+                    }))
+                  , { type: 'number', step: '0.01' })}
+                  {renderTextInput('Proposed charge', charge.proposedAmount, (value) =>
+                    updateState((prev) => ({
+                      ...prev,
+                      includedCharges: prev.includedCharges.map((item) =>
+                        item.key === charge.key
+                          ? { ...item, proposedAmount: value ? Number(value) : null }
+                          : item
+                      ),
+                    }))
+                  , { type: 'number', step: '0.01' })}
+                </div> : null}
+              </div>
+            ))}
+          </div>
+            </details>
           </div>
         );
 
       case 'proposal':
         return (
           <div className="space-y-5">
+            {renderTextInput('New rent amount', effectiveState.proposal.proposedRentAmount, value => updateState(prev => ({ ...prev, proposal: { ...prev.proposal, proposedRentAmount: value ? Number(value) : null } })), { type: 'number', step: '0.01', required: true })}
             <div className="rounded-[1.5rem] border border-violet-200 bg-violet-50 p-5">
               <div className="flex flex-wrap gap-2">
                 {['Form 4A', 'Service record', 'Justification report'].map((item) => (
@@ -1650,24 +1741,44 @@ export function Section13WizardFlow({
                   tenancy: { ...prev.tenancy, lastRentIncreaseDate: value || null },
                 }))
               , { type: 'date' })}
+              <details className="rounded-xl border border-gray-200 p-3 md:col-span-2">
+                <summary className="cursor-pointer text-sm font-semibold text-gray-800">Earlier rent-increase history (if relevant)</summary>
+                <p className="mt-2 text-sm text-gray-600">If rent has never increased, leave this blank. For a history of annual increases, enter the first increase after 11 February 2003 so we can check the 52/53-week rule.</p>
               {renderTextInput('First increase after 11 February 2003', effectiveState.tenancy.firstIncreaseAfter2003Date, (value) =>
                 updateState((prev) => ({
                   ...prev,
                   tenancy: { ...prev.tenancy, firstIncreaseAfter2003Date: value || null },
                 }))
               , { type: 'date' })}
+              </details>
               {renderTextInput('Proposed service date', effectiveState.proposal.serviceDate, (value) =>
                 updateState((prev) => ({
                   ...prev,
                   proposal: { ...prev.proposal, serviceDate: value || null },
                 }))
               , { type: 'date' })}
-              {renderTextInput('Proposed start date', effectiveState.proposal.proposedStartDate, (value) =>
+              <label className="block space-y-2">
+                <span className="text-sm font-semibold text-[#27134a]">Rent increase start date</span>
+                <select aria-label="Start date choice" className="w-full rounded-2xl border border-violet-200 px-4 py-3 text-sm"
+                  value={effectiveState.proposal.startDateMode || 'custom'}
+                  onChange={event => updateState(prev => ({ ...prev, proposal: { ...prev.proposal,
+                    proposedStartDate: effectiveState.proposal.proposedStartDate,
+                    startDateMode: event.target.value as 'recommended' | 'custom',
+                  } }))}>
+                  <option value="recommended">Recommend the earliest valid date</option>
+                  <option value="custom">Choose my own date</option>
+                </select>
+                <p className="text-sm text-gray-600">The recommendation updates from your service date and tenancy history. Allow for delivery when choosing the service date.</p>
+                {effectiveState.proposal.startDateMode === 'recommended' ? <p className="text-sm font-semibold text-violet-900">
+                  {effectiveState.proposal.proposedStartDate ? formatDateLabel(effectiveState.proposal.proposedStartDate) : 'Complete the service date and tenancy history to calculate a date.'}
+                </p> : null}
+              </label>
+              {effectiveState.proposal.startDateMode !== 'recommended' ? renderTextInput('Proposed start date', effectiveState.proposal.proposedStartDate, (value) =>
                 updateState((prev) => ({
                   ...prev,
                   proposal: { ...prev.proposal, proposedStartDate: value || null },
                 }))
-              , { type: 'date' })}
+              , { type: 'date' }) : null}
               <label className="block space-y-2">
                 <span className="text-sm font-semibold text-[#27134a]">Service method</span>
                 <select
@@ -1733,6 +1844,7 @@ export function Section13WizardFlow({
                           ...prev,
                           proposal: {
                             ...prev.proposal,
+                            startDateMode: 'recommended',
                             proposedStartDate: effectiveState.preview?.earliestValidStartDate || null,
                           },
                         }))
@@ -1877,61 +1989,6 @@ export function Section13WizardFlow({
           </div>
         );
 
-      case 'charges':
-        return (
-          <div className="space-y-4">
-            {effectiveState.includedCharges.map((charge) => (
-              <div key={charge.key} className="rounded-2xl border border-gray-200 p-4">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-semibold text-gray-900">{charge.label}</p>
-                    <p className="text-xs text-gray-600">Only include this if it is included within the rent.</p>
-                  </div>
-                  <label className="flex items-center gap-2 text-sm font-medium text-gray-800">
-                    <input
-                      type="checkbox"
-                      checked={charge.included}
-                      onChange={(event) =>
-                        updateState((prev) => ({
-                          ...prev,
-                          includedCharges: prev.includedCharges.map((item) =>
-                            item.key === charge.key
-                              ? { ...item, included: event.target.checked }
-                              : item
-                          ),
-                        }))
-                      }
-                    />
-                    Included
-                  </label>
-                </div>
-                <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  {renderTextInput('Current charge', charge.currentAmount, (value) =>
-                    updateState((prev) => ({
-                      ...prev,
-                      includedCharges: prev.includedCharges.map((item) =>
-                        item.key === charge.key
-                          ? { ...item, currentAmount: value ? Number(value) : null }
-                          : item
-                      ),
-                    }))
-                  , { type: 'number', step: '0.01' })}
-                  {renderTextInput('Proposed charge', charge.proposedAmount, (value) =>
-                    updateState((prev) => ({
-                      ...prev,
-                      includedCharges: prev.includedCharges.map((item) =>
-                        item.key === charge.key
-                          ? { ...item, proposedAmount: value ? Number(value) : null }
-                          : item
-                      ),
-                    }))
-                  , { type: 'number', step: '0.01' })}
-                </div>
-              </div>
-            ))}
-          </div>
-        );
-
       case 'comparables': {
         const comparableRows = comparables.map((comparable, index) => ({
           comparable,
@@ -1971,6 +2028,7 @@ export function Section13WizardFlow({
 
         return (
           <div className="space-y-6">
+            {renderFindings(true)}
             <div className={`rounded-[1.5rem] border p-5 ${marketVerdict.panelClassName}`}>
               <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div className="max-w-3xl">
@@ -2015,7 +2073,7 @@ export function Section13WizardFlow({
                       {marketSearchBedrooms != null ? `${marketSearchBedrooms} bedrooms` : 'Bedroom count missing'}
                     </span>
                     <span className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-900">
-                      Target rent {formatMoney(effectiveState.proposal.proposedRentAmount)}
+                      {effectiveState.proposal.proposedRentAmount == null ? 'Target rent: choose after the market check' : `Target rent ${formatMoney(effectiveState.proposal.proposedRentAmount)}`}
                     </span>
                   </div>
                 </div>
@@ -2068,9 +2126,11 @@ export function Section13WizardFlow({
               ) : null}
 
               <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                Stronger with 5+ live comparable listings. We now split the evidence into used, context-only, and excluded listings so you can see exactly which rents drive the median.
+                We favour listings dated within 90 days. When recent matches are limited, dated listings up to 180 days old can help. This is our evidence policy, not a legal guarantee. Asking rents are not confirmed achieved rents.
               </div>
 
+              <details className="mt-4 rounded-xl border border-gray-200 p-4">
+                <summary className="cursor-pointer text-sm font-semibold text-gray-900">How the listings were selected and calculated</summary>
               {marketCalculation ? (
                 <div className="mt-4 grid gap-3 md:grid-cols-3">
                   <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
@@ -2105,110 +2165,24 @@ export function Section13WizardFlow({
                   </ul>
                 </div>
               ) : null}
+              </details>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-4">
-              {(() => {
-                const conditionScenario = getConditionScenario(
-                  effectiveState.adjustments.conditionScenario || 'average'
-                );
-                const conditionIndex = Math.max(
-                  0,
-                  SECTION13_CONDITION_SCENARIOS.findIndex((item) => item.value === conditionScenario.value)
-                );
-                const adjustedLow =
-                  effectiveState.preview?.rawLowerQuartile == null
-                    ? null
-                    : Math.round(effectiveState.preview.rawLowerQuartile * conditionScenario.factor);
-                const adjustedMedian =
-                  effectiveState.preview?.rawMedian == null
-                    ? null
-                    : Math.round(effectiveState.preview.rawMedian * conditionScenario.factor);
-                const adjustedHigh =
-                  effectiveState.preview?.rawUpperQuartile == null
-                    ? null
-                    : Math.round(effectiveState.preview.rawUpperQuartile * conditionScenario.factor);
-                const scenarioRisk =
-                  effectiveState.preview?.evidenceBand === 'weak' ||
-                  conditionScenario.value === 'below_average' ||
-                  (effectiveState.preview?.proposedRentMonthly != null &&
-                    adjustedHigh != null &&
-                    effectiveState.preview.proposedRentMonthly > adjustedHigh)
-                    ? 'High'
-                    : effectiveState.preview?.proposedRentMonthly != null &&
-                        adjustedMedian != null &&
-                        effectiveState.preview.proposedRentMonthly > adjustedMedian * 0.98
-                      ? 'Moderate'
-                      : 'Low';
+            <details className="rounded-2xl border border-gray-200 bg-white p-4">
+              <summary className="cursor-pointer text-sm font-semibold text-gray-900">Record property condition (optional)</summary>
+              <p className="mt-3 text-sm leading-6 text-gray-600">Choose the current condition and keep dated photographs or inspection evidence. We do not add a percentage premium for selecting a better condition.</p>
+              <label className="mt-3 block text-sm font-semibold text-gray-800">Current property condition
+                <select value={effectiveState.adjustments.conditionScenario || 'average'}
+                  onChange={event => updateState(prev => ({ ...prev, adjustments: { ...prev.adjustments,
+                    conditionScenario: event.target.value as Section13State['adjustments']['conditionScenario'] } }))}
+                  className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-3 font-normal">
+                  {SECTION13_CONDITION_SCENARIOS.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
+                </select>
+              </label>
+            </details>
 
-                return (
-                  <div>
-                    <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                      <div>
-                        <p className="text-xl font-semibold text-gray-950">Condition scenario</p>
-                        <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-700">
-                          Move the slider to see a condition-only illustration from the raw comparable range. This does not include selected justification factors or overwrite the official market-risk result.
-                        </p>
-                      </div>
-                      <span className="inline-flex w-fit rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-violet-700">
-                        Interactive
-                      </span>
-                    </div>
-                    <div className="mt-5">
-                      <div className="flex items-center justify-between gap-4 text-sm font-semibold text-gray-700">
-                        <span>Below average</span>
-                        <span>Excellent</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={0}
-                        max={SECTION13_CONDITION_SCENARIOS.length - 1}
-                        step={1}
-                        value={conditionIndex}
-                        onChange={(event) => {
-                          const nextScenario = SECTION13_CONDITION_SCENARIOS[Number(event.target.value)];
-                          updateState((prev) => ({
-                            ...prev,
-                            adjustments: {
-                              ...prev.adjustments,
-                              conditionScenario: nextScenario?.value || 'average',
-                            },
-                          }));
-                        }}
-                        className="mt-3 w-full accent-violet-700"
-                        aria-label="Property condition scenario"
-                      />
-                    </div>
-                    <div className="mt-5 grid gap-3 md:grid-cols-4">
-                      <div className="rounded-2xl bg-gray-50 p-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Condition</p>
-                        <p className="mt-2 text-lg font-semibold text-gray-950">{conditionScenario.label}</p>
-                      </div>
-                      <div className="rounded-2xl bg-gray-50 p-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Condition-only median</p>
-                        <p className="mt-2 text-lg font-semibold text-gray-950">{formatMoney(adjustedMedian)}</p>
-                      </div>
-                      <div className="rounded-2xl bg-gray-50 p-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Condition-only range</p>
-                        <p className="mt-2 text-lg font-semibold text-gray-950">
-                          {adjustedLow != null && adjustedHigh != null
-                            ? `${formatMoney(adjustedLow)} - ${formatMoney(adjustedHigh)}`
-                            : 'Unavailable'}
-                        </p>
-                      </div>
-                      <div className="rounded-2xl bg-gray-50 p-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Illustrative risk</p>
-                        <p className="mt-2 text-lg font-semibold text-gray-950">{scenarioRisk}</p>
-                      </div>
-                    </div>
-                    <p className="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm leading-6 text-gray-700">
-                      {conditionScenario.copy} Selected justification factors are assessed separately in the official adjusted range above.
-                    </p>
-                  </div>
-                );
-              })()}
-            </div>
-
+            <details className="rounded-2xl border border-gray-200 bg-white p-4">
+              <summary className="cursor-pointer text-sm font-semibold text-gray-900">Add property features and context (optional)</summary>
             <RentJustificationBuilder
               currentRent={
                 effectiveState.tenancy.currentRentAmount == null
@@ -2228,23 +2202,24 @@ export function Section13WizardFlow({
               onChange={handleJustificationChange}
               tone="wizard"
             />
+            </details>
 
             <div className="space-y-4">
               {comparables.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-gray-300 p-6 text-center text-sm text-gray-600">
-                  No local listings added yet. Start with the automatic market check, then use CSV or manual entries only if you need to refine the file.
+                  No local listings added yet. Run the market check first. You can also add a dated listing link or import your own evidence.
                 </div>
               ) : null}
 
               {effectiveState.preview?.warnings.some((warning) => warning.includes('source-backed comparables')) ? (
                 <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-                  We still need stronger live comparable evidence before the auto-written justification is fully reliable. Retry the automatic check, upload CSV results, or add a listing link manually.
+                  We need more dated comparable evidence before we can write a supported rent explanation. Retry the automatic check, upload CSV results, or add a listing link manually.
                 </div>
               ) : null}
 
               {comparables.length > 0 ? (
                 <div className="rounded-2xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-950">
-                  Review each comparable below. You can edit the rent, link, distance, image, bedrooms, and adjustment reasons directly on the listing card.
+                  Check the listing summaries below. Open a listing to verify its source or change a detail; leave adjustments unchanged unless you can explain and evidence a difference.
                 </div>
               ) : null}
 
@@ -2261,6 +2236,7 @@ export function Section13WizardFlow({
                           <div>
                             <h4 className="text-sm font-semibold text-gray-900">Comparable {index + 1}</h4>
                             <p className="mt-1 text-sm text-gray-700">{comparable.addressSnippet || 'Address not added yet'}</p>
+                            {comparable.metadata?.listingStatus === 'let_agreed' ? <p className="mt-1 text-xs text-amber-800">Let agreed · advertised rent, achieved rent unconfirmed</p> : null}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <span
@@ -2287,6 +2263,8 @@ export function Section13WizardFlow({
                           </div>
                         </div>
 
+                        <details className="mt-3 rounded-xl border border-gray-100 p-3">
+                          <summary className="cursor-pointer text-sm font-semibold text-violet-800">Review listing details and adjustments</summary>
                         <div className="mt-4 grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]">
                           <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
                             {getComparableThumbnailSource(comparable, assessment) ? (
@@ -2482,6 +2460,8 @@ export function Section13WizardFlow({
                           </div>
                         </details>
 
+                        </details>
+
                         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-gray-700">
                           <span>Monthly equivalent: {formatMoney(comparable.monthlyEquivalent)}</span>
                           <span>Adjusted: {formatMoney(comparable.adjustedMonthlyEquivalent)}</span>
@@ -2508,9 +2488,10 @@ export function Section13WizardFlow({
                 </div>
               ) : null}
 
-              <div className="rounded-2xl border border-gray-200 bg-white p-4">
+              <details className="rounded-2xl border border-gray-200 bg-white p-4">
+                <summary className="cursor-pointer text-sm font-semibold text-gray-900">Add an explanation of a property difference (optional)</summary>
                 <label className="block space-y-1">
-                  <span className="text-sm font-medium text-gray-800">Manual justification notes</span>
+                  <span className="text-sm font-medium text-gray-800">Extra context for the report</span>
                   <textarea
                     value={effectiveState.adjustments.manualJustification || ''}
                     onChange={(event) =>
@@ -2527,7 +2508,7 @@ export function Section13WizardFlow({
                     placeholder="Add property-specific context you want preserved in the report."
                   />
                 </label>
-              </div>
+              </details>
             </div>
           </div>
         );
@@ -2603,6 +2584,7 @@ export function Section13WizardFlow({
           <div className="space-y-5">
             <div className="space-y-4">
               <div><p className="text-xs font-semibold uppercase tracking-widest text-violet-800">Your rent increase file</p><h2 className="mt-2 text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.035em] text-[#291d38] sm:text-[1.9rem]">Review your rent increase</h2><p className="mt-2 text-sm leading-6 text-gray-600">Check your figures, timing and supporting information before document preview.</p></div>
+              {renderFindings()}
               <ReviewIllustration product={product} jurisdiction="england" />
             </div>
             <div className="rounded-3xl border border-violet-200 bg-[linear-gradient(180deg,#f8f3ff_0%,#ffffff_100%)] p-5">
@@ -2616,6 +2598,9 @@ export function Section13WizardFlow({
                 Recommended: {recommendedPlanTitle}
               </div>
             </div>
+            <details className="rounded-2xl border border-gray-200 bg-white p-4">
+              <summary className="cursor-pointer text-sm font-semibold text-gray-900">How we calculated these findings</summary>
+              <div className="mt-4 space-y-4">
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-2xl border border-gray-200 p-4">
                 <p className="text-sm font-semibold text-gray-900">Adjusted supportable market range</p>
@@ -2706,6 +2691,9 @@ export function Section13WizardFlow({
                 </div>
               ) : null}
             </div>
+
+              </div>
+            </details>
 
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
               The tenant can apply to the tribunal up to the day before the proposed start date. The tribunal can set a lower rent, but not higher than the rent you propose.

@@ -38,10 +38,10 @@ export const TENANCY_PACK_PRODUCT_KEYS: LivePackProductKey[] = [
   'england_lodger_agreement',
 ];
 
-export const REQUIRED_TENANCY_DOCUMENT_TYPES: Record<
+export const REQUIRED_TENANCY_DOCUMENT_TYPES: Partial<Record<
   typeof TENANCY_PACK_PRODUCT_KEYS[number],
   string[]
-> = {
+>> = {
   england_standard_tenancy_agreement: [
     'england_standard_tenancy_agreement',
     'pre_tenancy_checklist_england',

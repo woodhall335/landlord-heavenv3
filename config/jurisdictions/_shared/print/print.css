@@ -1483,7 +1483,7 @@ body.lh-support-doc.lh-s8-premium.lh-s8-one-page .note-box:last-child {
 
 @page lh-illustrated-support {
   size: A4;
-  margin: 0;
+  margin: 0 !important;
 }
 
 body.lh-support-doc.lh-s8-premium,
@@ -1751,3 +1751,85 @@ th {
 /* ============================================================================
    END OF PRINT DESIGN SYSTEM
    ============================================================================ */
+
+/* Supporting document pagination: artwork must not consume a separate sheet. */
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark {position:fixed;bottom:10mm;left:0;margin:0;width:100%;height:30mm;pointer-events:none;z-index:-1;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em 1.2em;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .step-card {padding:.55em 0;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .step-card:last-child:nth-child(odd) {grid-column:1 / -1;}
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .items {grid-template-columns:repeat(2,minmax(0,1fr));}
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .item {break-inside:avoid;}
+body.lh-support-doc.lh-compact-support-record .signature-card {min-height:62pt;}
+body.lh-support-doc.lh-compact-support-record .signature-line {margin-top:12pt;height:10pt;}
+body.lh-support-doc.lh-compact-support-record .execution {margin-top:10pt;}
+body.lh-support-doc.lh-compact-support-record .footer {margin-top:8pt;}
+body.lh-support-doc.lh-compact-support-record .clause {break-inside:auto;page-break-inside:auto;}
+body.lh-support-doc.lh-compact-support-record .section-title {break-after:avoid;}
+/* Print assets already contain the pale wash: avoid Chromium rasterising CSS filters at print DPI. */
+.lh-fragment-end-illustration img,
+body.lh-support-doc.lh-s8-premium .s8-page-watermark img,
+body.lh-support-doc .s8-closing-illustration img,
+body.lh-support-doc .hearing-page-watermark img {opacity:var(--lh-footer-art-opacity,.55) !important;filter:none !important;}
+body.lh-support-doc h1,
+body.lh-support-doc h2,
+body.lh-support-doc h3 {font-family:Arial,"Helvetica Neue",Helvetica,sans-serif !important;}
+
+body.lh-support-doc.lh-compact-support-record .cover {padding:10pt;margin-bottom:10pt;}
+body.lh-support-doc.lh-compact-support-record .cover-meta td {padding:4pt 6pt;}
+body.lh-support-doc.lh-compact-support-record .cover-subtitle {margin-bottom:5pt;}
+body.lh-support-doc.lh-compact-support-record .cover-topline {display:none;}
+body.lh-support-doc.lh-compact-support-record .detail-table td {padding:4pt 6pt;}
+body.lh-support-doc.lh-compact-support-record .detail-table .label {width:32%;}
+body.lh-support-doc.lh-compact-support-record .cover-intro {margin-top:8pt;padding:6pt 9pt;}
+body.lh-support-doc.lh-compact-support-record .section-title {margin:9pt 0 6pt;}
+body.lh-support-doc.lh-case-summary td {padding:4px 6px;font-size:9.7pt;}
+body.lh-support-doc.lh-case-summary h1 {font-size:18pt;margin:8px 0;}
+
+/* Decorative artwork follows one bottom-of-page treatment in every print route. */
+body.lh-support-doc.lh-support-doc--illustrated {
+  page:lh-illustrated-support;padding:19mm 19mm 25.4mm;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+body.lh-support-doc.lh-support-doc--money-claim.lh-support-doc--illustrated-fragment {
+  padding:15mm;
+}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .s8-page-watermark,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity .s8-page-watermark,
+body.lh-support-doc.lh-s8-premium .s8-closing-illustration,
+body.lh-support-doc.lh-support-doc--illustrated .lh-fragment-end-illustration,
+body.lh-support-doc.lh-support-doc--illustrated-fragment .lh-fragment-end-illustration,
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark {
+  position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:var(--lh-footer-art-height,100mm);
+  min-height:0;margin:0;overflow:hidden;pointer-events:none;z-index:-1;
+}
+body.lh-support-doc.lh-s8-premium .s8-page-watermark img,
+body.lh-support-doc.lh-s8-premium .s8-closing-illustration img,
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .s8-closing-illustration img,
+body.lh-support-doc .lh-fragment-end-illustration img,
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark img {
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;transform:none;
+  opacity:var(--lh-footer-art-opacity,.55) !important;filter:none !important;
+}
+body.lh-support-doc .s8-page-watermark::after,
+body.lh-support-doc .s8-closing-illustration::after,
+body.lh-support-doc .lh-fragment-end-illustration::after,
+body.lh-support-doc .hearing-page-watermark::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,#fff 0%,transparent var(--lh-footer-art-fade-end,42%),transparent 100%);
+}
+/* Keep short-guide closing guidance near the foot of the page, over the faint artwork. */
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity {
+  display:flex;flex-direction:column;box-sizing:border-box;min-height:296mm;
+}
+body.lh-support-doc.lh-s8-next-guide > :not(.s8-page-watermark),
+body.lh-support-doc.lh-s8-service-continuity > :not(.s8-page-watermark) {flex-shrink:0;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide > .s8-page-watermark,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity > .s8-page-watermark {
+  position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;
+  height:var(--lh-short-guide-art-height,150mm);min-height:0;margin:0;z-index:-1;
+}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide > .handoff-box,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity > .note-box:last-child {
+  position:relative;z-index:1;margin-top:auto;background:transparent !important;
+}

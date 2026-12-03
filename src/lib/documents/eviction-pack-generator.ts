@@ -1062,8 +1062,8 @@ function buildPackTitle(stage: EnglandSection8PackStage): string {
 
 function buildPackStrapline(stage: EnglandSection8PackStage): string {
   return stage === 'stage1'
-    ? 'Built to hold up if challenged'
-    : 'Carry the case into court without breaking the file';
+    ? 'Notice, service and evidence checklist'
+    : 'Prepare the claim and supporting evidence';
 }
 
 function buildPackSupportingLine(
@@ -1072,16 +1072,12 @@ function buildPackSupportingLine(
 ): string {
   const evidenceFocus = supportProfile?.evidenceFocusLabel || 'evidence for each ground';
   return stage === 'stage1'
-    ? `This pack aligns the notice, service, and ${evidenceFocus} so your case does not fall apart on technical errors.`
-    : `This pack builds a possession claim using the selected grounds and ${evidenceFocus} without breaking on inconsistency.`;
+    ? `This pack aligns the notice, service, and ${evidenceFocus} for your review before service.`
+    : `This pack builds a possession claim using the selected grounds and ${evidenceFocus} for your review before issue.`;
 }
 
-function buildPackRiskLine(supportProfile?: EnglandGroundSupportProfile): string {
-  if (supportProfile?.hasArrearsGrounds) {
-    return 'Most possession cases fail on notice, service, evidence, or consistency errors. Keep the arrears evidence and evidence for each ground aligned as the case moves forward.';
-  }
-
-  return 'Most possession cases fail on notice, service, evidence, or consistency errors. Keep the evidence for each ground aligned as the case moves forward.';
+function buildPackRiskLine(_supportProfile?: EnglandGroundSupportProfile): string {
+  return 'Check the supporting records, dates and service evidence before relying on this pack. Automatic checks do not verify the underlying evidence.';
 }
 
 function buildPackStatusLabel(
@@ -1096,13 +1092,13 @@ function buildPackStatusLabel(
   const hasRisk = items.some((item) => item.severity === 'risk');
   if (hasRisk) {
     return stage === 'stage1'
-      ? 'SERVE WITH RISKS - CHECK BEFORE SERVICE'
-      : 'PREPARE WITH RISKS - REVIEW BEFORE ISSUE';
+      ? 'REVIEW RISKS BEFORE SERVICE'
+      : 'REVIEW RISKS BEFORE ISSUE';
   }
 
   return stage === 'stage1'
-    ? 'READY TO SERVE - NOTICE FILE ALIGNED'
-    : 'READY FOR COURT - CLAIM FILE ALIGNED';
+    ? 'CHECKS COMPLETE - VERIFY BEFORE SERVICE'
+    : 'CHECKS COMPLETE - VERIFY BEFORE ISSUE';
 }
 
 function buildPackOutcomeBullets(
@@ -1113,14 +1109,14 @@ function buildPackOutcomeBullets(
 
   if (stage === 'stage1') {
     return [
-      'Prepares a Section 8 notice and service record that can be relied on without the case being rejected on avoidable technical errors.',
+      'Prepares the notice and service record from the supplied facts for review before service.',
       `Keeps the notice, service route, and ${evidenceFocus} aligned in one file.`,
       'Reduces the risk of rejection, delay, or inconsistency before the case reaches court.',
     ];
   }
 
   return [
-    'Builds a possession claim that can be issued and relied on in court without breaking on inconsistency.',
+    'Builds a possession claim that can be issued and relied on in court for your review before issue.',
     `Carries the served notice, claim forms, service record, and ${evidenceFocus} in one continuous case file.`,
     'Reduces the risk of delay, contradiction, or avoidable challenge in court.',
   ];
@@ -1143,25 +1139,12 @@ function buildPackNextSteps(
 ): PackNextStepItem[] {
   if (stage === 'stage1') {
     return [
-      {
-        step: '1',
-        title: 'Wait for notice expiry',
-        detail: noticeExpiryDate
-          ? `Wait until ${formatUKLegalDate(noticeExpiryDate)} before starting possession proceedings.`
-          : 'Wait until the notice has expired before starting possession proceedings.',
-      },
-      {
-        step: '2',
-        title: 'Move into Stage 2 if the tenant stays',
-        detail: 'If the tenant does not leave, move into the Stage 2 Court & Possession Pack so the claim is built from the same file.',
-      },
-      {
-        step: '3',
-        title: 'Keep the file aligned',
-        detail: supportProfile?.hasArrearsGrounds
-          ? 'This pack continues directly into the court-stage paperwork without entering the same details again for the core facts, arrears position, or evidence for the grounds selected.'
-          : 'This pack continues directly into the court-stage paperwork without entering the same details again for the core facts or evidence for the grounds selected.',
-      },
+      { step: '1', title: 'Review and sign', detail: 'Check the names, property, grounds, figures and dates against your records. Resolve flagged issues, then sign and date the notice before service.' },
+      { step: '2', title: 'Serve the complete notice', detail: 'Follow the service instructions and tenancy terms. Use the actual delivery method; allow for any postal service time.' },
+      { step: '3', title: 'Record service immediately', detail: 'Keep the exact copy served. Complete the N215 service record with the actual date, method and address, and retain delivery or witness evidence.' },
+      { step: '4', title: 'Keep records current', detail: 'Retain tenant replies, update payments and evidence, and continue dealing with repairs and safety duties. Review any repayment proposal or dispute.' },
+      { step: '5', title: 'Wait for the full notice period', detail: noticeExpiryDate ? `Do not start proceedings before ${formatUKLegalDate(noticeExpiryDate)}. Recalculate the dates if the planned service date or method changes.` : 'Do not start proceedings until the full required notice period has expired. Confirm the actual service date first.' },
+      { step: '6', title: 'Decide the next step', detail: 'If the tenant remains, check that the grounds still apply and review the service evidence and any defence before preparing the court claim. If the matter is resolved, record the outcome.' },
     ];
   }
 
@@ -1438,6 +1421,9 @@ function buildEnglandSection8PackSummaryData(params: {
           : [],
       }
     : undefined;
+  if (String(resolvedGround8Status || '').toLowerCase() === 'at') {
+    complianceStatusItems.push({ severity: 'risk', title: 'Ground 8 threshold exactly met', detail: 'Any further payment may take the balance below the mandatory threshold.', action: 'Update the rent account before service, issue and the hearing; review the other grounds.' });
+  }
   const stageTitle =
     stage === 'stage1'
       ? 'Case Summary — Stage 1 Notice & Service'

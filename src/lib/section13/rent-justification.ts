@@ -210,20 +210,13 @@ export function calculateSection13JustificationAdjustment(
   capped: boolean;
 } {
   const selectedFactors = normalizeSection13JustificationFactors(factors);
-  const adjustmentFactors = selectedFactors
-    .map((id) => ({
-      id,
-      label: getFactor(id).label,
-      percent: SECTION13_JUSTIFICATION_FACTOR_ADJUSTMENTS[id] || 0,
-    }))
-    .filter((factor) => factor.percent > 0);
-  const rawPercent = adjustmentFactors.reduce((sum, factor) => sum + factor.percent, 0);
-  const percent = Math.min(SECTION13_JUSTIFICATION_ADJUSTMENT_CAP_PERCENT, rawPercent);
+  // Features are context, not evidence of a percentage premium. Quantified differences
+  // belong on individual comparables, with the user's reason retained in the report.
   return {
     selectedFactors,
-    adjustmentFactors,
-    percent,
-    capped: rawPercent > percent,
+    adjustmentFactors: [],
+    percent: 0,
+    capped: false,
   };
 }
 
@@ -303,7 +296,7 @@ export function calculateSection13RentJustification(
   const proposedAboveMarketHigh =
     proposedRent != null && adjustedMarketHigh != null && proposedRent > adjustedMarketHigh;
 
-  let summary = `Justification score is ${score}/100 (${band}).`;
+  let summary = `Property context recorded: ${selectedFactors.length} factor${selectedFactors.length === 1 ? '' : 's'}. These features do not automatically increase the market range.`;
   if (justificationAdjustment.percent > 0) {
     summary += ` Selected factors adjust the supportable market range by ${justificationAdjustment.percent}%${justificationAdjustment.capped ? ' after the 30% cap' : ''}.`;
   }
@@ -316,22 +309,22 @@ export function calculateSection13RentJustification(
     evidenceCappedJustifiedIncrease != null &&
     proposedIncrease <= evidenceCappedJustifiedIncrease
   ) {
-    summary += ' The proposed uplift is fully explained by the selected factors within the current market evidence.';
+    summary += ' The proposed rent is within the current comparable range; verify the listings and any adjustments before relying on it.';
   } else if (proposedIncrease != null && evidenceCappedJustifiedIncrease != null) {
     summary += ' Some of the proposed uplift remains outside the supported market position.';
   }
 
   if (proposedAboveMarketHigh) {
-    summary += ' The justification score strengthens the explanation, but the proposed rent still sits above the justified market high.';
+    summary += ' The proposed rent remains above the comparable range; selected property features do not by themselves establish a higher market rent.';
   }
 
   if (evidenceCappedJustifiedIncrease != null && proposedIncrease != null && proposedIncrease > 0) {
     if (evidenceCappedJustifiedIncrease >= proposedIncrease) {
-      summary += ` Selected factors support the full ${formatMoney(proposedIncrease)} uplift${
+      summary += ` The comparable range covers the ${formatMoney(proposedIncrease)} uplift${
         headroomRemaining && headroomRemaining > 0 ? `, with ${formatMoney(headroomRemaining)} headroom remaining` : ''
       }.`;
     } else {
-      summary += ` Selected factors support ${formatMoney(evidenceCappedJustifiedIncrease)} of the ${formatMoney(proposedIncrease)} uplift; ${formatMoney(unsupportedIncrease || 0)} remains unsupported.`;
+      summary += ` The comparable range covers ${formatMoney(evidenceCappedJustifiedIncrease)} of the ${formatMoney(proposedIncrease)} uplift; ${formatMoney(unsupportedIncrease || 0)} is above that range.`;
     }
   }
 

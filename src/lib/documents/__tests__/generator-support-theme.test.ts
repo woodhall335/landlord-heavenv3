@@ -4,9 +4,33 @@ import {
   applyPremiumSupportDocumentTheme,
   isOfficialMappedTemplatePath,
   isPremiumSupportingDocumentTemplatePath,
+  loadTemplate,
 } from '../generator';
 
 describe('support document theming', () => {
+  it('illustrates standalone tenancy checklists without requiring a purpose answer', () => {
+    const themed = applyPremiumSupportDocumentTheme('<!doctype html><html><body><h1>Pre-tenancy checklist</h1></body></html>',
+      '_shared/standalone/checklist_standalone.hbs', { jurisdiction: 'England' });
+    expect(themed).toContain('lh-support-doc--tenancy');
+    expect(themed).toContain('<div class="lh-fragment-end-illustration"');
+  });
+
+  it('uses the possession illustration for the shared evidence checklist', () => {
+    const themed = applyPremiumSupportDocumentTheme('<!doctype html><html><body><h1>Evidence checklist</h1></body></html>',
+      'shared/templates/evidence_collection_checklist.hbs', { jurisdiction: 'England' });
+    expect(themed).toContain('lh-support-doc--possession');
+    expect(themed).toContain('<div class="lh-fragment-end-illustration"');
+    const reapplied = applyPremiumSupportDocumentTheme(themed,
+      'shared/templates/evidence_collection_checklist.hbs', { jurisdiction: 'England' });
+    expect(reapplied.match(/<div class="lh-fragment-end-illustration"/g)).toHaveLength(1);
+  });
+
+  it('does not render YAML template metadata in the filing guide', () => {
+    const template = loadTemplate('uk/england/templates/eviction/court_filing_guide.hbs');
+    expect(template.trimStart()).toMatch(/^<!DOCTYPE html>/);
+    expect(template).not.toContain('filename: court_filing_guide.pdf');
+    expect(template).toContain('{{property_address}}');
+  });
   it('identifies official mapped forms correctly', () => {
     expect(
       isOfficialMappedTemplatePath('uk/england/templates/notice_only/form_3_section8/notice.hbs')
@@ -59,7 +83,7 @@ describe('support document theming', () => {
       { jurisdiction: 'England', case_id: 'support-001' }
     );
 
-    expect(themed).toContain('class="lh-support-doc lh-support-doc--possession"');
+    expect(themed).toContain('class="lh-support-doc lh-support-doc--possession lh-support-doc--illustrated"');
     expect(themed).not.toMatch(/<body[^>]*lh-support-doc--tenancy/);
     expect(themed).toContain('lh-pack-masthead');
     expect(themed).toContain('support-001');
@@ -76,7 +100,8 @@ describe('support document theming', () => {
     expect(themed).not.toContain('border-radius: 999px;');
     expect(themed).not.toContain('LANDLORDHEAVEN');
     expect(themed).not.toContain('Legal documents for landlords');
-    expect(themed).not.toContain('linear-gradient');
+    expect(themed).not.toContain('linear-gradient(135deg');
+    expect(themed).toContain('linear-gradient(to bottom,#fff');
   });
 
   it('still injects masthead markup when print CSS already defines the masthead class', () => {
@@ -121,14 +146,15 @@ describe('support document theming', () => {
     expect(themed).toContain('class="lh-brand-logo"');
     expect(themed).toContain('aria-label="Money claim ledger"');
     expect(themed).toContain('class="lh-fragment-end-illustration"');
-    expect(themed).toContain('data:image/webp;base64,');
+    expect(themed).toContain('data:image/jpeg;base64,');
     expect(themed).not.toContain('lh-fragment-end-artwork');
     expect(themed).toContain('.lh-brand-mark {\n  width: 168px;');
     expect(themed).toContain('border-radius: 0;');
-    expect(themed).not.toContain('linear-gradient');
+    expect(themed).not.toContain('linear-gradient(135deg');
+    expect(themed).toContain('linear-gradient(to bottom,#fff');
   });
 
-  it('does not add a closing illustration to a content-heavy fragment', () => {
+  it('keeps the footer illustration on every page of a content-heavy guide', () => {
     const fragment = `<h1>Detailed guide</h1><p>${'Evidence and procedure. '.repeat(100)}</p>`;
     const themed = applyPremiumSupportDocumentTheme(
       fragment,
@@ -136,7 +162,9 @@ describe('support document theming', () => {
       { jurisdiction: 'England' }
     );
 
-    expect(themed).not.toContain('<div class="lh-fragment-end-illustration"');
+    expect(themed).toContain('<div class="lh-fragment-end-illustration"');
+    expect(themed).toContain('--lh-footer-art-height:100mm');
+    expect(themed).toContain('position:fixed;top:auto;bottom:0;');
   });
 
   it('leaves official forms unchanged', () => {
@@ -191,6 +219,11 @@ describe('support document theming', () => {
     );
 
     expect(themed).toContain('<body class="lh-support-doc lh-support-doc--tenancy">');
+    expect(themed).not.toContain('<div class="lh-fragment-end-illustration"');
+    const guidance = applyPremiumSupportDocumentTheme(html,
+      'uk/england/templates/residential/agreement_document.hbs',
+      { jurisdiction: 'England', title: 'England tenancy transition guidance' });
+    expect(guidance).toContain('<div class="lh-fragment-end-illustration"');
     expect(themed).toContain('lh-support-doc--tenancy');
     expect(themed).toContain('lh-pack-masthead');
     expect(themed).toContain('data-theme="lh-support-document-theme"');
@@ -198,7 +231,8 @@ describe('support document theming', () => {
     expect(themed).toContain('border-radius: 0;');
     expect(themed).toContain('agreement-001');
     expect(themed).toContain('class="lh-brand-logo"');
-    expect(themed).not.toContain('linear-gradient');
+    expect(themed).not.toContain('linear-gradient(135deg');
+    expect(themed).toContain('linear-gradient(to bottom,#fff');
   });
 
   it('applies tenancy-specific masthead sizing only to tenancy-family outputs', () => {

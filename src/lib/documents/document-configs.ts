@@ -623,7 +623,7 @@ export interface ASTDocumentOptions {
  * INTEGRATION LAYER REQUIREMENTS:
  * - Inventory: Always included (blank for standard, wizard-completed for premium)
  * - Compliance Checklist: Always included (jurisdiction-specific, non-contractual guidance)
- * - Deposit Support: England includes standalone deposit protection certificate and prescribed information pack
+ * - Deposit Support: England includes standalone deposit protection record and prescribed information pack
  * - Embedded Schedules: Property, Rent, Utilities, Inventory, House Rules
  *
  * Jurisdiction handling:
@@ -778,7 +778,7 @@ export function getASTDocuments(
     documents.push(
       {
         id: 'deposit-protection-certificate',
-        title: 'Deposit Protection Certificate',
+        title: 'Deposit Protection Record',
         description: 'Standalone certificate covering the England tenancy deposit protection scheme details.',
         icon: 'guidance',
         pages: '3-4 pages',
@@ -975,7 +975,7 @@ export function getProductMeta(product: string): ProductMeta {
       features: [
         'Residential tenancy agreement with embedded schedules',
         'Jurisdiction-specific compliance checklist',
-        'England packs include deposit protection certificate and prescribed information pack',
+        'England packs include deposit protection record and prescribed information pack',
         'Jurisdiction-compliant (England/Wales/Scotland/NI)',
         'Legally valid and court-ready',
         'Instant PDF download',
@@ -989,7 +989,7 @@ export function getProductMeta(product: string): ProductMeta {
       features: [
         'Residential tenancy agreement with embedded schedules',
         'Jurisdiction-specific compliance checklist',
-        'England packs include deposit protection certificate and prescribed information pack',
+        'England packs include deposit protection record and prescribed information pack',
         'Jurisdiction-compliant (England/Wales/Scotland/NI)',
         'Legally valid and court-ready',
         'Instant PDF download',
@@ -1004,7 +1004,7 @@ export function getProductMeta(product: string): ProductMeta {
       features: [
         'Includes HMO-specific clauses for multi-occupancy properties',
         'Jurisdiction-specific compliance checklist',
-        'England packs include deposit protection certificate and prescribed information pack',
+        'England packs include deposit protection record and prescribed information pack',
         'Multiple occupants & joint liability clauses',
         'Shared facilities obligations',
         'Fire safety & licensing acknowledgement',

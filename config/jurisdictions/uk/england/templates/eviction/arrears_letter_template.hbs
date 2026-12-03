@@ -18,7 +18,7 @@
 
     @page {
       size: A4;
-      margin: 20mm;
+      margin: 16mm;
     }
 
     body {
@@ -82,11 +82,11 @@
     }
 
     .closing {
-      margin-top: 2em;
+      margin-top: 0.7em;
     }
 
     .signature-block {
-      margin-top: 3em;
+      margin-top: 1em;
     }
 
     .fill-in {
@@ -101,7 +101,8 @@
       padding: 0.5em;
       margin-top: 0.5em;
     }
-  </style>
+  .letter-signoff {break-inside:avoid;} .letter-header,.date-line,.salutation,.reference {margin-bottom:.75em;} .letter-body p {margin-bottom:.65em;}
+</style>
 </head>
 <body>
 
@@ -196,6 +197,7 @@
 </div>
 
 <!-- Closing -->
+<div class="letter-signoff">
 <div class="closing">
   <p>Yours sincerely,</p>
 </div>
@@ -207,9 +209,10 @@
   <p>Landlord</p>
 </div>
 
+</div>
 {{!-- Only show instructions in template mode --}}
 {{#unless is_final_form}}
-<div class="instruction" style="margin-top: 3em;">
+<div class="instruction" style="margin-top: 1em;">
   <strong>Instructions for use:</strong>
   <ul>
     <li>Fill in the date you send this letter and the date of your arrears calculation</li>

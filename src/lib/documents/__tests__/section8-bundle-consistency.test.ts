@@ -111,11 +111,11 @@ describe('Section 8 bundle consistency', () => {
 
     expect(content).toContain('{{#if (hasValue notice_expiry_date)}}');
     expect(content).toContain('{{#if (hasValue earliest_proceedings_date)}}');
-    expect(content).toContain('Dates used in this pack');
+    expect(content).toContain('Deemed service date used');
     expect(content).toContain('{{pack_summary_title}}');
     expect(content).toContain('{{#each compliance_status_items}}');
-    expect(content).toContain('Case Risks &amp; Compliance');
-    expect(content).toContain('drafting_model.caseSummary.defendantCircumstancesParagraphs.length');
+    expect(content).toContain('Points to resolve or keep under review');
+    expect(content).not.toContain('<h2 class="section-title">Defendant Circumstances</h2>');
   });
 
   test('shared guidance templates route England Section 8 copy through the canonical drafting model', () => {

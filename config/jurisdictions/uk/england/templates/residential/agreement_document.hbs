@@ -283,15 +283,18 @@
     }
   </style>
 </head>
-<body>
+<body{{#if compact_support_record}} class="lh-compact-support-record"{{/if}}>
   <section class="cover">
     <div class="cover-topline">
       {{#if execution_as_deed}}Executed as a deed{{else}}For properties in England{{/if}}
     </div>
     <h1>{{title}}</h1>
-    <div class="cover-subtitle">{{subtitle}}</div>
+    {{#unless compact_support_record}}<div class="cover-subtitle">{{subtitle}}</div>{{/unless}}
     {{#if intro}}<div class="cover-intro">{{intro}}</div>{{/if}}
 
+    {{#if compact_support_record}}
+    <table class="cover-meta"><tr><td class="label">Property</td><td colspan="3">{{property_address}}</td></tr><tr><td class="label">Landlord</td><td>{{landlord_name}}</td><td class="label">{{counterparty_label_display}}</td><td>{{tenant_names}}</td></tr></table>
+    {{else}}
     <table class="cover-meta">
       <tr>
         <td class="label">Prepared</td>
@@ -329,8 +332,10 @@
         <td>{{#if deposit_amount_display}}{{deposit_amount_display}}{{else}}Not stated{{/if}}</td>
       </tr>
     </table>
+    {{/if}}
   </section>
 
+  {{#unless compact_support_record}}
   <h2 class="section-title">Parties</h2>
   <p class="opening">
     {{#if document_opening_statement}}
@@ -379,7 +384,8 @@
     </table>
   {{/if}}
 
-  <h2 class="section-title">{{#if operative_heading}}{{operative_heading}}{{else}}Operative Provisions{{/if}}</h2>
+  {{/unless}}
+  <h2 class="section-title">{{#if operative_heading}}{{operative_heading}}{{else}}{{#if compact_support_record}}Record details{{else}}Operative Provisions{{/if}}{{/if}}</h2>
   {{#each sections}}
     <section class="clause">
       <div class="clause-heading">{{add @index 1}}. {{heading}}</div>
@@ -446,8 +452,8 @@
 
   {{#unless hide_execution_block}}
     <section class="execution">
-      <h2 class="section-title">Execution</h2>
-      <p class="execution-copy">{{execution_statement}}</p>
+      <h2 class="section-title">{{#if compact_support_record}}Completed record{{else}}Execution{{/if}}</h2>
+      {{#unless compact_support_record}}<p class="execution-copy">{{execution_statement}}</p>{{/unless}}
       <div class="signatures">
         {{#each signature_parties}}
           <div class="signature-card">
@@ -481,9 +487,9 @@
     </section>
   {{/unless}}
 
-  <div class="footer">
+  {{#unless compact_support_record}}{{#unless execution_as_deed}}<div class="footer">
     <span>Landlord Heaven file copy</span>
     <span>{{document_reference}}</span>
-  </div>
+  </div>{{/unless}}{{/unless}}
 </body>
 </html>

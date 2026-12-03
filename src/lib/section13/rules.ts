@@ -23,7 +23,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 function toUtcDate(value: string | null | undefined): Date | null {
   if (!value) return null;
   const date = new Date(`${value}T00:00:00.000Z`);
-  return Number.isNaN(date.getTime()) ? null : date;
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? null : date;
 }
 
 function formatDate(date: Date | null): string | null {
@@ -302,6 +302,15 @@ export function getSection13PlanRecommendation(
     };
   }
 
+  if (preview.evidenceBand === 'weak' && !expectTenantChallenge) {
+    return {
+      recommendedPlan: 'section13_standard',
+      headline: 'Strengthen the evidence before choosing a fuller pack',
+      reason: 'Add or verify comparable listings first. A Tribunal-Ready pack organises your response and evidence; it does not supply missing evidence or make an unsupported rent defensible.',
+      upsellMessage: 'Choose the fuller pack if you expect a challenge and want the additional response documents and bundle tools.',
+    };
+  }
+
   const shouldRecommendDefence =
     expectTenantChallenge ||
     preview.challengeBand === 'elevated_likelihood' ||
@@ -361,7 +370,7 @@ export function buildSection13DefensibilitySummarySentence(
       ? ` after selected justification factors move the raw median from ${formatCurrencyValue(preview.rawMedian)} pcm by ${preview.justificationAdjustmentPercent}%`
       : '';
 
-  return `Your proposed rent (${formatCurrencyValue(state.proposal.proposedRentAmount)}) sits ${relativePosition} the justified median comparable rent (${formatCurrencyValue(preview.median)} pcm)${adjustmentText}, with ${preview.evidenceBandLabel.toLowerCase()} based on ${preview.freshComparableCount} recent source-backed comparable${preview.freshComparableCount === 1 ? '' : 's'}.`;
+  return `Your proposed rent (${formatCurrencyValue(preview.proposedRentMonthly)} pcm equivalent) sits ${relativePosition} the median comparable rent (${formatCurrencyValue(preview.median)} pcm)${adjustmentText}, with ${preview.evidenceBandLabel.toLowerCase()} and ${preview.freshComparableCount} comparable${preview.freshComparableCount === 1 ? '' : 's'} dated within 90 days.`;
 }
 
 export function buildSection13JustificationSummaryText(
@@ -406,17 +415,17 @@ export function buildSection13JustificationSummaryText(
   ) {
     const scoreText =
       state.adjustments?.justificationScore != null
-        ? ` The selected justification factors score ${state.adjustments.justificationScore}/100 (${state.adjustments.justificationBand || 'Unbanded'}), but the proposed figure still sits above the justified market position.`
+        ? ' Recorded property features require evidence of any difference from the comparable properties.'
         : '';
     return `The proposed rent of ${formatCurrencyValue(state.proposal.proposedRentAmount)} ${describeRentFrequency(state.tenancy.currentRentFrequency)} is ${position} the justified median market rent of ${formatCurrencyValue(preview.median)} per month.${adjustmentText} The evidence base is strong, but the proposed figure still sits above the supported market position and is likely to attract challenge.${scoreText} ${preview.challengeReasonSummary || ''}`.trim();
   }
 
   const scoreText =
     state.adjustments?.justificationScore != null
-      ? ` The selected justification factors score ${state.adjustments.justificationScore}/100 (${state.adjustments.justificationBand || 'Unbanded'}).`
+      ? ' Recorded property features do not establish a market premium without supporting evidence.'
       : '';
 
-  return `The proposed rent of ${formatCurrencyValue(state.proposal.proposedRentAmount)} ${describeRentFrequency(state.tenancy.currentRentFrequency)} is ${position} the justified median market rent of ${formatCurrencyValue(preview.median)} per month.${adjustmentText} Based on the comparables analysed under section 13(4) of the Housing Act 1988 (as amended), the proposed increase is presented as reasonable with a ${preview.challengeBandLabel.toLowerCase()} and ${preview.evidenceBandLabel.toLowerCase()}.${scoreText}`;
+  return `The proposed rent of ${formatCurrencyValue(state.proposal.proposedRentAmount)} ${describeRentFrequency(state.tenancy.currentRentFrequency)} is ${position} the median comparable rent of ${formatCurrencyValue(preview.median)} per month when compared on a monthly basis.${adjustmentText} The recorded evidence is assessed as ${preview.evidenceBandLabel.toLowerCase()}; the position indicator is ${preview.challengeBandLabel.toLowerCase()}. These indicators do not determine the open-market rent or predict a tribunal decision.${scoreText}`;
 }
 
 export function validateSection13StartDate(input: {
@@ -437,6 +446,10 @@ export function validateSection13StartDate(input: {
   const lastIncreaseDate = toUtcDate(input.lastRentIncreaseDate || null);
   const firstIncreaseAfter2003Date = toUtcDate(input.firstIncreaseAfter2003Date || null);
   const issues: string[] = [];
+  if (input.serviceDate && !serviceDate) issues.push('Enter a valid service date.');
+  if (input.proposedStartDate && !proposedStart) issues.push('Enter a valid proposed start date.');
+  if (input.lastRentIncreaseDate && !lastIncreaseDate) issues.push('Enter a valid previous increase date.');
+  if (input.firstIncreaseAfter2003Date && !firstIncreaseAfter2003Date) issues.push('Enter a valid first increase date.');
 
   if (!tenancyStart) {
     issues.push('Enter the tenancy start date to validate the rent increase date.');
@@ -516,7 +529,10 @@ export function validateSection13StartDate(input: {
         ? 'The proposed start date is too early based on the previous increase and the 52/53-week anti-drift rule.'
         : `The proposed start date must be at least ${SECTION13_MINIMUM_INTERVAL_WEEKS} weeks after the tenancy start date.`);
     }
-    if (earliestValidStartDate && formatDate(proposedStart) !== earliestValidStartDate) {
+    const periodStart = input.currentRentFrequency === 'monthly'
+      ? alignToMonthlyPeriod(proposedStart, tenancyStart)
+      : alignToPeriodCadence(proposedStart, tenancyStart, cadenceDays);
+    if (periodStart.getTime() !== proposedStart.getTime()) {
       issues.push('The proposed start date must fall on the first day of a tenancy period.');
     }
   } else {
@@ -525,7 +541,7 @@ export function validateSection13StartDate(input: {
 
   return {
     earliestValidStartDate,
-    isValid: Boolean(proposedStart && earliestValidStartDate && formatDate(proposedStart) === earliestValidStartDate),
+    isValid: Boolean(proposedStart && earliestValidStartDate && issues.length === 0),
     issues,
   };
 }

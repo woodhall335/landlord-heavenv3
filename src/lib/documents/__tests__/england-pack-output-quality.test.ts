@@ -446,6 +446,30 @@ describe('England pack output quality', () => {
     expect(particulars).not.toContain('See attached Particulars of Claim document for full details');
   });
 
+  test('carries recorded deposit and safety facts into the tenancy checklist without inventing protection', async () => {
+    const facts = createBaseEnglandAssuredFacts();
+    delete facts.deposit_protection_date;
+    delete facts.prescribed_information_date;
+    delete facts.deposit_paid_date;
+    const pack = await generateResidentialLettingDocuments(
+      'england_standard_tenancy_agreement', facts, { outputFormat: 'html' }
+    );
+    const checklist = pack.documents.find(d => d.document_type === 'pre_tenancy_checklist_england')?.html || '';
+    const record = pack.documents.find(d => d.document_type === 'deposit_protection_certificate')?.html || '';
+    const prescribed = pack.documents.find(d => d.document_type === 'tenancy_deposit_information')?.html || '';
+    expect(checklist).toContain('Deposit recorded as taken');
+    expect(checklist).not.toContain('No deposit recorded as taken');
+    expect(checklist).toContain('DPS');
+    expect(checklist).toContain('Recorded as supplied - verify the report');
+    expect(checklist).toContain('Recorded as supplied - verify the certificate');
+    expect(record).toContain('Not confirmed - check the scheme record');
+    expect(record).not.toContain('(within 30 days of receipt)');
+    expect(record).toContain('not a certificate issued by the deposit scheme');
+    expect(prescribed).toContain('Not confirmed - check the scheme confirmation');
+    expect(prescribed).not.toContain('Scheme Type:</strong> Insurance-based');
+    expect(prescribed).not.toContain('The landlord holds the deposit but it is protected by insurance');
+  });
+
   test('renders England deposit support documents with complete, readable wording', async () => {
     const pack = await generateResidentialLettingDocuments(
       'england_standard_tenancy_agreement',
@@ -460,7 +484,7 @@ describe('England pack output quality', () => {
     expect(prescribedHtml).toBeTruthy();
 
     expect(certificateHtml).toContain('DPS-EXAMPLE-2026-0001');
-    expect(certificateHtml).toContain('You must raise disputes within');
+    expect(certificateHtml).toContain('not a certificate issued by the deposit scheme');
     expect(certificateHtml).not.toContain('See scheme confirmation');
 
     expect(prescribedHtml).toContain('DPS-EXAMPLE-2026-0001');

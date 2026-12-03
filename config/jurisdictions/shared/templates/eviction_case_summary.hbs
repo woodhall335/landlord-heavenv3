@@ -1,566 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>{{pack_summary_title}}</title>
-  <style>
-    {{{print_css}}}
-
-    @page {
-      size: A4;
-      margin: 12mm;
-    }
-
-    body {
-      margin: 0;
-      color: #1f1635;
-      font-size: 10pt;
-      line-height: 1.5;
-    }
-
-    .hero,
-    .panel,
-    .fact-card,
-    .risk-card,
-    .status-card {
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
-    .hero {
-      border: 1px solid #ddd6fe;
-      background: #faf8ff;
-      padding: 1.25em;
-      margin-bottom: 1.1em;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1em;
-      margin-bottom: 0.9em;
-    }
-
-    .hero h1 {
-      margin: 0 0 0.2em 0;
-      font-size: 19pt;
-      line-height: 1.1;
-    }
-
-    .hero h2 {
-      margin: 0;
-      font-size: 11pt;
-      color: #5b5370;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .hero p {
-      margin: 0.3em 0 0 0;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 0.45em 0.9em;
-      border-radius: 0;
-      font-size: 9pt;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #fff;
-      background: #166534;
-      white-space: nowrap;
-    }
-
-    .status-pill.risk {
-      background: #b45309;
-    }
-
-    .status-pill.critical {
-      background: #b91c1c;
-    }
-
-    .risk-line {
-      margin-top: 0.8em;
-      padding-top: 0.8em;
-      border-top: 1px solid #ddd6fe;
-      color: #4c1d95;
-      font-weight: 600;
-    }
-
-    .facts-grid,
-    .panel-grid,
-    .journey-grid,
-    .risk-grid,
-    .status-grid {
-      display: grid;
-      gap: 0.8em;
-    }
-
-    .facts-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-bottom: 1.1em;
-    }
-
-    .panel-grid,
-    .journey-grid,
-    .risk-grid,
-    .status-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .journey-section {
-      margin-bottom: 1.1em;
-    }
-
-    .journey-title {
-      margin: 0 0 0.3em 0;
-      font-size: 12pt;
-      font-weight: 700;
-      color: #231942;
-    }
-
-    .journey-intro {
-      margin: 0 0 0.8em 0;
-      color: #5b5370;
-    }
-
-    .journey-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      position: relative;
-      gap: 0.55em;
-    }
-
-    .journey-grid::before {
-      content: "";
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      top: 2.35em;
-      border-top: 1px solid #d8d4e6;
-      z-index: 0;
-    }
-
-    .journey-step {
-      position: relative;
-      z-index: 1;
-      border: 1px solid #e5e7eb;
-      background: #f8fafc;
-      padding: 0.75em;
-      min-height: 8.6em;
-    }
-
-    .journey-step.highlighted {
-      border-color: #ddd6fe;
-      background: #faf8ff;
-    }
-
-    .journey-step.emphasized {
-      border-color: #c9b8f8;
-      background: #f6f1ff;
-    }
-
-    .journey-step-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55em;
-      margin-bottom: 0.55em;
-    }
-
-    .journey-image-shell {
-      width: 2.3em;
-      height: 2.3em;
-      flex: 0 0 2.3em;
-      border: 1px solid #e5e7eb;
-      background: #fff;
-      overflow: hidden;
-    }
-
-    .journey-step.highlighted .journey-image-shell {
-      border-color: #e6dcff;
-    }
-
-    .journey-step.emphasized .journey-image-shell {
-      border-color: #d5c7fb;
-    }
-
-    .journey-image-shell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .journey-label {
-      display: block;
-      font-size: 9.2pt;
-      font-weight: 700;
-      color: #231942;
-      margin-bottom: 0.15em;
-    }
-
-    .journey-status {
-      display: block;
-      font-size: 7.8pt;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #6b6481;
-    }
-
-    .journey-step p {
-      margin: 0;
-      font-size: 8.7pt;
-      line-height: 1.45;
-      color: #4b5565;
-    }
-
-    .fact-card,
-    .panel,
-    .risk-card,
-    .status-card {
-      border: 1px solid #e5e7eb;
-      background: #fff;
-      padding: 0.95em 1em;
-    }
-
-    .fact-card .label,
-    .panel h3,
-    .risk-card .label,
-    .status-card .label {
-      display: block;
-      margin-bottom: 0.35em;
-      font-size: 8.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #6b6481;
-    }
-
-    .fact-card .value {
-      font-size: 11pt;
-      font-weight: 700;
-      color: #231942;
-    }
-
-    .section-title {
-      margin: 1.3em 0 0.7em 0;
-      font-size: 12pt;
-      font-weight: 700;
-      color: #231942;
-    }
-
-    .panel h3,
-    .risk-card h3,
-    .status-card h3 {
-      margin: 0 0 0.45em 0;
-      font-size: 10pt;
-      color: #231942;
-    }
-
-    .panel p,
-    .risk-card p,
-    .status-card p {
-      margin: 0.3em 0;
-    }
-
-    .panel ul,
-    .status-card ul {
-      margin: 0;
-      padding-left: 1.1em;
-    }
-
-    .panel li,
-    .status-card li {
-      margin: 0.25em 0;
-    }
-
-    .risk-card.ok,
-    .status-card.ok {
-      border-color: #bbf7d0;
-      background: #f0fdf4;
-    }
-
-    .risk-card.risk,
-    .status-card.risk {
-      border-color: #fed7aa;
-      background: #fff7ed;
-    }
-
-    .risk-card.critical,
-    .status-card.critical {
-      border-color: #fecaca;
-      background: #fef2f2;
-    }
-
-    .risk-card .chip,
-    .status-card .chip {
-      display: inline-block;
-      margin-bottom: 0.45em;
-      padding: 0.18em 0.55em;
-      border-radius: 0;
-      font-size: 8.5pt;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: #ede9fe;
-      color: #4c1d95;
-    }
-
-    .risk-card.ok .chip,
-    .status-card.ok .chip {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .risk-card.risk .chip,
-    .status-card.risk .chip {
-      background: #ffedd5;
-      color: #9a3412;
-    }
-
-    .risk-card.critical .chip,
-    .status-card.critical .chip {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .muted {
-      color: #6b7280;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>{{pack_summary_title}}</title>
+<style>{{{print_css}}}
+@page {size:A4;margin:16mm;} body {font:9.7pt/1.4 Arial,sans-serif;color:#261b38;} h1 {text-align:left;font-size:20pt;line-height:1.2;margin:12px 0;} h2 {font-size:11pt;text-align:left;break-after:avoid;margin:14px 0 6px;} .status {background:#f3effa;padding:10px;border-left:3px solid #60389b;} table {width:100%;border-collapse:collapse;} td {padding:4px;border-bottom:1px solid #e7e1ee;vertical-align:top;} td:first-child {width:32%;font-weight:bold;} .risk {break-inside:avoid;margin:7px 0;padding:7px;background:#fff9eb;} .check {break-inside:avoid;} .check p {margin:4px 0;} .muted {color:#655b72;} .summary-footer {break-inside:avoid;} body.lh-support-doc.lh-case-summary p {margin:.3em 0;} body.lh-support-doc.lh-case-summary h2 {margin:10px 0 5px;}
+</style>
 </head>
-<body>
-  <div class="hero">
-    <div class="hero-top">
-      <div>
-        <h2>{{pack_title}}</h2>
-        <h1>{{pack_summary_title}}</h1>
-        <p><strong>{{pack_strapline}}</strong></p>
-        <p>{{pack_supporting_line}}</p>
-      </div>
-      <div>
-        <span class="status-pill{{#if (eq status_label "SERVE WITH RISKS - CHECK BEFORE SERVICE")}} risk{{/if}}{{#if (eq status_label "PREPARE WITH RISKS - REVIEW BEFORE ISSUE")}} risk{{/if}}{{#if (eq status_label "DO NOT SERVE - CASE MAY FAIL")}} critical{{/if}}{{#if (eq status_label "DO NOT ISSUE - CASE MAY FAIL")}} critical{{/if}}">{{status_label}}</span>
-      </div>
-    </div>
-    <div class="muted">
-      <strong>Case ID:</strong> {{case_id}}
-      &nbsp;&nbsp;|&nbsp;&nbsp;
-      <strong>Jurisdiction:</strong> {{jurisdiction}}
-      {{#if generated_date}}
-      &nbsp;&nbsp;|&nbsp;&nbsp;
-      <strong>Generated:</strong> {{format_date generated_date "long"}}
-      {{/if}}
-    </div>
-  <div class="risk-line">{{risk_line}}</div>
-  </div>
+<body class="lh-case-summary">
+<h1>{{pack_summary_title}}</h1>
+<div class="status">
+<strong>{{status_label}}</strong>
+<p>{{next_step_text}}</p>
+<p class="muted">{{risk_line}}</p>
+</div>
+<h2>Case at a glance</h2>
+<table>
+<tr>
+<td>Property</td>
+<td>{{property_address}}</td>
+</tr>
+<tr>
+<td>Landlord</td>
+<td>{{landlord_full_name}}{{#if landlord_2_name}}, {{landlord_2_name}}{{/if}}</td>
+</tr>
+<tr>
+<td>Tenant(s)</td>
+<td>{{tenant_full_name}}{{#if tenant_2_name}}, {{tenant_2_name}}{{/if}}</td>
+</tr>
+<tr>
+<td>Grounds</td>
+<td>{{grounds_summary_text}}</td>
+</tr>{{#if has_arrears_grounds}}<tr>
+<td>Current arrears</td>
+<td>{{currency current_arrears_total}} - keep the rent account current</td>
+</tr>{{/if}}{{#if (hasValue notice_served_date)}}<tr>
+<td>Notice service date recorded</td>
+<td>{{format_date notice_served_date "long"}}</td>
+</tr>{{/if}}{{#if (hasValue court_pack_validation_summary.deemed_service_date)}}<tr>
+<td>Deemed service date used</td>
+<td>{{format_date court_pack_validation_summary.deemed_service_date "long"}}</td>
+</tr>{{/if}}{{#if (hasValue notice_expiry_date)}}<tr>
+<td>Notice expiry date</td>
+<td>{{format_date notice_expiry_date "long"}}</td>
+</tr>{{/if}}{{#if (hasValue earliest_proceedings_date)}}<tr>
+<td>Earliest proceedings date</td>
+<td>{{format_date earliest_proceedings_date "long"}}</td>
+</tr>{{/if}}{{#if court_name}}<tr>
+<td>Court recorded</td>
+<td>{{court_name}}</td>
+</tr>{{/if}}</table>
+<h2>Points to resolve or keep under review</h2>{{#if key_risk_titles.length}}{{#each compliance_status_items}}{{#unless (eq severity "ok")}}<div class="risk">
+<strong>{{title}}</strong>
+<p>{{detail}}</p>
+<p>
+<strong>Action:</strong> {{action}}</p>
+</div>{{/unless}}{{/each}}{{else}}<p>No blocker was identified by the automatic checks from the answers supplied. Confirm the underlying evidence before service or issue.</p>{{/if}}
+<h2>Recorded compliance checks</h2>{{#each compliance_status_items}}{{#if (eq severity "ok")}}{{#unless (eq title "Notice timeline recorded")}}<div class="check">
+<p>
+<strong>{{title}}:</strong> {{detail}}</p>
+</div>{{/unless}}{{/if}}{{/each}}
 
-  <div class="journey-section">
-    <h2 class="journey-title">{{journey_title}}</h2>
-    <p class="journey-intro">{{journey_supporting_text}}</p>
-    <div class="journey-grid">
-      {{#each journey_steps}}
-      <div class="journey-step{{#if is_highlighted}} highlighted{{/if}}{{#if is_emphasized}} emphasized{{/if}}">
-        <div class="journey-step-top">
-          <div class="journey-image-shell">
-            {{#if image_data_uri}}
-            <img src="{{image_data_uri}}" alt="" />
-            {{/if}}
-          </div>
-          <div>
-            <span class="journey-label">{{label}}</span>
-            {{#if status}}<span class="journey-status">{{status}}</span>{{/if}}
-          </div>
-        </div>
-        <p>{{text}}</p>
-      </div>
-      {{/each}}
-    </div>
-  </div>
-
-  <div class="facts-grid">
-    <div class="fact-card">
-      <span class="label">Property</span>
-      <div class="value">{{property_address}}</div>
-    </div>
-    <div class="fact-card">
-      <span class="label">Tenant</span>
-      <div class="value">{{tenant_full_name}}{{#if tenant_2_name}}, {{tenant_2_name}}{{/if}}</div>
-    </div>
-    <div class="fact-card">
-      <span class="label">Grounds</span>
-      <div class="value">{{grounds_summary_text}}</div>
-    </div>
-    {{#if has_arrears_grounds}}
-      {{#if (or (hasValue current_arrears_total) (eq current_arrears_total 0))}}
-      <div class="fact-card">
-        <span class="label">Arrears</span>
-        <div class="value">{{currency current_arrears_total}}</div>
-      </div>
-      {{/if}}
-    {{/if}}
-    {{#if (hasValue notice_served_date)}}
-    <div class="fact-card">
-      <span class="label">Notice served</span>
-      <div class="value">{{format_date notice_served_date "long"}}</div>
-    </div>
-    {{/if}}
-    {{#if (hasValue notice_expiry_date)}}
-    <div class="fact-card">
-      <span class="label">Notice expiry date</span>
-      <div class="value">{{format_date notice_expiry_date "long"}}</div>
-    </div>
-    {{/if}}
-    {{#if (hasValue earliest_proceedings_date)}}
-    <div class="fact-card">
-      <span class="label">Earliest proceedings date</span>
-      <div class="value">{{format_date earliest_proceedings_date "long"}}</div>
-    </div>
-    {{/if}}
-    <div class="fact-card">
-      <span class="label">Claimant</span>
-      <div class="value">{{landlord_full_name}}{{#if landlord_2_name}}, {{landlord_2_name}}{{/if}}</div>
-    </div>
-  </div>
-
-  {{#if court_pack_validation_summary}}
-  <div class="panel" style="margin-top: 1.1em;">
-    <h3>Dates used in this pack</h3>
-    <p>These are the service and notice dates used across the documents.</p>
-    <dl class="summary-grid">
-      <dt>Deemed service date used</dt>
-      <dd>{{format_date court_pack_validation_summary.deemed_service_date "long"}}</dd>
-      <dt>Notice expiry date</dt>
-      <dd>{{format_date court_pack_validation_summary.notice_expiry_date "long"}}</dd>
-      <dt>Earliest proceedings date</dt>
-      <dd>{{format_date court_pack_validation_summary.earliest_proceedings_date "long"}}</dd>
-      {{#if has_arrears_grounds}}
-      <dt>Total arrears</dt>
-      <dd>{{currency court_pack_validation_summary.total_arrears}}</dd>
-      <dt>Ground 8 threshold</dt>
-      <dd>{{currency court_pack_validation_summary.ground_8_threshold}}</dd>
-      <dt>Ground 8 status</dt>
-      <dd>{{court_pack_validation_summary.ground_8_status}}</dd>
-      {{/if}}
-    </dl>
-    <ul>
-      {{#each court_pack_validation_summary.checks}}
-      <li><strong>{{status}}:</strong> {{message}}</li>
-      {{/each}}
-    </ul>
-  </div>
-  {{/if}}
-
-  <div class="panel-grid">
-    <div class="panel">
-      <h3>What this pack does</h3>
-      <ul>
-        {{#each what_this_pack_does}}
-        <li>{{this}}</li>
-        {{/each}}
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Next step</h3>
-      <p>{{next_step_text}}</p>
-      {{#if court_name}}<p><strong>Court:</strong> {{court_name}}</p>{{/if}}
-      {{#if (hasValue payment_day_display)}}<p><strong>Rent due:</strong> {{payment_day_display}}</p>{{/if}}
-      {{#if has_arrears_grounds}}
-      {{#if (or (hasValue arrears_at_notice_date) (eq arrears_at_notice_date 0))}}<p><strong>Arrears at notice date:</strong> {{currency arrears_at_notice_date}}</p>{{/if}}
-      {{/if}}
-    </div>
-  </div>
-
-  {{#if (contains groundsReliedUpon "Ground 8")}}
-  <div class="risk-card risk" style="margin-top: 1.1em;">
-    <div class="chip">ground 8 warning</div>
-    <h3>Ground 8 arrears threshold stays live throughout the case</h3>
-    <p>Ground 8 must usually be satisfied at both the notice stage and the hearing. If payments reduce arrears below the threshold, the mandatory ground may fail and the claim may depend on discretionary grounds.</p>
-    <p><strong>Action:</strong> Update the arrears schedule to the latest practicable date and keep the grounds position under review.</p>
-  </div>
-  {{/if}}
-
-  <h2 class="section-title">Case Risks &amp; Compliance</h2>
-  <div class="risk-grid">
-    {{#if key_risk_titles.length}}
-      {{#each compliance_status_items}}
-        {{#unless (eq severity "ok")}}
-        <div class="risk-card {{severity}}">
-          <div class="chip">{{severity}}</div>
-          <h3>{{title}}</h3>
-          <p>{{detail}}</p>
-          <p><strong>Action:</strong> {{action}}</p>
-        </div>
-        {{/unless}}
-      {{/each}}
-    {{else}}
-      <div class="risk-card ok">
-        <div class="chip">ok</div>
-        <h3>No immediate blocker found from the answers provided</h3>
-        <p>The checks we can run from your answers do not show an immediate blocker, but the file should stay under review as facts change.</p>
-        <p><strong>Action:</strong> Keep the notice, service, and evidence file aligned as the case progresses.</p>
-      </div>
-    {{/if}}
-  </div>
-
-  <h2 class="section-title">Compliance Snapshot</h2>
-  <div class="status-grid">
-    {{#each compliance_status_items}}
-    <div class="status-card {{severity}}">
-      <span class="label">{{title}}</span>
-      <div class="chip">{{severity}}</div>
-      <p>{{detail}}</p>
-      <p><strong>Action:</strong> {{action}}</p>
-    </div>
-    {{/each}}
-  </div>
-
-  <h2 class="section-title">Case Context</h2>
-  <div class="panel">
-    {{#if drafting_model.caseSummary.narrativeParagraphs.length}}
-      {{#each drafting_model.caseSummary.narrativeParagraphs}}
-      <p>{{this}}</p>
-      {{/each}}
-    {{else}}
-      <p>{{case_narrative_text}}</p>
-    {{/if}}
-  </div>
-
-  <h2 class="section-title">Procedural Notes</h2>
-  <div class="panel">
-    {{#if drafting_model.caseSummary.stepsParagraphs.length}}
-      {{#each drafting_model.caseSummary.stepsParagraphs}}
-      <p>{{this}}</p>
-      {{/each}}
-    {{else}}
-      <p>{{steps_taken_text}}</p>
-    {{/if}}
-  </div>
-
-  {{#if (or drafting_model.caseSummary.defendantCircumstancesParagraphs.length (hasValue defendant_circumstances_text))}}
-  <h2 class="section-title">Defendant Circumstances</h2>
-  <div class="panel">
-    {{#if drafting_model.caseSummary.defendantCircumstancesParagraphs.length}}
-      {{#each drafting_model.caseSummary.defendantCircumstancesParagraphs}}
-      <p>{{this}}</p>
-      {{/each}}
-    {{else}}
-      <p>{{defendant_circumstances_text}}</p>
-    {{/if}}
-  </div>
-  {{/if}}
-
-  {{#if (or drafting_model.caseSummary.financialParagraphs.length (hasValue financial_info_text))}}
-  <h2 class="section-title">Financial Position</h2>
-  <div class="panel">
-    {{#if drafting_model.caseSummary.financialParagraphs.length}}
-      {{#each drafting_model.caseSummary.financialParagraphs}}
-      <p>{{this}}</p>
-      {{/each}}
-    {{else}}
-      <p>{{financial_info_text}}</p>
-    {{/if}}
-  </div>
-  {{/if}}
 </body>
 </html>

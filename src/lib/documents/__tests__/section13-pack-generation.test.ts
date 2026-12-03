@@ -416,7 +416,8 @@ describe('Section 13 document generation hardening', () => {
       'This proposal is grounded in 8 comparable two-bedroom homes used in the market calculation'
     );
     expect(coverText).toContain('together with the rent increase report and service record');
-    expect(coverText).toContain('served by First class post on 25 March 2026');
+    expect(coverText).toContain('planned service method is First class post');
+    expect(coverText).toContain('actual delivery details after service');
     expect(coverText).toContain('may be higher or lower than the figure proposed');
     expect(coverText).toContain('will not be required to pay more than the amount first proposed in Form 4A');
     expect(coverText).not.toContain('not higher than the rent proposed');
@@ -646,9 +647,9 @@ describe('Section 13 document generation hardening', () => {
 
     expect(justificationText).toContain('Key points');
     expect(justificationText).toContain('Comparable overview');
-    expect(justificationText).toContain('Justification-weighted calculation');
-    expect(justificationText).toContain('Selected justification factors: Excellent condition, Recent refurbishment, Parking or garage.');
-    expect(justificationText).toContain('Justification adjustment: 25%');
+    expect(justificationText).toContain('Comparable calculation and property context');
+    expect(justificationText).toContain('Recorded property features: Excellent condition, Recent refurbishment, Parking or garage.');
+    expect(justificationText).toContain('No automatic percentage premium');
     expect(justificationText).toContain('Raw comparable range');
     expect(justificationText).toContain('Adjusted supportable range');
     expect(justificationText).toContain('Statutory and tribunal framing');

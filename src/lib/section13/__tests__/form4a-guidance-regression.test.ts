@@ -15,10 +15,10 @@ describe('Form 4A official wording and Section 13 guidance regression', () => {
     const officialFormPath = path.join(process.cwd(), 'artifacts', 'update', 'Form_4A.pdf');
     const formBytes = await fs.readFile(officialFormPath);
     const extracted = await extractPdfText(Buffer.from(formBytes));
-    const officialText = extracted.text;
+    const officialText = extracted.text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
 
     expect(officialText).toContain(
-      'Landlord’s notice proposing a new rent for assured tenancies in the private rented sector'
+      "Landlord's notice proposing a new rent for assured tenancies in the private rented sector"
     );
     expect(officialText).toMatch(
       /This notice must be served on the tenant\(s\) at least two months\s+before the new rent can start\./

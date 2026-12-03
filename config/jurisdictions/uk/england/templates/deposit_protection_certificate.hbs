@@ -1,286 +1,68 @@
-{{! Tenancy Deposit Protection Certificate }}
-
-# TENANCY DEPOSIT PROTECTION CERTIFICATE
-
----
-
-## PROPERTY DETAILS
-
-**Property Address:**
-{{property_address}}
-
----
-
-## LANDLORD DETAILS
-
-**Name:** {{landlord_full_name}}
-**Address:** {{landlord_address}}
-**Email:** {{landlord_email}}
-**Phone:** {{landlord_phone}}
-
-{{#if agent_manages}}
-**Managing Agent:**
-Name: {{agent_name}}
-Address: {{agent_address}}
-Email: {{agent_email}}
-Phone: {{agent_phone}}
-{{/if}}
-
----
-
-## TENANT DETAILS
-
-{{#each tenants}}
-**Tenant {{add @index 1}}:**
-Name: {{this.name}}
-Email: {{this.email}}
-Phone: {{this.phone}}
-{{/each}}
-
----
-
-## DEPOSIT DETAILS
-
-**Deposit Amount:** {{currency deposit_amount}}
-
-**Date Received:** {{deposit_received_date}}
-
-**Protection Scheme:** {{scheme_name}}
-
-**Date Protected:** {{protection_date}}
-
-**Deposit ID/Reference:** {{deposit_reference}}
-
-**Type of Protection:** {{protection_type}}
-{{#if custodial}}(Custodial - deposit held by scheme){{/if}}
-{{#if insured}}(Insured - deposit held by landlord, insured by scheme){{/if}}
-
----
-
-## SCHEME INFORMATION
-
-**Scheme Name:** {{scheme_name}}
-
-**Contact Details:**
-{{scheme_address}}
-Phone: {{scheme_phone}}
-Email: {{scheme_email}}
-Website: {{scheme_website}}
-
-**Scheme Registration Number:** {{scheme_registration}}
-
----
-
-## DEPOSIT PROTECTION CONFIRMATION
-
-This certificate confirms that:
-
-- The deposit of **{{currency deposit_amount}}** has been protected in {{scheme_name}}
-- The deposit was protected on **{{protection_date}}** (within 30 days of receipt)
-- The tenant(s) have been provided with the prescribed information as required by law
-- The deposit reference number is **{{deposit_reference}}**
-
----
-
-## WHAT THIS MEANS
-
-### Protection
-Your deposit is protected in a government-approved scheme. This means:
-
-- Your deposit is safe
-- You can challenge unfair deductions
-- There is a free dispute resolution service
-- The landlord faces penalties if they do not protect your deposit
-
-### At End of Tenancy
-When the tenancy ends:
-
-1. You and the landlord will agree deposit deductions (if any)
-2. If you agree, the deposit will be returned (minus agreed deductions)
-3. If you disagree, you can use the free Alternative Dispute Resolution (ADR) service
-4. The ADR decision is binding on both parties
-
-### Disputes
-If there is a dispute about deductions:
-
-- Contact the scheme's ADR service
-- Submit evidence (photos, inventory, receipts)
-- An independent adjudicator will decide
-- The decision is usually made within 28 days
-- Both parties must accept the decision
-
----
-
-## IMPORTANT INFORMATION
-
-### Landlord's Obligations
-The landlord must:
-
-- Protect your deposit within 30 days
-- Provide prescribed information within 30 days
-- Return your deposit within 10 days of agreement
-- Use ADR if there is a dispute
-- Provide evidence for any deductions claimed
-
-### Your Rights
-You have the right to:
-
-- Know your deposit is protected
-- Receive prescribed information
-- Challenge unfair deductions
-- Use the free ADR service
-- Receive your deposit back promptly
-
-### Penalties for Non-Protection
-If a landlord fails to protect your deposit:
-- You can claim 1-3x the deposit value
-- The landlord may face deposit-compliance issues in later possession proceedings
-- The landlord may face court action
-
----
-
-## SCHEME CONTACT FOR DISPUTES
-
-If you have a dispute about deposit deductions at the end of the tenancy:
-
-**{{scheme_name}} ADR Service**
-Phone: {{scheme_dispute_phone}}
-Email: {{scheme_dispute_email}}
-Online: {{scheme_dispute_website}}
-
-**You must raise disputes within {{dispute_deadline}}.**
-
----
-
-## PRESCRIBED INFORMATION PROVIDED
-
-As required by The Housing (Tenancy Deposits) (Prescribed Information) Order 2007, the following information has been provided:
-
-- Name and contact details of the deposit scheme
-- Landlord's or agent's contact details
-- How the deposit is protected
-- Amount of deposit
-- Address of the property
-- Why deductions might be made
-- How to apply for the return of the deposit
-- What to do if a dispute arises
-- ADR service information
-- Statutory compliance information
-
----
-
-## DEPOSIT DEDUCTIONS
-
-The deposit may be used at the end of the tenancy for:
-
-1. **Unpaid rent** and other charges under the tenancy agreement
-2. **Damage** beyond fair wear and tear to:
-   - Property
-   - Fixtures and fittings
-   - Furnishings
-3. **Cleaning costs** if the property is not returned reasonably clean
-4. **Loss of keys** or other security devices
-5. **Other breaches** of the tenancy agreement
-
-**Fair wear and tear is excluded** - normal deterioration from ordinary use over time.
-
----
-
-## HOW TO GET YOUR DEPOSIT BACK
-
-### At End of Tenancy:
-
-**Step 1:** Give proper notice to end the tenancy
-
-**Step 2:** Clean the property to the check-in standard
-
-**Step 3:** Repair any damage you caused (beyond fair wear and tear)
-
-**Step 4:** Remove all belongings
-
-**Step 5:** Return all keys
-
-**Step 6:** Provide a forwarding address
-
-**Step 7:** Attend the check-out inspection if possible
-
-**Step 8:** Agree deductions with the landlord if any are proposed
-
-**Step 9:** Receive the deposit return (usually within 10 days)
-
----
-
-## IF YOU DISAGREE WITH DEDUCTIONS
-
-**Step 1:** Raise your objection with the landlord in writing
-
-**Step 2:** Provide your evidence (photos, inventory, receipts for cleaning)
-
-**Step 3:** Try to negotiate
-
-**Step 4:** If no agreement is reached, use the ADR service
-
-**Step 5:** Submit your case online with evidence
-
-**Step 6:** The adjudicator reviews both parties' evidence
-
-**Step 7:** A decision is made (usually within 28 days)
-
-**Step 8:** The scheme releases the deposit according to the decision
-
-**The ADR service is free and binding.**
-
----
-
-## CERTIFICATE
-
-This certifies that the deposit paid by the above-named tenant(s) has been protected in accordance with the Housing Act 2004.
-
-**Issued by:** {{issuer_name}}
-**Position:** {{issuer_position}}
-**Date:** {{certificate_date}}
-
-**Signature:** _________________________
-
----
-
-## ACKNOWLEDGEMENT OF RECEIPT
-
-I/We confirm receipt of:
-1. This Tenancy Deposit Protection Certificate
-2. The prescribed information
-3. Details of how my/our deposit is protected
-
-I/We understand:
-
-- My/our deposit is protected in {{scheme_name}}
-- I/we can challenge deductions using free ADR
-- I/we must provide evidence for any dispute
-- The deposit will be returned promptly if no valid deductions apply
-
-{{#each tenants}}
-**Tenant {{add @index 1}}:**
-
-Signed: _________________________
-
-Name: {{this.name}}
-
-Date: _________________________
-
-{{/each}}
-
----
-
-## KEEP THIS CERTIFICATE SAFE
-
-You will need this information when your tenancy ends. Keep it with your tenancy agreement.
-
-If you lose it, you can contact the scheme directly using your deposit reference: **{{deposit_reference}}**
-
----
-
-**Generated by Landlord Heaven**
-**Document Reference:** {{document_id}}
-**Generated:** {{generation_timestamp}}
-
-**LEGAL BASIS:** Housing Act 2004, The Housing (Tenancy Deposits) (Prescribed Information) Order 2007
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Deposit Protection Record</title>
+<style>{{{print_css}}}
+@page {size:A4; margin:19mm;} body {font:10pt/1.45 Arial,sans-serif;color:#251b39;} h1 {font-size:20pt;text-align:left;} h2 {font-size:11pt;text-align:left;margin:1em 0 .4em;} table {width:100%;border-collapse:collapse;} td {padding:7px;border-bottom:1px solid #e8e2ef;} td:first-child {width:34%;font-weight:bold;} .note {background:#f6f3fb;padding:12px;margin:15px 0;} .closing {break-inside:avoid;}
+</style>
+</head>
+<body>
+<h1>Deposit protection record</h1>
+<div class="note">This records details supplied by the landlord. It is not a certificate issued by the deposit scheme and does not protect a deposit or verify compliance. Keep the actual scheme confirmation and prescribed information with this record.</div>
+<table>
+<tr>
+<td>Property</td>
+<td>{{property_address}}</td>
+</tr>
+<tr>
+<td>Landlord</td>
+<td>{{#if landlord_full_name}}{{landlord_full_name}}{{else}}{{landlord_name}}{{/if}}</td>
+</tr>
+<tr>
+<td>Tenant(s)</td>
+<td>{{#each tenants}}{{this.name}}{{#unless @last}}, {{/unless}}{{/each}}</td>
+</tr>
+<tr>
+<td>Deposit amount</td>
+<td>{{currency deposit_amount}}</td>
+</tr>
+<tr>
+<td>Date received</td>
+<td>{{deposit_received_date}}</td>
+</tr>
+<tr>
+<td>Scheme recorded</td>
+<td>{{scheme_name}}</td>
+</tr>
+<tr>
+<td>Protection date</td>
+<td>{{protection_date}}</td>
+</tr>
+<tr>
+<td>Scheme reference</td>
+<td>{{deposit_reference}}</td>
+</tr>
+<tr>
+<td>Holding method</td>
+<td>{{protection_type}}</td>
+</tr>
+<tr>
+<td>Scheme website</td>
+<td>{{scheme_website}}</td>
+</tr>
+</table>
+<h2>Check against the scheme documents</h2>
+<ul>
+<li>Check the names, address, amount, reference, protection date and holding method against the scheme-issued confirmation.</li>
+<li>Record when the deposit was received and check the applicable protection and prescribed-information deadlines.</li>
+<li>Supply the complete prescribed information and scheme documents, and keep evidence of delivery. This record does not establish that they have been supplied.</li>
+<li>If any detail is unknown, obtain confirmation rather than infer a date or mark compliance complete.</li>
+</ul>
+<div class="closing">
+<h2>Landlord's check</h2>
+<p>Checked by: __________________________ Date: ______________</p>
+<p>Scheme confirmation retained: _____ Prescribed information supplied on: ______________</p>
+</div>
+</body>
+</html>

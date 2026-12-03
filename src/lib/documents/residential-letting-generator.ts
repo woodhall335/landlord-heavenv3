@@ -3619,80 +3619,29 @@ function buildEnglandTenancySetupSummarySections(
 
   return cleanTemplateSections([
     createSection({
-      heading: 'Tenancy Setup Summary',
-      intro:
-        'The front sheet shows whether the tenancy file is ready for signature, what still needs attention, and which supporting records should stay with the agreement after sign-up.',
+      heading: 'Tenancy details and recorded status',
       rows: [
-        { label: 'Property', value: shared.property_address },
-        { label: 'Landlord', value: shared.landlord_name },
-        { label: 'Tenant', value: shared.tenant_names },
         { label: 'Tenancy start date', value: shared.tenancy_start_date },
-        { label: 'Tenancy type', value: 'England assured periodic tenancy' },
         { label: 'Rent', value: formatMoney(shared.rent_amount) || toText(shared.rent_amount) },
         { label: 'Deposit', value: formatMoney(shared.deposit_amount) || toText(shared.deposit_amount) || 'No deposit stated' },
         { label: 'Bills included', value: buildEnglandBillCoverageText(facts) },
         { label: 'Status', value: status.label },
       ],
-      paragraphs: [
-        product === 'england_premium_tenancy_agreement'
-          ? 'The premium agreement anchors the tenancy record and the Premium Management Schedule should be followed alongside it so reporting, inspections, keys, contractor access, and hand-back expectations stay aligned.'
-          : 'The agreement anchors the tenancy record for a straightforward England periodic residential let and should be retained alongside the supporting documents in the file.',
-        status.label === 'READY TO SIGN'
-          ? 'Status meaning: the core tenancy facts are in place and no structured blocker is currently recorded.'
-          : status.label === 'SIGN WITH CHECKS'
-            ? 'Status meaning: the agreement can be used, but the landlord should clear the recorded checks before relying on the file as complete.'
-            : 'Status meaning: essential information or a drafting blocker still needs attention before signature.',
-        'If the tenancy is not set up clearly and consistently, it can affect how issues are handled later, including possession.',
-      ],
+      paragraphs: ['This status reflects the supplied answers. Check the underlying evidence before treating the tenancy file as complete.'],
     }),
     createSection({
-      heading: 'Key Setup Checks',
+      heading: 'Checks and next steps',
       bullets: checks,
-    }),
-    createSection({
-      heading: 'How the File Works',
-      bullets: [
-        'Sets up the tenancy clearly and keeps the core landlord file together from the start.',
-        'Keeps the payment, deposit, utilities, and handover records aligned with the signed agreement.',
-        'Reduces the risk of later confusion, missing evidence, or rebuilding the file when enforcement or possession issues appear.',
-      ],
       paragraphs: [
-        `Supporting documents included: ${buildTenancySummarySupportList(product).join('; ')}.`,
         status.label === 'DO NOT SIGN YET'
-          ? 'Next step: complete the missing essentials or clear the recorded blocker before signature.'
-          : status.label === 'SIGN WITH CHECKS'
-            ? 'Next step: clear the recorded checks, then sign and file the pack together.'
-            : 'Next step: sign the agreement, complete handover, and keep the full pack together as the tenancy record.',
+          ? 'Complete the missing essentials or resolve the recorded blocker before signing the agreement.'
+          : 'Resolve the recorded checks, then sign the agreement, complete the handover records and retain the full tenancy file.',
+        `Supporting records: ${buildTenancySummarySupportList(product).join('; ')}.`,
+        product === 'england_premium_tenancy_agreement'
+          ? 'Use the Premium Management Schedule for the recorded contacts, repairs process, inspections, contractor access, key release and hand-back arrangements.'
+          : '',
       ],
     }),
-    product === 'england_standard_tenancy_agreement'
-      ? createSection({
-          heading: 'What This File Helps Prevent',
-          bullets: [
-            'Unclear rent or payment terms.',
-            'Missing deposit records.',
-            'Poor handover evidence.',
-            'Disputes over keys or utilities.',
-            'Uncertainty if possession later becomes necessary.',
-          ],
-        })
-      : createSection({
-          heading: 'Premium Management Controls',
-          rows: [
-            { label: 'Management contact channel', value: formatPremiumOption(facts.management_contact_channel) },
-            { label: 'Repairs reporting process', value: facts.repair_reporting_contact },
-            { label: 'Inspection window', value: formatPremiumOption(facts.routine_inspection_window) },
-            { label: 'Contractor access process', value: facts.contractor_access_procedure },
-            { label: 'Key release policy', value: facts.contractor_key_release_policy },
-            { label: 'Utilities transfer expectation', value: facts.utilities_transfer_expectation },
-            { label: 'Hand-back expectation', value: facts.handover_expectations },
-          ],
-          bullets: [
-            'If payment is late, the landlord should keep payment records up to date and the tenant should raise any issue promptly in writing.',
-            'Persistent arrears may affect later possession grounds, so the tenancy file should stay current.',
-            'Where an issue arises, the landlord should record it clearly, communicate in writing, and keep the tenancy file updated.',
-          ],
-        }),
   ]);
 }
 
@@ -3807,15 +3756,11 @@ function buildEnglandKeysHandoverSections(
   shared: SharedResidentialData
 ): TemplateSection[] {
   const facts = shared.facts;
-  const occupierLabel = product === 'england_lodger_agreement' ? 'Lodger' : 'Tenant(s)';
 
   return cleanTemplateSections([
     createSection({
       heading: 'Handover Summary',
       rows: [
-        { label: 'Pack', value: formatEnglandProductLabel(product) },
-        { label: 'Property', value: shared.property_address },
-        { label: occupierLabel, value: shared.tenant_names },
         { label: 'Start date', value: shared.tenancy_start_date },
         { label: 'Keys and access devices', value: firstNonEmpty(facts.key_holders_summary, facts.key_return_expectations, 'Record keys, fobs, alarms, and any concierge access devices here.') },
       ],
@@ -4129,16 +4074,14 @@ function getEnglandDepositSchemeDetails(schemeName?: string): EnglandDepositSche
 
 function buildEnglandDepositSupportData(shared: SharedResidentialData): Record<string, any> {
   const facts = shared.facts;
-  const schemeDetails = getEnglandDepositSchemeDetails(facts.deposit_scheme_name || facts.deposit_scheme);
+  const schemeInput = facts.deposit_scheme_name || facts.deposit_scheme;
+  const schemeDetails = schemeInput ? getEnglandDepositSchemeDetails(schemeInput) : { schemeName: 'Not confirmed', schemeWebsite: 'Not confirmed' };
   const schemeMode = `${facts.deposit_scheme || ''} ${facts.deposit_scheme_name || ''}`.toLowerCase();
   const custodial = schemeMode.includes('custodial');
-  const insured = !custodial;
+  const insured = schemeMode.includes('insured');
   const depositReference = facts.deposit_reference_number || 'See scheme confirmation';
   const protectionDate =
-    facts.deposit_protection_date ||
-    facts.prescribed_information_date ||
-    facts.deposit_paid_date ||
-    shared.tenancy_start_date;
+    facts.deposit_protection_date || 'Not confirmed - check the scheme record';
   const tenants = getTenantRecords(facts);
 
   return {
@@ -4162,16 +4105,16 @@ function buildEnglandDepositSupportData(shared: SharedResidentialData): Record<s
       name: tenant.full_name,
       address: (tenant as any).address || shared.property_address,
     })),
-    deposit_received_date: facts.deposit_paid_date || shared.tenancy_start_date || shared.current_date,
+    deposit_received_date: facts.deposit_paid_date || facts.deposit_received_date || 'Not confirmed',
     scheme_name: schemeDetails.schemeName,
     protection_date: protectionDate,
     deposit_reference: depositReference,
-    protection_type: custodial ? 'Custodial' : 'Insured',
+    protection_type: custodial ? 'Custodial' : insured ? 'Insured' : 'Not confirmed',
     custodial,
     insured,
     deposit_holding_method: custodial
       ? 'Custodial scheme - the deposit is held by the scheme'
-      : 'Insured scheme - the deposit is held by the landlord or agent and backed by the scheme',
+      : insured ? 'Insured scheme - the deposit is held by the landlord or agent and backed by the scheme' : 'Check the scheme confirmation for the holding method',
     scheme_address: 'See the deposit scheme website or membership confirmation for the current registered address.',
     scheme_phone: 'See scheme website',
     scheme_email: 'See scheme website',
@@ -4236,6 +4179,24 @@ async function generateEnglandChecklistDocument(
   const rendered = await generateDocument({
     templatePath: '_shared/standalone/checklist_standalone.hbs',
     data: sanitizeResidentialTemplateData({
+      ...shared.facts,
+      deposit_taken: Number(shared.deposit_amount) > 0,
+      deposit_taken_recorded: true,
+      deposit_scheme: shared.facts.deposit_scheme_name || shared.facts.deposit_scheme,
+      eicr_status: shared.facts.eicr_status || (
+        shared.facts.electrical_safety_certificate !== undefined
+          ? isTruthySelection(shared.facts.electrical_safety_certificate)
+            ? 'Recorded as supplied - verify the report'
+            : 'Not recorded as supplied'
+          : undefined
+      ),
+      gas_safety_status: shared.facts.gas_safety_status || (
+        shared.facts.gas_safety_certificate !== undefined
+          ? isTruthySelection(shared.facts.gas_safety_certificate)
+            ? 'Recorded as supplied - verify the certificate'
+            : 'Not recorded as supplied'
+          : undefined
+      ),
       jurisdiction: 'england',
       property_address: shared.property_address,
       landlord_name: shared.landlord_name,
@@ -4266,8 +4227,8 @@ async function generateEnglandDepositSupportDocument(
   const config =
     documentType === 'deposit_protection_certificate'
       ? {
-          title: 'Deposit Protection Certificate',
-          description: 'Standalone certificate confirming the deposit protection scheme details for England.',
+          title: 'Deposit Protection Record',
+          description: 'Landlord record of supplied deposit details, to check against the scheme-issued confirmation.',
           templatePath: 'uk/england/templates/deposit_protection_certificate.hbs',
           fileName: 'deposit_protection_certificate.pdf',
         }
@@ -4336,6 +4297,8 @@ async function generateEnglandPackSupportDocument(
     outputFormat,
     {
       sections: params.sections,
+      compact_support_record: true,
+      hide_execution_block: params.documentType.endsWith('_summary'),
       counterparty_label_display:
         params.counterpartyLabelDisplay || (product === 'england_lodger_agreement' ? 'Lodger' : 'Tenant(s)'),
       signature_parties: [
@@ -4562,6 +4525,8 @@ async function generateModernEnglandPack(
             outputFormat,
             {
               sections: buildEnglandLodgerChecklistSections(shared),
+              compact_support_record: true,
+              hide_execution_block: true,
               signature_parties: [
                 {
                   label: 'Prepared by',

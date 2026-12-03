@@ -96,13 +96,13 @@ export function RentJustificationBuilder({
     <div className={panelClass}>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h3 className="text-xl font-semibold text-slate-950">Justify this rent</h3>
+          <h3 className="text-xl font-semibold text-slate-950">Property features and context</h3>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-            Tick the factors that genuinely apply. They now adjust the supportable range directly, capped at 30%.
+            Record the features that apply. They help explain the property but do not automatically increase its market rent. Use the individual listings to explain and evidence any monetary adjustments.
           </p>
         </div>
         <span className="inline-flex w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-700">
-          {result.score}/100 {result.band}
+          {selectedFactors.length} features recorded
         </span>
       </div>
 
@@ -120,17 +120,16 @@ export function RentJustificationBuilder({
             />
             <span>
               <span className="block font-semibold text-slate-950">{factor.label}</span>
-              <span className="text-xs text-slate-500">{factor.weight > 0 ? '+' : ''}{factor.weight} score</span>
             </span>
           </label>
         ))}
       </div>
 
-      <div className="mt-5 grid gap-3 md:grid-cols-4">
+      {tone !== 'wizard' ? <div className="mt-5 grid gap-3 md:grid-cols-4">
         <div className="rounded-2xl bg-slate-50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Justification uplift</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Automatic feature premium</p>
           <p className="mt-2 text-lg font-semibold text-slate-950">
-            {result.justificationAdjustmentPercent}%
+            None
           </p>
         </div>
         <div className="rounded-2xl bg-slate-50 p-4">
@@ -156,6 +155,8 @@ export function RentJustificationBuilder({
           </p>
         </div>
       </div>
+
+      : null}
 
       <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
         <p className="text-sm leading-6 text-slate-700">{result.summary}</p>

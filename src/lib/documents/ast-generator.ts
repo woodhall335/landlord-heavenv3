@@ -418,16 +418,14 @@ function buildEnglandDepositSupportData(
   enrichedData: Record<string, any>,
   caseId: string
 ): Record<string, any> {
-  const schemeDetails = getEnglandDepositSchemeDetails(data.deposit_scheme_name || data.deposit_scheme);
+  const schemeInput = data.deposit_scheme_name || data.deposit_scheme;
+  const schemeDetails = schemeInput ? getEnglandDepositSchemeDetails(schemeInput) : { schemeName: 'Not confirmed', schemeWebsite: 'Not confirmed' };
   const schemeMode = `${data.deposit_scheme || ''} ${data.deposit_scheme_name || ''}`.toLowerCase();
   const custodial = schemeMode.includes('custodial');
-  const insured = !custodial;
+  const insured = schemeMode.includes('insured');
   const depositReference = data.deposit_reference_number || 'See scheme confirmation';
   const protectionDate =
-    data.deposit_protection_date ||
-    data.prescribed_information_date ||
-    data.deposit_paid_date ||
-    data.tenancy_start_date;
+    data.deposit_protection_date || 'Not confirmed - check the scheme record';
 
   return {
     ...enrichedData,
@@ -439,16 +437,16 @@ function buildEnglandDepositSupportData(
       name: tenant.full_name,
       address: (tenant as any).address || data.property_address,
     })),
-    deposit_received_date: data.deposit_paid_date || data.tenancy_start_date || data.agreement_date,
+    deposit_received_date: data.deposit_paid_date || 'Not confirmed',
     scheme_name: schemeDetails.schemeName,
     protection_date: protectionDate,
     deposit_reference: depositReference,
-    protection_type: custodial ? 'Custodial' : 'Insured',
+    protection_type: custodial ? 'Custodial' : insured ? 'Insured' : 'Not confirmed',
     custodial,
     insured,
     deposit_holding_method: custodial
       ? 'Custodial scheme - the deposit is held by the scheme'
-      : 'Insured scheme - the deposit is held by the landlord or agent and backed by the scheme',
+      : insured ? 'Insured scheme - the deposit is held by the landlord or agent and backed by the scheme' : 'Check the scheme confirmation for the holding method',
     scheme_address: 'See the deposit scheme website or membership confirmation for the current registered address.',
     scheme_phone: 'See scheme website',
     scheme_email: 'See scheme website',
@@ -492,8 +490,8 @@ async function appendEnglandDepositSupportDocuments(
       outputFormat: 'both',
     });
     documents.push({
-      title: 'Deposit Protection Certificate',
-      description: 'Standalone certificate confirming the tenancy deposit protection scheme details.',
+      title: 'Deposit Protection Record',
+      description: 'Landlord record of supplied deposit details, to check against the scheme-issued confirmation.',
       category: 'guidance',
       document_type: 'deposit_protection_certificate',
       html: depositCertificateDoc.html,

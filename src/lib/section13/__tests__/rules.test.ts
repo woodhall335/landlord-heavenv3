@@ -6,6 +6,7 @@ import {
   getEvidenceStrengthBand,
   getSection13PlanRecommendation,
   validateSection13StartDate,
+  addDays,
 } from '@/lib/section13/rules';
 import type { Section13Comparable } from '@/lib/section13/types';
 
@@ -29,6 +30,26 @@ function buildComparable(overrides: Partial<Section13Comparable> = {}): Section1
 }
 
 describe('Section 13 date rules', () => {
+  it.each(['weekly', 'fortnightly', '4-weekly'] as const)('accepts a later valid %s rent-period boundary', frequency => {
+    const input = { tenancyStartDate: '2024-01-01', currentRentFrequency: frequency, serviceDate: '2026-12-03' };
+    const first = validateSection13StartDate(input).earliestValidStartDate!;
+    const days = frequency === 'weekly' ? 7 : frequency === 'fortnightly' ? 14 : 28;
+    const later = validateSection13StartDate({ ...input, proposedStartDate: addDays(first, days * 2) });
+    expect(later.isValid).toBe(true);
+    expect(later.issues).toEqual([]);
+  });
+
+  it('accepts a later month-end boundary and rejects an adjacent day', () => {
+    const input = { tenancyStartDate: '2024-01-31', currentRentFrequency: 'monthly' as const, serviceDate: '2026-12-03' };
+    expect(validateSection13StartDate({ ...input, proposedStartDate: '2027-03-31' }).isValid).toBe(true);
+    expect(validateSection13StartDate({ ...input, proposedStartDate: '2027-03-30' }).isValid).toBe(false);
+  });
+
+  it('rejects impossible dates and inconsistent previous increase history', () => {
+    const input = { tenancyStartDate: '2024-01-01', currentRentFrequency: 'monthly' as const, serviceDate: '2026-12-03' };
+    expect(validateSection13StartDate({ ...input, proposedStartDate: '2027-02-31' }).isValid).toBe(false);
+    expect(validateSection13StartDate({ ...input, proposedStartDate: '2027-03-01', lastRentIncreaseDate: '2023-01-01' }).isValid).toBe(false);
+  });
   it('uses 52 weeks when the annual drift is 6 days or less', () => {
     const result = validateSection13StartDate({
       tenancyStartDate: '2026-04-10',

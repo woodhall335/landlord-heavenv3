@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { scrapeLiveComparables } from '@/lib/section13/scraper';
 
@@ -141,11 +141,75 @@ function mockFetchByUrlMatch(handler: (url: string) => string) {
   });
 }
 
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-05-03T12:00:00Z')); });
+
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
 describe('section13 live comparable scraper', () => {
+  it('does not count a rediscovered listing twice when its address text or price changes', async () => {
+    mockFetchByUrlMatch(url => {
+      if (url.includes('openrent')) return '<html><body>No cards</body></html>';
+      if (url.includes('includeLetAgreed=true')) return buildRightmoveHtml([
+        buildRightmoveProperty(0, { displayAddress: 'Different description of the same property',
+          price: { amount: 1100, frequency: 'monthly' } }),
+        buildRightmoveProperty(1),
+      ]);
+      return buildRightmoveHtml([buildRightmoveProperty(0)]);
+    });
+    const result = await scrapeLiveComparables('LS1 4AP', 2);
+    expect(result.comparables).toHaveLength(2);
+    expect(new Set(result.comparables.map(item => item.sourceUrl)).size).toBe(2);
+    expect(result.summary).toContain('More evidence is needed');
+  });
+
+  it('runs the fallback despite a large initial result when all initial dates are too old', async () => {
+    mockFetchByUrlMatch(url => {
+      if (url.includes('openrent')) return '<html><body>No cards</body></html>';
+      if (url.includes('includeLetAgreed=true')) return buildRightmoveHtml([30, 31, 32].map(index =>
+        buildRightmoveProperty(index, { displayStatus: 'Let agreed', distance: 1.5,
+          price: { amount: 950, frequency: 'monthly' } })));
+      return buildRightmoveHtml(Array.from({ length: 10 }, (_, index) =>
+        buildRightmoveProperty(index, { listingUpdate: { listingUpdateDate: '2025-01-01' } })));
+    });
+    const result = await scrapeLiveComparables('LS1 4AP', 2);
+    expect(result.comparables.filter(item => item.metadata?.listingStatus === 'let_agreed')).toHaveLength(3);
+    expect(result.summary).toContain('3 usable dated matches');
+  });
+  it('requests retained listings only when needed and preserves dates and advertised status', async () => {
+    const requests: string[] = [];
+    mockFetchByUrlMatch(url => {
+      requests.push(url);
+      if (url.includes('openrent')) return '<html><body>No cards</body></html>';
+      if (url.includes('includeLetAgreed=true')) return buildRightmoveHtml([1, 2].map(index =>
+        buildRightmoveProperty(index, { displayStatus: 'Let agreed',
+          listingUpdate: { listingUpdateReason: 'Added', listingUpdateDate: '2026-01-20' },
+        })));
+      return buildRightmoveHtml([buildRightmoveProperty(0)]);
+    });
+    const result = await scrapeLiveComparables('LS1 4AP', 2);
+    expect(result.success).toBe(true);
+    expect(requests.some(url => url.includes('includeLetAgreed=true'))).toBe(true);
+    expect(result.comparables).toHaveLength(3);
+    const retained = result.comparables.filter(item => item.metadata?.listingStatus === 'let_agreed');
+    expect(retained).toHaveLength(2);
+    expect(retained.every(item => item.sourceDateValue === '2026-01-20' && item.metadata?.rentEvidenceKind === 'advertised')).toBe(true);
+    expect(result.summary).toContain('2 additional listings found');
+    expect(result.summary).toContain('3 usable dated matches');
+  });
+
+  it('does not run an extra retained search when recent matches are sufficient', async () => {
+    const requests: string[] = [];
+    mockFetchByUrlMatch(url => {
+      requests.push(url);
+      return url.includes('openrent') ? '<html><body>No cards</body></html>' :
+        buildRightmoveHtml([0, 1, 2].map(index => buildRightmoveProperty(index)));
+    });
+    await scrapeLiveComparables('LS1 4AP', 2);
+    expect(requests.some(url => url.includes('includeLetAgreed=true'))).toBe(false);
+  });
   it('parses Rightmove comparables and keeps the outcode in the summary', async () => {
     mockFetchByUrl({
       rightmove: buildRightmoveHtml(
@@ -243,7 +307,7 @@ describe('section13 live comparable scraper', () => {
     );
   });
 
-  it('uses the 2-year fallback mode when fewer than three live comparables are available', async () => {
+  it('honestly reports a retained search that adds no further listings', async () => {
     mockFetchByUrl({
       rightmove: buildRightmoveHtml([
         buildRightmoveProperty(0, {
@@ -265,8 +329,9 @@ describe('section13 live comparable scraper', () => {
     }
 
     expect(result.comparables).toHaveLength(2);
-    expect(result.searchFallbackMode).toBe('older_2_year');
-    expect(result.summary).toContain('older comparable evidence up to 2 years was included');
+    expect(result.searchFallbackMode).toBe('exact');
+    expect(result.summary).toContain('0 additional listings found');
+    expect(result.summary).toContain('not a complete archive');
   });
 
   it('broadens subtype searches to parent property type when exact evidence is thin', async () => {

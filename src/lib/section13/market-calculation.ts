@@ -29,7 +29,7 @@ function percentile(sortedValues: number[], quantile: number): number | null {
 function toUtcDate(value: string | null | undefined): Date | null {
   if (!value) return null;
   const date = new Date(`${value}T00:00:00.000Z`);
-  return Number.isNaN(date.getTime()) ? null : date;
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? null : date;
 }
 
 function capitalize(value: string): string {
@@ -109,7 +109,9 @@ function readComparableFurnishedStatus(comparable: Section13Comparable): string 
 function getFreshnessDays(comparable: Section13Comparable, now: Date): number | null {
   const sourceDate = toUtcDate(comparable.sourceDateValue || null);
   if (!sourceDate) return null;
-  return Math.max(0, Math.round((now.getTime() - sourceDate.getTime()) / DAY_MS));
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  if (sourceDate.getTime() > today) return null;
+  return Math.floor((today - sourceDate.getTime()) / DAY_MS);
 }
 
 function getFreshnessBand(days: number | null): Section13ComparableFreshnessBand {
@@ -127,7 +129,7 @@ function getFreshnessLabel(days: number | null, band: Section13ComparableFreshne
     return `${days} days old (included only if recent matches are limited)`;
   }
   if (band === 'older_2_year_fallback') {
-    return `${days} days old (older fallback evidence within 2 years)`;
+    return `${days} days old (context only; outside the 180-day calculation window)`;
   }
   return `${days} days old (stale)`;
 }
@@ -255,9 +257,9 @@ function buildProvisionalAssessment(
   if (freshnessBand === 'extended_180') {
     reasonParts.push('Older comparable inside the 180-day fallback window.');
   } else if (freshnessBand === 'older_2_year_fallback') {
-    reasonParts.push('Older fallback comparable inside the 2-year fallback window.');
+    reasonParts.push('Older than 180 days; retained for context and not used in the suggested rent.');
   } else if (freshnessBand === 'stale') {
-    reasonParts.push('Older than 2 years or missing a reliable source date.');
+    reasonParts.push('Older than 2 years, future-dated, or missing a reliable source date.');
   }
 
   if (bedroomDifference === 1) {
@@ -298,7 +300,7 @@ function buildProvisionalAssessment(
   ) {
     initialRelevanceBand = 'outlier';
   } else if (
-    freshnessBand === 'fresh_90' &&
+    (freshnessBand === 'fresh_90' || freshnessBand === 'extended_180') &&
     (bedroomDifference == null || bedroomDifference === 0) &&
     !propertyTypeMismatch &&
     !propertySubtypeMismatch &&
@@ -338,73 +340,26 @@ function buildMedian(values: number[]): number | null {
   return percentile(sorted, 0.5);
 }
 
+function isWithinCalculationWindow(item: ProvisionalAssessment): boolean {
+  return item.freshnessDays != null && item.freshnessDays >= 0 && item.freshnessDays <= EXTENDED_FRESHNESS_DAYS;
+}
+
 function selectUsedComparableIds(
   provisional: ProvisionalAssessment[]
 ): { usedIds: Set<string>; freshnessWindowUsed: 90 | 180 | 730 } {
-  const getId = (item: ProvisionalAssessment) =>
-    item.comparable.id || `${item.comparable.addressSnippet}|${item.comparable.sortOrder}`;
   const selected = new Set<string>();
-
-  const pushAll = (items: ProvisionalAssessment[]) => {
-    items.forEach((item) => selected.add(getId(item)));
-  };
-
-  const strongFresh = provisional.filter(
-    (item) => item.initialRelevanceBand === 'strong_match' && item.freshnessBand === 'fresh_90'
-  );
-  pushAll(strongFresh);
-
-  let freshnessWindowUsed: 90 | 180 | 730 = 90;
-
-  if (selected.size < 3) {
-    freshnessWindowUsed = 180;
-    pushAll(
-      provisional.filter(
-        (item) => item.initialRelevanceBand === 'strong_match' && item.freshnessBand === 'extended_180'
-      )
-    );
+  const eligible = provisional.filter(isWithinCalculationWindow);
+  // Age is an evidence policy, not a statutory admissibility cut-off.
+  for (const band of ['fresh_90', 'extended_180'] as const) {
+    for (const relevance of ['strong_match', 'partial_match'] as const) {
+      if (selected.size >= 3) break;
+      eligible.filter(item => item.freshnessBand === band && item.initialRelevanceBand === relevance)
+        .forEach(item => selected.add(item.comparable.id || `${item.comparable.addressSnippet}|${item.comparable.sortOrder}`));
+    }
   }
-
-  if (selected.size < 3) {
-    freshnessWindowUsed = 730;
-    pushAll(
-      provisional.filter(
-        (item) =>
-          item.initialRelevanceBand === 'strong_match' &&
-          item.freshnessBand === 'older_2_year_fallback'
-      )
-    );
-  }
-
-  if (selected.size < 3) {
-    pushAll(
-      provisional.filter(
-        (item) => item.initialRelevanceBand === 'partial_match' && item.freshnessBand === 'fresh_90'
-      )
-    );
-  }
-
-  if (selected.size < 3) {
-    freshnessWindowUsed = 180;
-    pushAll(
-      provisional.filter(
-        (item) => item.initialRelevanceBand === 'partial_match' && item.freshnessBand === 'extended_180'
-      )
-    );
-  }
-
-  if (selected.size < 3) {
-    freshnessWindowUsed = 730;
-    pushAll(
-      provisional.filter(
-        (item) =>
-          item.initialRelevanceBand === 'partial_match' &&
-          item.freshnessBand === 'older_2_year_fallback'
-      )
-    );
-  }
-
-  return { usedIds: selected, freshnessWindowUsed };
+  const extendedUsed = eligible.some(item => item.freshnessBand === 'extended_180' &&
+    selected.has(item.comparable.id || `${item.comparable.addressSnippet}|${item.comparable.sortOrder}`));
+  return { usedIds: selected, freshnessWindowUsed: extendedUsed ? 180 : 90 };
 }
 
 function buildReasonDetail(
@@ -428,6 +383,10 @@ function buildReasonDetail(
         ? `Landlord marked this listing as ${actionLabel}: ${usageOverrideReason}.`
         : `Landlord marked this listing as ${actionLabel}.`
     );
+  }
+
+  if (usageOverride === 'used' && !isWithinCalculationWindow(provisional)) {
+    reasons.push('The request to use this listing was not applied: automatic calculations require a valid source date within the last 180 days.');
   }
 
   if (inClusterOutlier) {
@@ -571,7 +530,7 @@ export function buildSection13MarketCalculation(
   const likeForLikePool = provisional.filter(
     (item) =>
       item.initialRelevanceBand !== 'outlier' &&
-      item.freshnessBand !== 'stale' &&
+      isWithinCalculationWindow(item) &&
       (item.bedroomDifference == null || item.bedroomDifference <= 1) &&
       !item.severePropertyTypeMismatch &&
       !item.propertyTypeMismatch &&
@@ -608,7 +567,7 @@ export function buildSection13MarketCalculation(
     item.comparable.id || `${item.comparable.addressSnippet}|${item.comparable.sortOrder}`;
   const forcedUsedIds = new Set(
     filtered
-      .filter((item) => getComparableUsageOverride(item.comparable) === 'used')
+      .filter((item) => getComparableUsageOverride(item.comparable) === 'used' && isWithinCalculationWindow(item))
       .map((item) => getId(item))
   );
   const forcedContextIds = new Set(
@@ -658,6 +617,7 @@ export function buildSection13MarketCalculation(
     .map((item) => item.rentPcmAdjusted)
     .filter((value) => value > 0)
     .sort((a, b) => a - b);
+  selection.freshnessWindowUsed = usedComparables.some(item => item.freshnessBand === 'extended_180') ? 180 : 90;
   const marketLow = percentile(usedAdjusted, 0.25);
   const marketMedian = percentile(usedAdjusted, 0.5);
   const marketHigh = percentile(usedAdjusted, 0.75);
@@ -688,9 +648,12 @@ export function buildSection13MarketCalculation(
         : 'weak';
   const adjustmentsApplied = usedComparables.some((item) => item.rentPcmRaw !== item.rentPcmAdjusted);
 
-  const proposedRentMonthly =
-    state.preview?.proposedRentMonthly ??
-    (state.proposal.proposedRentAmount == null ? null : Number(state.proposal.proposedRentAmount));
+  // A previous preview may describe a different rent; always use the current answers.
+  const monthlyMultiplier = state.tenancy.currentRentFrequency === 'weekly' ? 52 / 12 :
+    state.tenancy.currentRentFrequency === 'fortnightly' ? 26 / 12 :
+      state.tenancy.currentRentFrequency === '4-weekly' ? 13 / 12 : 1;
+  const proposedRentMonthly = state.proposal.proposedRentAmount == null ? null :
+    Number(state.proposal.proposedRentAmount) * monthlyMultiplier;
   const aboveRange = proposedRentMonthly != null && justifiedMarketHigh != null && proposedRentMonthly > justifiedMarketHigh;
   const aboveMedian = proposedRentMonthly != null && justifiedMarketMedian != null && proposedRentMonthly > justifiedMarketMedian;
   const dateWarnings = (state.preview?.validationIssues?.length || 0) > 0;
@@ -755,10 +718,7 @@ export function buildSection13MarketCalculation(
     justificationAdjustmentPercent: justificationAdjustment.percent,
     justificationAdjustmentFactors: justificationAdjustment.adjustmentFactors.map((factor) => factor.label),
     justificationAdjustmentCapped: justificationAdjustment.capped,
-    olderFallbackSearchUsed:
-      olderFallbackUsedCount > 0 ||
-      selection.freshnessWindowUsed === 730 ||
-      String(state.comparablesMeta.searchFallbackMode || '').includes('older_2_year'),
+    olderFallbackSearchUsed: olderFallbackUsedCount > 0,
     totalComparableCount: assessments.length,
     usedComparableCount: usedComparables.length,
     sourceBackedUsedCount,

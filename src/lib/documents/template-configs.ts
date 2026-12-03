@@ -348,7 +348,7 @@ export function getASTTemplates(
       {
         id: 'deposit-protection-cert',
         templatePath: 'uk/england/templates/deposit_protection_certificate.hbs',
-        title: 'Deposit Protection Certificate',
+        title: 'Deposit Protection Record',
         type: 'certificate',
         description: 'Template for recording deposit protection',
         category: 'checklist',

@@ -64,11 +64,11 @@ describe('England Section 8 support document templates', () => {
     expect(template).toContain('{{pack_summary_title}}');
     expect(template).toContain('{{status_label}}');
     expect(template).toContain('{{#each compliance_status_items}}');
-    expect(template).toContain('{{#each what_this_pack_does}}');
-    expect(template).toContain('{{#each journey_steps}}');
-    expect(template).toContain('{{journey_title}}');
+    expect(template).toContain('Case at a glance');
+    expect(template).toContain('Recorded compliance checks');
+    expect(template).toContain('Confirm the underlying evidence');
     expect(template).toContain('{{next_step_text}}');
-    expect(template).toContain('Case Risks &amp; Compliance');
+    expect(template).toContain('Points to resolve or keep under review');
   });
 
   it('renders the what-happens-next page for England Section 8 packs', () => {

@@ -72,8 +72,8 @@ const PREVIEW_DOCS: Record<
       },
       {
         key: 'deposit_protection_certificate',
-        title: 'Deposit Protection Certificate',
-        description: 'Standalone certificate confirming the tenancy deposit scheme details.',
+        title: 'Deposit Protection Record',
+        description: 'Landlord-supplied deposit details to check against the scheme-issued confirmation.',
         filename: 'deposit-protection-certificate-preview.webp',
       },
       {
@@ -104,8 +104,8 @@ const PREVIEW_DOCS: Record<
       },
       {
         key: 'deposit_protection_certificate',
-        title: 'Deposit Protection Certificate',
-        description: 'Standalone certificate confirming the tenancy deposit scheme details.',
+        title: 'Deposit Protection Record',
+        description: 'Landlord-supplied deposit details to check against the scheme-issued confirmation.',
         filename: 'deposit-protection-certificate-preview.webp',
       },
       {

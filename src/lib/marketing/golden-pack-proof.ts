@@ -147,13 +147,13 @@ const PREVIEW_HINTS: Partial<Record<GoldenPackKey, Record<string, string[]>>> = 
   england_standard_tenancy_agreement: {
     england_standard_tenancy_agreement: ['tenancy agreement'],
     pre_tenancy_checklist_england: ['compliance checklist'],
-    deposit_protection_certificate: ['deposit protection certificate'],
+    deposit_protection_certificate: ['deposit protection certificate', 'deposit protection record'],
     tenancy_deposit_information: ['prescribed information pack'],
   },
   england_premium_tenancy_agreement: {
     england_premium_tenancy_agreement: ['tenancy agreement'],
     pre_tenancy_checklist_england: ['compliance checklist'],
-    deposit_protection_certificate: ['deposit protection certificate'],
+    deposit_protection_certificate: ['deposit protection certificate', 'deposit protection record'],
     tenancy_deposit_information: ['prescribed information pack'],
     england_premium_management_schedule: ['property maintenance guide'],
     england_keys_handover_record: ['key schedule'],

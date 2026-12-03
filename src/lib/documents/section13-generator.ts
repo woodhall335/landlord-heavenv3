@@ -19,6 +19,9 @@ import {
 import { generateProofOfServicePDF } from '@/lib/documents/proof-of-service-generator';
 import { toWinAnsiSafeText } from '@/lib/documents/pdf-safe-text';
 import { getReliableComparableDistanceMiles } from '@/lib/section13/comparable-distance';
+import { buildSection13Findings } from '@/lib/section13/findings';
+import { SUPPORT_ARTWORK_POLICY } from './support-artwork';
+import { normalizeSection13JustificationFactors, SECTION13_SELECTABLE_JUSTIFICATION_FACTORS } from '@/lib/section13/rent-justification';
 import {
   SECTION13_CHALLENGE_EXPLAINER,
   SECTION13_EVIDENCE_EXPLAINER,
@@ -900,13 +903,21 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
   const logoBytes = await getBrandLogoBytes();
   const logoImage = logoBytes ? await pdfDoc.embedPng(logoBytes) : null;
   const imageCache = new Map<string, PDFImage | null>();
+  let backgroundArtwork: PDFImage | null = null;
+  try {
+    backgroundArtwork = await pdfDoc.embedJpg(await fs.readFile(path.join(
+      process.cwd(), 'config/jurisdictions/_shared/print/illustrations/rent-increase-watercolour-print.jpg'
+    )));
+  } catch {
+    // The report remains usable if an optional illustration asset is unavailable.
+  }
   let page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let cursorY = PAGE_HEIGHT - MARGIN_Y;
   const compactFrontPage = title === 'Rent Increase Summary';
-  const titleFontSize = compactFrontPage ? 16.5 : 17;
-  const headingFontSize = compactFrontPage ? 12.2 : 13;
-  const bodyFontSize = compactFrontPage ? 9.35 : 10.25;
-  const bodyLineHeight = compactFrontPage ? 13.15 : 15.2;
+  const titleFontSize = 18;
+  const headingFontSize = 11.5;
+  const bodyFontSize = 9.7;
+  const bodyLineHeight = 13.4;
   const contentBottom = compactFrontPage ? 43 : MARGIN_Y;
   const brandText = rgb(0.204, 0.141, 0.373);
   const brandTextStrong = rgb(0.141, 0.09, 0.247);
@@ -974,6 +985,25 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
   };
 
   const drawHeader = () => {
+    if (backgroundArtwork) {
+      const height = SUPPORT_ARTWORK_POLICY.heightMm * 72 / 25.4;
+      const scale = Math.max(PAGE_WIDTH / backgroundArtwork.width, height / backgroundArtwork.height);
+      const imageWidth = backgroundArtwork.width * scale;
+      const imageHeight = backgroundArtwork.height * scale;
+      page.drawImage(backgroundArtwork, { x: (PAGE_WIDTH - imageWidth) / 2, y: 0,
+        width: imageWidth, height: imageHeight, opacity: SUPPORT_ARTWORK_POLICY.opacity });
+      if (imageHeight > height) {
+        page.drawRectangle({ x: 0, y: height, width: PAGE_WIDTH, height: imageHeight - height,
+          color: rgb(1, 1, 1) });
+      }
+      const fadeHeight = height * SUPPORT_ARTWORK_POLICY.fadeEndPercent / 100;
+      const steps = 48;
+      for (let index = 0; index < steps; index += 1) {
+        page.drawRectangle({ x: 0, y: height - fadeHeight * (index + 1) / steps,
+          width: PAGE_WIDTH, height: fadeHeight / steps + 0.1,
+          color: rgb(1, 1, 1), opacity: 1 - index / (steps - 1) });
+      }
+    }
     let headerY = PAGE_HEIGHT - MARGIN_Y;
 
     drawRentIncreaseHeaderArtwork();
@@ -986,7 +1016,7 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
         width: scaled.width,
         height: scaled.height,
       });
-      headerY -= scaled.height + (compactFrontPage ? 14 : 18);
+      headerY -= scaled.height + (compactFrontPage ? 24 : 26);
     } else {
       page.drawText(safeText(SECTION13_BRAND_LABEL), {
         x: MARGIN_X,
@@ -998,7 +1028,7 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
       headerY -= 16;
     }
 
-    for (const titleLine of wrapText(title, bold, titleFontSize, CONTENT_WIDTH)) {
+    for (const titleLine of wrapText(title, bold, titleFontSize, CONTENT_WIDTH - 70)) {
       page.drawText(safeText(titleLine), {
         x: MARGIN_X,
         y: headerY,
@@ -1176,6 +1206,7 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
             ? `${getReliableComparableDistanceMiles(comparable)!.toFixed(2)} miles away`
             : null,
           comparable.sourceDateValue ? `source date ${formatDateUk(comparable.sourceDateValue)}` : null,
+          comparable.metadata?.listingStatus === 'let_agreed' ? 'Let agreed; achieved rent unconfirmed' : null,
         ].filter(Boolean).join(' | '),
         `Source: ${comparable.source}${comparable.sourceUrl ? ' | listing link saved in case file' : ''}`,
       ].filter(Boolean);
@@ -1215,7 +1246,9 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
     const totalParagraphHeight = paragraphHeights.reduce((sum, value) => sum + value, 0);
 
     if (block.heading && block.variant !== 'callout') {
-      ensureSpace(28);
+      // Keep a heading with its first paragraph, and short closing sections together.
+      const keepHeight = totalParagraphHeight < 140 ? totalParagraphHeight : (paragraphHeights[0] || 0);
+      ensureSpace(32 + keepHeight);
       page.drawText(safeText(block.heading), {
         x: MARGIN_X,
         y: cursorY,
@@ -2193,6 +2226,7 @@ async function buildRentIncreaseSummaryPdf(
 ): Promise<Uint8Array> {
   const resolvedState = getSnapshotState(state, snapshot);
   const preview = getResolvedPreview(resolvedState, snapshot);
+  const findings = buildSection13Findings(resolvedState, getSnapshotComparables(comparables, snapshot), preview || undefined);
 
   return createNarrativePdf(
     'Rent Increase Summary',
@@ -2220,12 +2254,8 @@ async function buildRentIncreaseSummaryPdf(
       {
         heading: 'Evidence footing',
         lines: [
-          buildComparableGroundingSentence(resolvedState, comparables, snapshot),
-          `Current case position: ${buildConclusionSentence(resolvedState, snapshot)}`,
-          ...(preview?.marketCalculation?.explanationText || []),
-          preview?.warnings?.length
-            ? `Current warnings: ${preview.warnings.join(' ')}`
-            : 'No immediate structured warning is recorded from the current comparable and service checks, but the file should still be reviewed before service.',
+          findings.market,
+          findings.evidence,
         ],
       },
       {
@@ -2238,6 +2268,7 @@ async function buildRentIncreaseSummaryPdf(
       {
         heading: 'Service and validity checks',
         lines: [
+          findings.timing,
           'Final check before service: use the correct Form 4A, give at least two months\' notice, keep the service method recorded, and make sure the current and proposed rent figures match across the notice and supporting papers.',
           'If the tenant queries the increase, reply from the same comparable evidence and consider a written agreement if a revised figure or later start date is accepted.',
         ],
@@ -2337,7 +2368,7 @@ async function buildCoverLetterPdf(
       `Please find enclosed Form 4A for ${buildPropertyAddress(resolvedState)}, together with the rent increase report and service record. The report sets out the comparable market evidence relied on for the proposed figure.`,
       `${buildComparableGroundingSentence(resolvedState, [], snapshot)} The proposed rent sits ${getMedianPositionFragment(resolvedState, snapshot)}.`,
       `${buildConclusionSentence(resolvedState, snapshot)} ${buildBandingSummary(resolvedState, snapshot)}${warningText}`,
-      `The notice has been recorded as served by ${buildServiceMethodLabel(resolvedState)} on ${formatDateUk(resolvedState.proposal.serviceDate) || 'the service date recorded in the file'}.`,
+      `The planned service method is ${buildServiceMethodLabel(resolvedState)}, with ${formatDateUk(resolvedState.proposal.serviceDate) || 'a date to be confirmed'} entered for service. Complete the separate service record with the actual delivery details after service.`,
       SECTION13_TRIBUNAL_WARNING,
       'Please contact me using the details above if you would like to discuss the proposed rent before the start date. Any agreed change should be confirmed in writing.',
     ],
@@ -2359,14 +2390,13 @@ async function buildJustificationReportPdf(
     snapshot,
   });
   const manualJustification = resolvedState.adjustments.manualJustification?.trim();
-  const justificationFactors = preview?.justificationAdjustmentFactors || [];
+  const justificationFactors = normalizeSection13JustificationFactors(resolvedState.adjustments.justificationFactors)
+    .map(id => SECTION13_SELECTABLE_JUSTIFICATION_FACTORS.find(factor => factor.id === id)!.label);
   const justificationAdjustmentLines = [
     justificationFactors.length > 0
-      ? `Selected justification factors: ${justificationFactors.join(', ')}.`
-      : 'No selected justification factors have been applied to the supportable range.',
-    `Justification adjustment: ${preview?.justificationAdjustmentPercent || 0}%${
-      preview?.justificationAdjustmentCapped ? ' after the 30% cap' : ''
-    }.`,
+      ? `Recorded property features: ${justificationFactors.join(', ')}.`
+      : 'No additional property features were recorded.',
+    'No automatic percentage premium is added for selected features. Any monetary adjustment must be explained against an individual comparable.',
     `Raw comparable range: lower quartile ${formatCurrency(preview?.rawLowerQuartile)} pcm | median ${formatCurrency(preview?.rawMedian)} pcm | upper quartile ${formatCurrency(preview?.rawUpperQuartile)} pcm.`,
     `Adjusted supportable range: lower quartile ${formatCurrency(preview?.lowerQuartile)} pcm | median ${formatCurrency(preview?.median)} pcm | upper quartile ${formatCurrency(preview?.upperQuartile)} pcm.`,
     preview?.proposedRentMonthly != null && preview?.upperQuartile != null && preview.proposedRentMonthly > preview.upperQuartile
@@ -2377,7 +2407,7 @@ async function buildJustificationReportPdf(
     {
       variant: 'intro',
       lines: [
-        'This report explains why the proposed rent is supported by local comparable evidence.',
+        'This report assesses the proposed rent against the recorded local comparable evidence, including any weaknesses.',
         buildConclusionSentence(resolvedState, snapshot),
         casePosition.justification,
         `Property: ${buildPropertyAddress(resolvedState)}`,
@@ -2422,7 +2452,7 @@ async function buildJustificationReportPdf(
       ],
     },
     {
-      heading: 'Justification-weighted calculation',
+      heading: 'Comparable calculation and property context',
       lines: justificationAdjustmentLines,
     },
     {
@@ -2490,7 +2520,7 @@ async function buildDefenceGuidePdf(state: Section13State): Promise<Uint8Array> 
         lines: [
           'This guide shows how to present the Section 13 file clearly if the tenant refers the notice to the tribunal.',
           casePosition.defensive,
-          buildBandSummaryLine(state),
+          buildSection13Findings(state, [], preview).evidence,
         ],
       },
       {
@@ -2641,6 +2671,7 @@ async function buildTribunalArgumentSummaryPdf(
   const resolvedState = getSnapshotState(state, snapshot);
   const preview = getResolvedPreview(resolvedState, snapshot);
   const resolvedComparables = getSnapshotComparables(comparables, snapshot);
+  const findings = buildSection13Findings(resolvedState, resolvedComparables, preview || undefined);
   const casePosition = getCasePositionVariants({
     state: resolvedState,
     comparables: resolvedComparables,
@@ -2660,13 +2691,7 @@ async function buildTribunalArgumentSummaryPdf(
       },
       {
         heading: 'Argument in brief',
-        lines: [
-          'The proposal should be judged by reference to nearby open-market comparables, not by the size of the increase from the previous rent alone.',
-          casePosition.defensive,
-          preview?.challengeReasonSummary || 'Challenge reasoning is not available yet.',
-          preview?.saferRangeGuidance || 'No safer-range guidance is currently needed from the market calculation.',
-          buildJustificationNarrativeText(resolvedState, snapshot),
-        ],
+        lines: [casePosition.defensive, ...findings.responseParagraphs],
       },
       {
         heading: 'Strength of the evidence',

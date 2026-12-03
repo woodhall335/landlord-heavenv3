@@ -1,3 +1,5 @@
+import { createEmptySection13State } from './facts';
+import { buildSection13MarketCalculation } from './market-calculation';
 import { maybeNormalizeUkPostcode } from './postcode';
 import { buildComparableFromPartial } from './server';
 import { getReliableComparableDistanceMiles } from './comparable-distance';
@@ -191,13 +193,14 @@ function applySearchMetadata(
   }));
 }
 
-function buildRightmoveOutcodeUrl(postcode: string, propertyType?: string | null): string {
+function buildRightmoveOutcodeUrl(postcode: string, propertyType?: string | null, includeLetAgreed = false): string {
   const outcode = getOutcode(postcode);
   const propertyTypes = getRightmovePropertyTypeQuery(propertyType);
   const url = new URL(`https://${RIGHTMOVE_DOMAIN}/property-to-rent/${outcode}.html`);
   if (propertyTypes) {
     url.searchParams.set('propertyTypes', propertyTypes);
   }
+  if (includeLetAgreed) url.searchParams.set('includeLetAgreed', 'true');
   return url.toString();
 }
 
@@ -447,6 +450,12 @@ function buildComparableFromRightmoveProperty(
         listingSource: 'rightmove',
         rightmoveId: property?.id ?? null,
         listingUpdateReason: listingUpdateReason || null,
+        listingStatus: property?.letAgreed === true || /let agreed/i.test(String(property?.displayStatus || property?.status || ''))
+          ? 'let_agreed' : 'unknown',
+        rentEvidenceKind: 'advertised',
+        retrievedAt: new Date().toISOString(),
+        sourceDateBasis: sourceDateKind,
+        retainedSearch: context.pageUrl.includes('includeLetAgreed=true'),
         outcodeSearch: getOutcode(context.postcode),
         subjectPropertyType: context.propertyType || null,
       },
@@ -463,13 +472,25 @@ function selectBedroomPrioritizedComparables(
     return comparables.slice(0, MAX_COMPARABLES);
   }
 
-  const exact = comparables.filter((item) => item.bedrooms === bedrooms);
+  const today = new Date();
+  const dayStart = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const eligibleDate = (item: Section13Comparable) => {
+    const value = item.sourceDateValue;
+    const date = value ? new Date(`${value}T00:00:00Z`) : null;
+    if (!date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return false;
+    const age = (dayStart - date.getTime()) / 86400000;
+    return age >= 0 && age <= 180;
+  };
+  const ranked = [...comparables].sort((a, b) => Number(eligibleDate(b)) - Number(eligibleDate(a)));
+  const exact = ranked.filter((item) => item.bedrooms === bedrooms);
   if (exact.length >= 5) {
     return exact.slice(0, MAX_COMPARABLES);
   }
 
-  return [...comparables]
+  return ranked
     .sort((a, b) => {
+      const dateRank = Number(eligibleDate(b)) - Number(eligibleDate(a));
+      if (dateRank) return dateRank;
       const diffA = Number.isFinite(Number(a.bedrooms))
         ? Math.abs(Number(a.bedrooms) - bedrooms)
         : 99;
@@ -490,8 +511,20 @@ function dedupeComparables(
   bedrooms: number
 ): Section13Comparable[] {
   const deduped = new Map<string, Section13Comparable>();
+  const byUrl = new Map<string, Section13Comparable>();
+  comparables.forEach((item, index) => {
+    let key = `unlinked-${index}`;
+    try {
+      if (item.sourceUrl) {
+        const url = new URL(item.sourceUrl);
+        key = `${url.hostname.toLowerCase()}${url.pathname.replace(/\/$/, '')}`;
+      }
+    } catch { /* An invalid source URL must not merge unrelated records. */ }
+    const previous = byUrl.get(key);
+    if (!previous || (item.sourceDateValue || '') > (previous.sourceDateValue || '')) byUrl.set(key, item);
+  });
 
-  for (const item of comparables) {
+  for (const item of byUrl.values()) {
     const normalizedAddress = (item.addressSnippet || '')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, ' ')
@@ -863,7 +896,7 @@ function extractComparablesFromOpenRentHtml(
           source: 'scraped',
           sourceUrl: normalizeUrlPath(href, OPENRENT_DOMAIN),
           sourceDomain: OPENRENT_DOMAIN,
-          sourceDateKind: 'published',
+          sourceDateKind: 'reduced_or_updated',
           sourceDateValue,
           addressSnippet: titleShape.addressSnippet || title,
           propertyType: titleShape.propertyType,
@@ -884,6 +917,10 @@ function extractComparablesFromOpenRentHtml(
           metadata: {
             imageUrl,
             listingSource: 'openrent',
+            listingStatus: /let\s+agreed/i.test(stripHtml(block)) ? 'let_agreed' : 'unknown',
+            rentEvidenceKind: 'advertised',
+            retrievedAt: new Date().toISOString(),
+            sourceDateBasis: 'portal_hours_live',
             openRentListingId: listingIdMatch?.[1] || null,
             hoursLive: Number.isFinite(hoursAgo) ? hoursAgo : null,
             outcodeSearch: getOutcode(context.postcode),
@@ -929,10 +966,11 @@ async function scrapeOpenRentViaDirect(
 async function scrapeRightmoveSource(
   postcode: string,
   bedrooms: number,
-  propertyType?: string | null
+  propertyType?: string | null,
+  includeLetAgreed = false
 ): Promise<{ result: SourceScrapeSuccess | null; status: ComparableSourceStatus }> {
   const normalizedPostcode = maybeNormalizeUkPostcode(postcode) || postcode.toUpperCase();
-  const url = buildRightmoveOutcodeUrl(normalizedPostcode, propertyType);
+  const url = buildRightmoveOutcodeUrl(normalizedPostcode, propertyType, includeLetAgreed);
 
   const directResult = await scrapeRightmoveViaDirect(url, normalizedPostcode, bedrooms, propertyType).catch(
     () => null
@@ -1134,7 +1172,7 @@ async function scrapeLiveComparablesOnce(
   );
 }
 
-export async function scrapeLiveComparables(
+async function scrapeCurrentComparables(
   postcode: string,
   bedrooms: number,
   propertyType?: string | null
@@ -1158,11 +1196,11 @@ export async function scrapeLiveComparables(
         success: true,
         comparables: exactResult.comparables,
         source: 'blended_live',
-        summary: `Current live evidence was thin, so older comparable evidence up to 2 years was included in the calculation. Imported ${exactResult.comparables.length} comparable listing${
+        summary: `Only a limited number of listings were returned. No historical archive was searched. The calculation uses dated matches within 180 days, favouring the last 90 days. Imported ${exactResult.comparables.length} comparable listing${
           exactResult.comparables.length === 1 ? '' : 's'
         } from ${formatSearchScope(normalizedPostcode, propertyType)}.`,
         sourceStatuses: exactResult.sourceStatuses,
-        searchFallbackMode: 'older_2_year',
+        searchFallbackMode: 'exact',
       };
     }
     return exactResult;
@@ -1195,14 +1233,14 @@ export async function scrapeLiveComparables(
         success: true,
         comparables: combinedComparables,
         source,
-        summary: `Current live evidence was thin, so older comparable evidence up to 2 years was included in the calculation. Imported ${combinedComparables.length} comparable listing${
+        summary: `Only a limited number of listings were returned. No historical archive was searched. The calculation uses dated matches within 180 days, favouring the last 90 days. Imported ${combinedComparables.length} comparable listing${
           combinedComparables.length === 1 ? '' : 's'
         } after first searching ${formatSearchScope(
           normalizedPostcode,
           propertyType
         )} and then broadening to ${formatSearchScope(normalizedPostcode, parentPropertyType)}.`,
         sourceStatuses: combinedStatuses,
-        searchFallbackMode: 'parent_type_and_older_2_year',
+        searchFallbackMode: 'parent_type',
       };
     }
 
@@ -1245,6 +1283,38 @@ export async function scrapeLiveComparables(
     )}. Broader fallback comparables are labelled and evidence strength is softened where needed.`,
     sourceStatuses: combinedStatuses,
     searchFallbackMode: 'parent_type',
+  };
+}
+
+/** Retained portal listings are a partial history, not a complete archive or achieved-rent database. */
+export async function scrapeLiveComparables(
+  postcode: string,
+  bedrooms: number,
+  propertyType?: string | null
+): Promise<LiveComparableScrapeResult> {
+  const current = await scrapeCurrentComparables(postcode, bedrooms, propertyType);
+  const subject = createEmptySection13State();
+  subject.tenancy.bedrooms = bedrooms;
+  subject.comparablesMeta.propertyType = propertyType || null;
+  const usableCount = (items: Section13Comparable[]) => buildSection13MarketCalculation(subject, items).usedComparableCount;
+  if (usableCount(current.comparables) >= MIN_LIVE_COMPARABLES) return current;
+
+  const retained = await scrapeRightmoveSource(postcode, bedrooms, propertyType, true);
+  const comparables = dedupeComparables([...current.comparables, ...(retained.result?.comparables || [])], bedrooms);
+  const previousUrls = new Set(current.comparables.map(item => item.sourceUrl));
+  const additional = comparables.filter(item => !previousUrls.has(item.sourceUrl));
+  const usable = usableCount(comparables);
+  const summary = `Checked retained portal listings, including Rightmove's let-agreed search. ${additional.length} additional listing${additional.length === 1 ? '' : 's'} found; ${usable} usable dated match${usable === 1 ? '' : 'es'} in total within 180 days. This is a partial portal history, not a complete archive. Let agreed does not confirm the achieved rent.${retained.result ? '' : ' The retained-listing request returned no usable results; the source may be unavailable.'}`;
+  const sourceStatuses = [...current.sourceStatuses, { ...retained.status,
+    detail: `Retained/let-agreed search: ${retained.status.detail}`,
+  }];
+  if (!comparables.length) return { ...current, summary, sourceStatuses };
+  const hasOpenRent = comparables.some(item => item.sourceDomain === OPENRENT_DOMAIN);
+  const hasRightmove = comparables.some(item => item.sourceDomain === RIGHTMOVE_DOMAIN);
+  return { success: true, comparables,
+    source: hasOpenRent && hasRightmove ? 'blended_live' : hasOpenRent ? 'openrent_live' : 'rightmove_live',
+    sourceStatuses, searchFallbackMode: current.searchFallbackMode,
+    summary: usable < MIN_LIVE_COMPARABLES ? `${summary} More evidence is needed before an automatic rent suggestion is available.` : summary,
   };
 }
 
