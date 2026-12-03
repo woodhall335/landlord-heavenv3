@@ -81,7 +81,7 @@ describe('buildSection13MarketCalculation', () => {
     expect(calculation.freshnessWindowUsed).toBe(180);
   });
 
-  it('supports an entirely historical 91–180-day set when no recent listings exist', () => {
+  it('supports an entirely historical 91-180-day set when no recent listings exist', () => {
     const state = buildState();
     const calculation = buildSection13MarketCalculation(state, [0, 1, 2].map(index =>
       buildComparable(1200 + index * 50, { id: `historical-${index}`, sourceDateValue: '2026-01-20' })

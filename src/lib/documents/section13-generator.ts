@@ -19,7 +19,7 @@ import {
 import { generateProofOfServicePDF } from '@/lib/documents/proof-of-service-generator';
 import { toWinAnsiSafeText } from '@/lib/documents/pdf-safe-text';
 import { getReliableComparableDistanceMiles } from '@/lib/section13/comparable-distance';
-import { buildSection13Findings } from '@/lib/section13/findings';
+import { buildSection13Findings, getSection13LandlordContext } from '@/lib/section13/findings';
 import { SUPPORT_ARTWORK_POLICY } from './support-artwork';
 import { normalizeSection13JustificationFactors, SECTION13_SELECTABLE_JUSTIFICATION_FACTORS } from '@/lib/section13/rent-justification';
 import {
@@ -2598,6 +2598,10 @@ async function buildLandlordResponseTemplatePdf(state: Section13State): Promise<
           '5. Any manual adjustment or override should be tied back to a recorded factual difference in the comparable schedule and not left as an unexplained preference.',
         ],
       },
+      ...(getSection13LandlordContext(state).length ? [{
+        heading: 'Property-specific explanation',
+        lines: getSection13LandlordContext(state),
+      }] : []),
       {
         heading: 'Evidence to attach',
         lines: [

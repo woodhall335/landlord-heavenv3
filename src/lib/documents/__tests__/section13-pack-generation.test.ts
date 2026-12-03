@@ -141,6 +141,28 @@ describe('Section 13 document generation hardening', () => {
     expect(listFieldNames(sourcePdf)).toEqual(MAY_OFFICIAL_FORM_4A_FIELD_NAMES);
   });
 
+  it.each(['section13_standard', 'section13_defensive'] as const)('preserves a higher chosen rent and explanation throughout %s', async productType => {
+    const { state, comparables } = buildState();
+    state.selectedPlan = productType;
+    state.proposal.proposedRentAmount = 1550;
+    state.adjustments.conditionScenario = 'excellent';
+    state.adjustments.manualJustification = 'Refurbished kitchen; dated inspection photographs available.';
+    state.preview = computeSection13Preview(state, comparables, new Date('2026-04-08T00:00:00Z'));
+    const docs = await generateSection13CoreDocuments({
+      caseId: `higher-rent-${productType}`, productType, state, comparables, evidenceFiles: [],
+    });
+    const form = await PDFDocument.load(docs.find(doc => doc.document_type === 'section13_form_4a')!.pdf);
+    expect(form.getForm().getTextField(FORM_4A_OFFICIAL_FIELD_NAMES.text.proposedRentAmount).getText()).toBe('1550.00');
+    const types = ['section13_justification_report', ...(productType === 'section13_defensive'
+      ? ['section13_tribunal_argument_summary', 'section13_landlord_response_template'] : [])];
+    for (const type of types) {
+      const text = (await extractPdfText(docs.find(doc => doc.document_type === type)!.pdf)).text.replace(/\s+/g, ' ');
+      expect(text).toContain('1550.00');
+      expect(text).toContain(state.adjustments.manualJustification);
+      if (type === 'section13_tribunal_argument_summary') expect(text).toContain('above this range');
+    }
+  }, 120000);
+
   it('keeps Defensive pack generation to core documents only', async () => {
     const { state, comparables } = buildState();
 

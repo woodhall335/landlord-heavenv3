@@ -25,6 +25,19 @@ function fixture() {
 const now = new Date('2026-12-03T12:00:00Z');
 
 describe('automatic Section 13 findings', () => {
+  it('keeps a higher chosen rent and the landlord explanation distinct from the guide', () => {
+    const { state, comparables } = fixture();
+    state.proposal.proposedRentAmount = 1600;
+    state.adjustments.conditionScenario = 'excellent';
+    state.adjustments.manualJustification = 'Larger rooms; measurements available.';
+    const findings = buildSection13Findings(state, comparables, computeSection13Preview(state, comparables, now));
+    expect(findings.rentCheck.selectedRentAmount).toBe(1600);
+    expect(findings.rentCheck.aboveRange).toBe(true);
+    expect(findings.rentCheck.explanation).toContain('not a price cap');
+    expect(findings.suggestedRentAmount).toBeLessThan(1600);
+    expect(findings.responseParagraphs.join(' ')).toContain("The landlord's explanation for the proposed rent: Larger rooms");
+    expect(findings.responseParagraphs.join(' ')).toContain('does not establish a monetary premium');
+  });
   it('offers a market figure without implying that the landlord selected zero rent', () => {
     const { state, comparables } = fixture();
     state.proposal.proposedRentAmount = null;

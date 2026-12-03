@@ -34,6 +34,35 @@ describe('Section 13 draft recovery and checkout', () => {
   beforeEach(() => { localStorage.clear(); push.mockReset(); });
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
+  it('lets the landlord keep a higher rent and saves their explanation before checkout', async () => {
+    const saved = data();
+    saved.comparables = Array.from({ length: 3 }, (_, index) => ({ ...saved.comparables[0],
+      id: `higher-${index}`, addressSnippet: `Higher rent listing ${index}`,
+      sourceUrl: `https://example.com/higher/${index}`, sortOrder: index,
+    }));
+    const writes: any[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string, options?: any) => {
+      if (url.includes('recalculate')) return { ok: true, json: async () => saved };
+      if (url.includes('save-step')) writes.push(JSON.parse(options.body));
+      return { ok: true, json: async () => ({ paid: false, success: true }) };
+    }));
+    render(<Section13WizardFlow caseId="higher-rent-case" jurisdiction="england" product="section13_standard" />);
+    await screen.findByDisplayValue('12 Test Road');
+    fireEvent.click(screen.getByRole('button', { name: 'Market evidence', exact: true }));
+    const input = screen.getByLabelText('Your proposed rent (per month)');
+    expect(input.hasAttribute('max')).toBe(false);
+    fireEvent.change(input, { target: { value: '1800' } });
+    await screen.findByRole('heading', { name: 'Your rent is above the comparable range' });
+    expect(screen.getByText('Explain your proposed rent (optional)').closest('details')?.open).toBe(true);
+    fireEvent.change(screen.getByLabelText('Why is this rent appropriate for your property?'),
+      { target: { value: 'Larger garden; dated inspection photographs available.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Review & pack choice' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue to document preview', exact: true }));
+    await waitFor(() => expect(push).toHaveBeenCalled());
+    expect(writes.at(-1).state.proposal.proposedRentAmount).toBe(1800);
+    expect(writes.at(-1).state.adjustments.manualJustification).toContain('Larger garden');
+  });
+
   it('allows market research without a target and keeps charges within landlord details', async () => {
     const saved = data();
     saved.state.proposal.proposedRentAmount = null;
@@ -47,9 +76,9 @@ describe('Section 13 draft recovery and checkout', () => {
     await screen.findByDisplayValue('12 Test Road');
     expect((screen.getByLabelText('Target new rent amount (optional)') as HTMLInputElement).required).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: 'Continue', exact: true }));
-    await screen.findByRole('heading', { name: 'Choose your rent using local evidence' });
+    await screen.findByRole('heading', { name: 'Choose your new rent' });
     expect(screen.queryByRole('heading', { name: 'Notice timing' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /Use median:/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Use guide rent:/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Notice details', exact: true }));
     expect((screen.getByLabelText('New rent amount') as HTMLInputElement).value).toBe('1200');
     expect(screen.queryByRole('button', { name: 'Charges', exact: true })).toBeNull();
