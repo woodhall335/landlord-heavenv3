@@ -116,7 +116,7 @@ const tenancyPageContracts: TenancyPageContract[] = [
   {
     name: 'standard agreement',
     load: () => import('@/app/standard-tenancy-agreement/page'),
-    h1: /Choose the right standard tenancy agreement for your property/i,
+    h1: /Create a Standard Tenancy Agreement/i,
     whyTitle: 'Why a straightforward tenancy still needs a proper setup',
     howTitle: 'How the Standard pack helps you start clearly',
     ctaTitle: 'Create your Standard tenancy pack',
@@ -239,6 +239,7 @@ describe('exact tenancy product sales pages', () => {
       await renderPage(contract.load);
 
       expect(screen.getByRole('heading', { level: 1, name: contract.h1 })).toBeInTheDocument();
+      expect(document.querySelectorAll('[data-product-reveal]')).toHaveLength(1);
       expect(screen.getByText('Golden pack sample preview')).toBeInTheDocument();
       expect(screen.getByText(/Inspect the real sample PDFs before you pay/i)).toBeInTheDocument();
       expect(screen.getByText('Documents in this sample pack')).toBeInTheDocument();

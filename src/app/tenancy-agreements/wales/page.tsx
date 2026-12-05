@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getRegionalTenancyReveal } from '@/lib/marketing/product-scroll-reveals';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -213,6 +215,8 @@ export default function WalesOccupationContractPage() {
           feature="For Welsh residential property. Do not use an English tenancy agreement for a Welsh let."
           showTrustPositioningBar
         />
+
+        {isPubliclyEnabled ? <ProductScrollReveal story={{ ...getRegionalTenancyReveal('wales', '/wales-tenancy-agreement-template', fixedContractHref, standardPrice), secondary: { label: 'Create a periodic contract', href: periodicContractHref } }} /> : null}
 
         <section className="container mx-auto px-4 py-12">
           <TenancyPackSection

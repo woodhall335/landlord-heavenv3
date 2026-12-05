@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getProductRevealStory } from '@/lib/marketing/product-scroll-reveals';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HeaderConfig } from '@/components/layout/HeaderConfig';
@@ -134,6 +136,8 @@ export function RentIncreaseGuidePageView({ config }: { config: RentIncreaseGuid
           ))}
         </ul>
       </UniversalHero>
+
+      {config.path === '/products/rent-increase' ? <ProductScrollReveal story={{ ...getProductRevealStory('/products/section-13-standard')!, pagePath: config.path }} /> : null}
 
       <section className="border-b border-[#E6DBFF] bg-white py-8">
         <Container>

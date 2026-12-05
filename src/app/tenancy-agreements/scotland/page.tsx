@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getRegionalTenancyReveal } from '@/lib/marketing/product-scroll-reveals';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -206,6 +208,8 @@ export default function PrivateResidentialTenancyAgreementTemplatePage() {
             </span>
           </div>
         </UniversalHero>
+
+        {isPubliclyEnabled ? <ProductScrollReveal story={getRegionalTenancyReveal('scotland', PAGE_PATH, standardWizardHref, standardPrice)} /> : null}
 
         <section className="border-y border-[#e8e1f8] bg-white/80 py-6">
           <div className="container mx-auto px-6 lg:px-8">

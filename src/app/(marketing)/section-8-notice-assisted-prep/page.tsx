@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getAssistedRevealStory } from '@/lib/marketing/product-scroll-reveals';
 import type { Metadata } from 'next';
 import { HeaderConfig } from '@/components/layout/HeaderConfig';
 import { AssistedPrepChecklist } from '@/components/assisted-prep/AssistedPrepChecklist';
@@ -45,6 +47,7 @@ export default function Section8AssistedPrepPage() {
           trustText="Pay only if we confirm the preparation service is suitable"
           mobileTopPadding="compact"
         />
+        <ProductScrollReveal story={getAssistedRevealStory('section8', '/section-8-notice-assisted-prep', service.startHref)} />
         <div id="service-details" className="mx-auto max-w-5xl scroll-mt-28 space-y-8 px-4 py-12 md:py-16">
           <AssistedPrepServiceDetails service="section8" />
           <AssistedPrepChecklist service="section8" />

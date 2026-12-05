@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getRegionalTenancyReveal } from '@/lib/marketing/product-scroll-reveals';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -166,6 +168,8 @@ export default function NorthernIrelandTenancyPage() {
           feature="For Northern Ireland property. England, Wales and Scotland use different agreement routes."
           showTrustPositioningBar
         />
+
+        {isPubliclyEnabled ? <ProductScrollReveal story={getRegionalTenancyReveal('northern-ireland', '/northern-ireland-tenancy-agreement-template', standardWizardHref, standardPrice)} /> : null}
 
         <section className="container mx-auto px-4 py-12">
           <TenancyPackSection

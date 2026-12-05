@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getProductRevealStory } from '@/lib/marketing/product-scroll-reveals';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -446,6 +448,7 @@ export function EnglandTenancyPage({
   productAnalytics,
 }: EnglandTenancyPageProps) {
   const isSalesMode = Boolean(salesContent);
+  const revealStory = pagePath && isSalesMode ? getProductRevealStory(pagePath) : undefined;
   const shouldShowPackBreakdown =
     salesContent?.showPackBreakdown !== false &&
     Boolean(
@@ -529,6 +532,7 @@ export function EnglandTenancyPage({
         trustPositioningHeadline={heroTrustPositioningHeadline}
       />
       {afterHero}
+      {revealStory ? <ProductScrollReveal story={revealStory} /> : null}
 
       <Container className="py-12 md:py-16">
         {legacyNotice ? (

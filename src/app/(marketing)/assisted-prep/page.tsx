@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getAssistedRevealStory } from '@/lib/marketing/product-scroll-reveals';
 import type { Metadata } from 'next';
 import { HeaderConfig } from '@/components/layout/HeaderConfig';
 import { AssistedPrepAllServiceDetails } from '@/components/assisted-prep/AssistedPrepServiceDetails';
@@ -46,6 +48,7 @@ export default function AssistedPrepHubPage() {
           backgroundImageSrc="/images/illustrations/services/assisted-prep-consultation-waterbrush-v2.webp"
           backgroundImageAlt="Watercolour illustration of landlord document preparation and property keys"
         />
+        <ProductScrollReveal story={getAssistedRevealStory('overview', '/assisted-prep', '#assisted-prep-services')} />
         <section id="assisted-prep-services" className="mx-auto max-w-[112rem] scroll-mt-28 px-5 py-16 sm:px-8 md:py-20 lg:px-10 2xl:px-12">
           <div className="mb-10">
             <AssistedPrepVisualExplainer service="overview" />

@@ -1,3 +1,5 @@
+import { ProductScrollReveal } from '@/components/marketing/ProductScrollReveal';
+import { getProductRevealStory } from '@/lib/marketing/product-scroll-reveals';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -316,6 +318,20 @@ function ProductConversionPanel({
         </div>
       </div>
     </div>
+  );
+}
+
+function ProductRevealDetails({ proof }: { proof: ProductSalesEarlyProofBand }) {
+  return (
+    <SectionShell className="bg-white !pt-0">
+      {proof.valueSummary ? <div className="max-w-4xl text-base leading-7 text-[#5d5672]">{proof.valueSummary}</div> : null}
+      {proof.includedBullets?.length ? <ul className="mt-5 grid gap-4 text-sm leading-6 text-[#374151] sm:grid-cols-2 lg:grid-cols-3">{proof.includedBullets.map((item) => <li key={item} className="flex gap-2"><Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary" /><span>{item}</span></li>)}</ul> : null}
+      {proof.bestFor || proof.notFor ? <div className="mt-5 grid gap-4 border-t border-[#e8e1f8] pt-5 text-sm leading-6 text-[#5d5672] sm:grid-cols-2">
+        {proof.bestFor ? <p><strong>Best for:</strong> {proof.bestFor}</p> : null}
+        {proof.notFor ? <p><strong>Not for:</strong> {proof.notFor}</p> : null}
+      </div> : null}
+      {proof.preview ? <div className="mt-6">{proof.preview}</div> : null}
+    </SectionShell>
   );
 }
 
@@ -860,6 +876,7 @@ function ProductRationaleSummary({ content }: { content: ProductSalesPageContent
 
 export function PublicProductSalesPage({ content }: { content: ProductSalesPageContent }) {
   const analytics = content.analytics;
+  const revealStory = analytics?.pageType === 'product_page' ? getProductRevealStory(analytics.pagePath) : undefined;
   const productName = simplifyProductName(
     [content.hero.title, content.hero.highlightTitle].filter(Boolean).join(' '),
   );
@@ -958,14 +975,19 @@ export function PublicProductSalesPage({ content }: { content: ProductSalesPageC
         </SectionShell>
       ) : null}
 
-      {content.earlyProofBand ? <EarlyProofBand proof={content.earlyProofBand} /> : null}
+      {revealStory ? (
+        <>
+          <ProductScrollReveal story={revealStory} />
+          {content.earlyProofBand ? <ProductRevealDetails proof={content.earlyProofBand} /> : null}
+        </>
+      ) : content.earlyProofBand ? <EarlyProofBand proof={content.earlyProofBand} /> : null}
       {content.decisionBlock ? (
         <DecisionBlock
           block={content.decisionBlock}
           tracking={tracking ? { ...tracking, position: 'selector' } : undefined}
         />
       ) : null}
-      <BreakdownList whatYouGet={content.whatYouGet} tracking={tracking} />
+      <div id={revealStory?.key === 'ast' ? 'tenancy-product-options' : undefined} className="scroll-mt-32"><BreakdownList whatYouGet={content.whatYouGet} tracking={tracking} /></div>
       {content.postHeroContent ? (
         <SectionShell className="bg-white">{content.postHeroContent}</SectionShell>
       ) : null}

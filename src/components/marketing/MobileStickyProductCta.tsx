@@ -28,7 +28,7 @@ export function MobileStickyProductCta({
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D9CBFF] bg-white/95 p-3 shadow-[0_-8px_30px_rgba(42,33,97,0.14)] backdrop-blur md:hidden">
+    <div data-product-mobile-dock className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D9CBFF] bg-white/95 p-3 shadow-[0_-8px_30px_rgba(42,33,97,0.14)] backdrop-blur md:hidden">
       <div className="mx-auto flex max-w-md items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-semibold uppercase tracking-[0.12em] text-primary">Section 8 notice</p>
