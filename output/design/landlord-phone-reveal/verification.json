@@ -1,0 +1,11 @@
+{
+  "openingPhotoCoverage": "passed",
+  "continuousPullback": "passed",
+  "phoneSettles": "passed",
+  "sameImageElement": "calm-property-image",
+  "responsiveCombinations": 32,
+  "playButton": "removed",
+  "reducedMotion": "passed",
+  "errors": [],
+  "problems": []
+}

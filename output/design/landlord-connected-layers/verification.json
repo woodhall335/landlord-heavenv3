@@ -1,0 +1,17 @@
+{
+  "concept": "One property. Everything connected.",
+  "simultaneousForegroundLayers": 4,
+  "pinnedGeometry": "passed",
+  "additivePersistence": "passed",
+  "scrollFade": "passed",
+  "responsiveCombinations": 8,
+  "reducedMotion": "passed",
+  "errors": [],
+  "overflow": [],
+  "nativeDeviceTesting": "pending",
+  "nativeTypeScript": "passed",
+  "visualInspection": [
+    "wide final composition",
+    "mobile final composition"
+  ]
+}

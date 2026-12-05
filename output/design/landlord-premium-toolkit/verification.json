@@ -1,0 +1,32 @@
+{
+  "screens": 4,
+  "widths": [
+    1024,
+    736,
+    390,
+    320
+  ],
+  "textScales": [
+    1,
+    1.2
+  ],
+  "checks": [
+    "sticky header geometry",
+    "compact title",
+    "stationary action dock",
+    "checklist retention",
+    "expense validation",
+    "sample-only save",
+    "system reduced motion",
+    "no horizontal overflow"
+  ],
+  "errors": [],
+  "overflow": [],
+  "nativeChecks": {
+    "typescript": "passed",
+    "progressTests": 8,
+    "navigationPolicyTests": 13,
+    "stickyBoundaryTests": 8,
+    "deviceTesting": "pending"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "visibleScenes": 4,
+  "independentScroll": "passed",
+  "distinctAnimations": 4,
+  "widths": [
+    1024,
+    736,
+    390,
+    320
+  ],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,16 @@
+{
+  "chapters": 4,
+  "effects": [
+    "crossfade",
+    "fade-rise",
+    "fade-zoom",
+    "fade-white"
+  ],
+  "pinnedGeometry": "passed",
+  "images": "loaded",
+  "responsiveCombinations": 8,
+  "reducedMotion": "passed",
+  "errors": [],
+  "overflow": [],
+  "nativeDeviceTesting": "pending"
+}

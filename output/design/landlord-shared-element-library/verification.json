@@ -1,0 +1,13 @@
+{
+  "presets": 4,
+  "sharedElementIdentity": "passed",
+  "openingCoverage": "passed",
+  "pinnedGeometry": "passed",
+  "pullbackSettles": "passed",
+  "responsiveStates": 32,
+  "reducedMotion": "passed",
+  "playButton": "absent",
+  "errors": [],
+  "problems": [],
+  "nativeDeviceVerification": "pending"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "Illustrative scenarios, not a forecast or probability model",
+  "monthly_plan_prices_gbp": {
+    "essential": 4.99,
+    "professional": 9.99,
+    "portfolio": 19.99
+  },
+  "assumed_customer_mix_percent": {
+    "essential": 60,
+    "professional": 30,
+    "portfolio": 10
+  },
+  "weighted_monthly_billings_per_subscriber_gbp": 7.99,
+  "scenarios": [
+    {
+      "paying_subscribers": 100,
+      "monthly_gbp": 799.0,
+      "annualised_gbp": 9588.0,
+      "annual_pack_sales_gbp_if_half_buy_one_35_pound_pack": 1750.0
+    },
+    {
+      "paying_subscribers": 300,
+      "monthly_gbp": 2397.0,
+      "annualised_gbp": 28764.0,
+      "annual_pack_sales_gbp_if_half_buy_one_35_pound_pack": 5250.0
+    },
+    {
+      "paying_subscribers": 500,
+      "monthly_gbp": 3995.0,
+      "annualised_gbp": 47940.0,
+      "annual_pack_sales_gbp_if_half_buy_one_35_pound_pack": 8750.0
+    },
+    {
+      "paying_subscribers": 1000,
+      "monthly_gbp": 7990.0,
+      "annualised_gbp": 95880.0,
+      "annual_pack_sales_gbp_if_half_buy_one_35_pound_pack": 17500.0
+    },
+    {
+      "paying_subscribers": 3000,
+      "monthly_gbp": 23970.0,
+      "annualised_gbp": 287640.0,
+      "annual_pack_sales_gbp_if_half_buy_one_35_pound_pack": 52500.0
+    },
+    {
+      "paying_subscribers": 5000,
+      "monthly_gbp": 39950.0,
+      "annualised_gbp": 479400.0,
+      "annual_pack_sales_gbp_if_half_buy_one_35_pound_pack": 87500.0
+    }
+  ],
+  "mix_sensitivity_monthly_billings_per_1000": {
+    "80_15_5": 6490,
+    "60_30_10": 7990,
+    "40_40_20": 9990
+  },
+  "assumed_monthly_churn_percent": 3,
+  "replacement_signups_at_1000_customers": 30,
+  "qualifications": [
+    "Billings before any applicable VAT, payment or distribution fees and operating costs; not profit.",
+    "Annualised figures assume the stated subscriber level and mix for 12 months. They are not first-year receipts during a ramp.",
+    "No live traffic, conversion, retention, acquisition-cost or supplier-cost evidence is assumed.",
+    "Pack example assumes 0.5 purchases per subscriber annually at GBP 35 average order value; not observed behaviour. Some purchases could replace existing website sales.",
+    "Churn is an illustrative assumption, not an observed rate.",
+    "MTD availability, bank-feed costs, voice use, support and development costs can materially affect viability."
+  ]
+}

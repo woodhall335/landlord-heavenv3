@@ -1,0 +1,35 @@
+{
+  "screens": [
+    "home",
+    "property",
+    "compliance",
+    "movein",
+    "moveout",
+    "money",
+    "scan",
+    "mtd",
+    "ask",
+    "files",
+    "packs",
+    "plan"
+  ],
+  "plans": [
+    "essential",
+    "professional",
+    "portfolio"
+  ],
+  "checks": [
+    "plan selection",
+    "capacities 3/10/30",
+    "scanning, MTD and voice entitlement previews",
+    "Portfolio sharing",
+    "checklist progress and retention",
+    "idempotent receipt save",
+    "voice preview toggle",
+    "separate pack price",
+    "MTD preview",
+    "responsive width"
+  ],
+  "errors": [],
+  "overflows": []
+}

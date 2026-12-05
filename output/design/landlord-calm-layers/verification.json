@@ -1,0 +1,12 @@
+{
+  "screens": 4,
+  "dominantPhones": 1,
+  "maximumSupportingLayers": 1,
+  "scrollSamples": 101,
+  "responsiveCombinations": 32,
+  "pinnedGeometry": "passed",
+  "copySeparation": "passed",
+  "reducedMotion": "passed",
+  "errors": [],
+  "overflow": []
+}

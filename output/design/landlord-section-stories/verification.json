@@ -1,0 +1,16 @@
+{
+  "distinctAnimations": [
+    "shared-element-pullback",
+    "evidence-assembly",
+    "scan-and-extract",
+    "folder-assembly"
+  ],
+  "pageSpecificContent": "passed",
+  "receiptScanAndReview": "passed",
+  "folderAssembly": "passed",
+  "responsiveStates": 32,
+  "reducedMotion": "passed",
+  "errors": [],
+  "problems": [],
+  "nativeDeviceVerification": "pending"
+}
