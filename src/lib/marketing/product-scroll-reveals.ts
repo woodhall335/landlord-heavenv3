@@ -1,5 +1,14 @@
 import { PUBLIC_PRODUCT_DESCRIPTORS, type PublicProductKey } from '@/lib/public-products';
 
+export interface ProductRevealWalkthrough {
+  questionTitle: string;
+  fields: [string, string, string];
+  reviewTitle: string;
+  checks: [string, string, string];
+  previewTitle: string;
+  documents: [string, string, string];
+}
+
 export interface ProductRevealStory {
   key: string;
   pagePath: string;
@@ -13,6 +22,7 @@ export interface ProductRevealStory {
   href: string;
   price: string;
   variant: 'phone' | 'file' | 'ledger' | 'market' | 'agreement';
+  walkthrough: ProductRevealWalkthrough;
   priceNote?: string;
   secondary?: { label: string; href: string };
 }
@@ -98,6 +108,32 @@ const copies: Record<PublicProductKey, StoryCopy> = {
   },
 };
 
+function walkthrough(fields: ProductRevealWalkthrough['fields'], checks: ProductRevealWalkthrough['checks'], documents: ProductRevealWalkthrough['documents'], questionTitle = 'Tell us about your letting'): ProductRevealWalkthrough {
+  return { questionTitle, fields, reviewTitle: 'Review the details', checks, previewTitle: 'Preview your pack', documents };
+}
+
+const tenancyChecks: ProductRevealWalkthrough['checks'] = ['Property location', 'People, rent and deposit', 'Supporting setup records'];
+const agreementWalkthroughs: Partial<Record<PublicProductKey, ProductRevealWalkthrough>> = {
+  ast: walkthrough(['Property location', 'Type of letting', 'Agreement options'], tenancyChecks, ['Agreement options', 'Setup checklist', 'Supporting records'], 'Find your agreement'),
+  england_standard_tenancy_agreement: walkthrough(['Property nation', 'Landlord and occupiers', 'Rent and deposit'], tenancyChecks, ['Tenancy agreement', 'Setup checklist', 'Handover records']),
+  england_premium_tenancy_agreement: walkthrough(['Property and occupiers', 'Management arrangements', 'Rent and deposit'], tenancyChecks, ['Premium agreement', 'Management records', 'Setup documents']),
+  england_student_tenancy_agreement: walkthrough(['Student property', 'Occupiers and rent', 'Household arrangements'], tenancyChecks, ['Student tenancy agreement', 'Move-in checklist', 'Supporting records'], 'Set up your student let'),
+  england_hmo_shared_house_tenancy_agreement: walkthrough(['Rooms and shared spaces', 'Occupiers', 'Household arrangements'], tenancyChecks, ['Shared-house agreement', 'Household records', 'Setup checklist'], 'Set up your shared house'),
+  england_lodger_agreement: walkthrough(['Resident landlord', 'Room and shared facilities', 'Rent arrangements'], ['Living arrangements', 'House rules', 'Handover details'], ['Lodger agreement', 'House rules', 'Keys and handover'], 'Set out your lodger arrangement'),
+};
+
+function productWalkthrough(key: PublicProductKey): ProductRevealWalkthrough {
+  if (agreementWalkthroughs[key]) return agreementWalkthroughs[key]!;
+  switch (key) {
+    case 'notice_only': return walkthrough(['Property and tenant', 'Reason for notice', 'Rent and tenancy dates'], ['Grounds and notice dates', 'Service details', 'Rent arrears record'], ['Section 8 notice', 'N215 service record', 'Service instructions'], 'Tell us about your tenancy');
+    case 'complete_pack': return walkthrough(['Notice status', 'Tenancy details', 'Available evidence'], ['Notice and service record', 'Forms and statements', 'Evidence index'], ['N5 claim form', 'N119 particulars', 'Witness statement'], 'Bring your case together');
+    case 'money_claim': return walkthrough(['Amount owed', 'Payments received', 'Debt breakdown'], ['Debt totals', 'Correspondence', 'Claim wording'], ['Letter before claim', 'Debt schedule', 'Particulars of claim'], 'Set out the unpaid rent');
+    case 'section13_standard': return walkthrough(['Current rent', 'Proposed rent', 'Property details'], ['Notice timing', 'Rent justification', 'Service details'], ['Form 4A notice', 'Rent increase summary', 'Service record'], 'Plan your rent increase');
+    case 'section13_defensive': return walkthrough(['Proposed rent', 'Comparable evidence', 'Challenge details'], ['Rent rationale', 'Comparable evidence', 'Response paperwork'], ['Market evidence summary', 'Response wording', 'Tribunal preparation'], 'Explain your proposed rent');
+    default: return walkthrough(['Property details', 'Occupiers', 'Rent and deposit'], tenancyChecks, ['Agreement', 'Setup checklist', 'Supporting records']);
+  }
+}
+
 export function getProductRevealStory(pagePath: string): ProductRevealStory | undefined {
   const descriptor = Object.values(PUBLIC_PRODUCT_DESCRIPTORS).find((item) => item.landingHref === pagePath);
   if (!descriptor) return undefined;
@@ -106,7 +142,7 @@ export function getProductRevealStory(pagePath: string): ProductRevealStory | un
   wizard.searchParams.set('src', 'product_scroll_reveal');
   wizard.searchParams.set('jurisdiction', descriptor.jurisdiction);
   return {
-    ...copy, key: descriptor.key, pagePath, eyebrow: descriptor.eyebrow,
+    ...copy, key: descriptor.key, pagePath, eyebrow: descriptor.eyebrow, walkthrough: productWalkthrough(descriptor.key),
     photo: `/images/photography/${copy.photo}.webp`, price: descriptor.priceLabel,
     href: descriptor.key === 'ast' ? '#tenancy-product-options' : descriptor.key === 'england_standard_tenancy_agreement' ? '#choose-jurisdiction' : `${wizard.pathname}?${wizard.searchParams.toString()}`,
   };
@@ -122,6 +158,7 @@ export function getRegionalTenancyReveal(jurisdiction: 'wales' | 'scotland' | 'n
     ...regional, key: `tenancy_${jurisdiction}`, pagePath, eyebrow: 'Tenancy agreement preparation',
     description: 'Follow the questions for your property location and review the agreement and supporting records before payment.',
     steps: regional.steps as [string, string, string], photo: `/images/photography/${regional.photo}.webp`,
+    walkthrough: jurisdiction === 'wales' ? walkthrough(['Fixed-term or periodic', 'Contract-holder details', 'Rent and deposit'], ['Contract type', 'Property and people', 'Supporting records'], ['Occupation contract', 'Setup documents', 'Supporting records'], 'Choose your Welsh contract') : jurisdiction === 'scotland' ? walkthrough(['Property details', 'Tenant details', 'Rent arrangements'], ['PRT details', 'People and rent', 'Supporting notes'], ['Private Residential Tenancy', 'Supporting notes', 'Setup records'], 'Set up your Scottish let') : walkthrough(['Property and tenants', 'Rent and deposit', 'Tenancy information'], ['Agreement details', 'Tenancy information', 'Supporting records'], ['Private Tenancy Agreement', 'Tenancy information', 'Rent records'], 'Set up your NI tenancy'),
     price, href, cta: jurisdiction === 'wales' ? 'Create a fixed-term contract' : jurisdiction === 'scotland' ? 'Create my Scottish PRT' : 'Create my NI agreement', variant: 'agreement',
   };
 }
@@ -131,6 +168,7 @@ export function getAssistedRevealStory(service: 'section8' | 'possession' | 'mon
   const copy = copies[baseKey];
   return {
     ...copy, key: `assisted_${service}`, pagePath, eyebrow: 'Assisted document preparation',
+    walkthrough: { ...productWalkthrough(baseKey), questionTitle: 'Start with your situation', fields: ['Your situation', 'Existing paperwork', 'Preparation requested'], reviewTitle: 'Agree the preparation', checks: ['Documents reviewed', 'Scope discussed', 'Preparation agreed'], previewTitle: 'Review your prepared pack' },
     photo: `/images/photography/${copy.photo}.webp`, price: '', priceNote: 'Free consultation · Scope confirmed before payment',
     href, cta: service === 'overview' ? 'Choose my preparation service' : 'Book my free consultation',
     title: service === 'section8' ? 'A helping hand with your notice.' : service === 'money_claim' ? 'Help bringing your rent claim together.' : service === 'possession' ? 'Your evidence. A structured court file.' : 'Your next step, prepared with care.',

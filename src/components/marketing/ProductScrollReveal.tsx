@@ -1,11 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowDown, ArrowRight, Check, FileText, LockKeyhole } from 'lucide-react';
+import { ArrowDown, ArrowRight, FileText, LockKeyhole, ListChecks, ChevronRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
 import type { ProductRevealStory } from '@/lib/marketing/product-scroll-reveals';
+import { getProductRevealFrame } from '@/lib/marketing/product-reveal-timeline';
 import styles from './ProductScrollReveal.module.css';
+
+const STAGE_LABELS = ['Your next step', 'Guided questions', 'Review details', 'Pack preview'];
 
 /** A page-scroll reveal. The CTA and copy never depend on completing the animation. */
 export function ProductScrollReveal({ story, homepage = false }: { story: ProductRevealStory; homepage?: boolean }) {
@@ -13,32 +16,35 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
   const baseHeight = 550;
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const copyContentRef = useRef<HTMLDivElement>(null);
+  const paneRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const captionRef = useRef<HTMLSpanElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const deviceRef = useRef<HTMLDivElement>(null);
   const focusRef = useRef<HTMLDivElement>(null);
-  const portalRef = useRef<HTMLDivElement>(null);
-  const portalImageRef = useRef<HTMLImageElement>(null);
+  const photoImageRef = useRef<HTMLImageElement>(null);
   const refreshRef = useRef<() => void>(() => {});
   const photoFailed = useRef(false);
 
   useEffect(() => {
     const track = trackRef.current, stage = stageRef.current, copy = copyRef.current;
-    const scene = sceneRef.current, device = deviceRef.current, focus = focusRef.current, portal = portalRef.current, portalImage = portalImageRef.current;
-    if (!track || !stage || !copy || !scene || !device || !focus || !portal || !portalImage) return;
+    const copyContent = copyContentRef.current;
+    const scene = sceneRef.current, device = deviceRef.current, focus = focusRef.current, photoImage = photoImageRef.current;
+    if (!track || !stage || !copy || !scene || !device || !focus || !photoImage) return;
     if (typeof window.matchMedia !== 'function') return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0, mounted = true, nearby = true, enabled = false;
     let geometry: {
-      left: number; top: number; right: number; bottom: number; radius: number;
-      imageScale: number; imageX: number; imageY: number;
+      sourceWidth: number; sourceHeight: number; naturalWidth: number; naturalHeight: number;
+      deviceLeft: number; deviceTop: number; screenOffsetX: number; screenOffsetY: number;
+      screenWidth: number; screenHeight: number; baseScale: number;
+      startScale: number; startX: number; startY: number; objectX: number; objectY: number;
+      copyRight: number; copyBottom: number; mobile: boolean;
     } | null = null;
-    let lastProgress = -1, lastLanding = -1;
+    let lastProgress = -1, lastLanding = -1, lastScene = -1;
     let pinTop = 92, distance = 1;
     const clamp = (n: number) => Math.max(0, Math.min(1, n));
-
-    // Zero velocity and acceleration at both ends avoids a visible stop at landing.
-    const ease = (n: number) => n * n * n * (n * (n * 6 - 15) + 10);
 
     function draw() {
       frame = 0;
@@ -46,31 +52,65 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       const p = enabled ? clamp((pinTop - track.getBoundingClientRect().top) / distance) : 1;
       if (p === lastProgress) return;
       lastProgress = p;
-      const landing = ease(clamp((p - .1) / .74));
-      // Keep the image layer at its full size. Only transforms and clipping change
-      // during scrolling, so the phone interface and page layout stay stationary.
-      if (geometry && portal && portalImage && enabled && landing !== lastLanding) {
-        const { left, top, right, bottom, radius, imageScale, imageX, imageY } = geometry;
-        portal.style.clipPath = `inset(${top * landing}px ${right * landing}px ${bottom * landing}px ${left * landing}px round ${radius * landing}px)`;
-        portalImage.style.transform = `translate3d(${imageX * landing}px, ${imageY * landing}px, 0) scale(${1 + (imageScale - 1) * landing})`;
+      const pose = getProductRevealFrame(p);
+      const landing = pose.launch;
+      let clearance = 1;
+      if (geometry && enabled && photoImage) {
+        const g = geometry;
+        const scale = g.startScale + (1 - g.startScale) * landing;
+        const x = g.startX * (1 - landing), y = g.startY * (1 - landing);
+        const phoneLeft = g.deviceLeft + x, phoneTop = g.deviceTop + y;
+        clearance = g.mobile ? clamp((phoneTop - g.copyBottom - 12) / 24) : clamp((phoneLeft - g.copyRight) / 32);
+        if (landing !== lastLanding) {
+          // One physical phone moves with its photograph. There is no floating
+          // image overlay and no transparent destination phone behind it.
+          device.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+          const screenX = phoneLeft + g.screenOffsetX * scale;
+          const screenY = phoneTop + g.screenOffsetY * scale;
+          const visibleLeft = Math.max(0, screenX), visibleTop = Math.max(0, screenY);
+          const visibleRight = Math.min(g.sourceWidth, screenX + g.screenWidth * scale);
+          const visibleBottom = Math.min(g.sourceHeight, screenY + g.screenHeight * scale);
+          const visibleWidth = Math.max(1, visibleRight - visibleLeft), visibleHeight = Math.max(1, visibleBottom - visibleTop);
+          const fit = Math.max(visibleWidth / g.naturalWidth, visibleHeight / g.naturalHeight);
+          const imageLeft = visibleLeft + (visibleWidth - g.naturalWidth * fit) * g.objectX;
+          const imageTop = visibleTop + (visibleHeight - g.naturalHeight * fit) * g.objectY;
+          const screenScale = g.baseScale * scale;
+          photoImage.style.transform = `translate3d(${(imageLeft - screenX) / screenScale}px, ${(imageTop - screenY) / screenScale}px, 0) scale(${fit / screenScale})`;
+          lastLanding = landing;
+        }
+      } else {
+        device.style.transform = 'none';
       }
-      // Geometry is exact from 84%. Hold it, then crossfade identical crops.
-      // Both scroll directions use the same timeline, including rapid reversals.
-      if (portal) portal.style.opacity = String(enabled ? 1 - ease(clamp((p - .86) / .08)) : 0);
-      device.style.opacity = enabled ? String(ease(clamp((p - .46) / .28))) : '1';
-      if (landing !== lastLanding) {
-        track.style.setProperty('--reveal-progress', String(landing));
-        track.dataset.tone = enabled && landing < .4 ? 'light' : 'dark';
-        lastLanding = landing;
+      device.style.opacity = '1';
+      const copyOpacity = pose.tone === 'dark' && enabled ? Math.min(pose.copyOpacity, clearance) : pose.copyOpacity;
+      if (copyContent) {
+        copyContent.style.opacity = String(copyOpacity);
+        copyContent.style.transform = `translate3d(0, ${(pose.tone === 'light' ? -8 : 8) * (1 - copyOpacity)}px, 0)`;
+      }
+      track.style.setProperty('--intro-scrim', String(pose.introScrim));
+      track.style.setProperty('--details-opacity', String(pose.detailsOpacity));
+      track.style.setProperty('--phone-progress', String(p >= .38 ? 1 : 0));
+      if (track.dataset.tone !== pose.tone) track.dataset.tone = pose.tone;
+      for (let i = 0; i < paneRefs.current.length; i++) {
+        const pane = paneRefs.current[i];
+        if (pane) {
+          pane.style.opacity = String(pose.scenes[i]);
+          pane.style.transform = `translate3d(0, ${pose.offsets[i]}px, 0)`;
+        }
+      }
+      if (pose.scene !== lastScene) {
+        track.dataset.scene = String(pose.scene);
+        if (captionRef.current) captionRef.current.textContent = STAGE_LABELS[pose.scene];
+        lastScene = pose.scene;
       }
     }
 
     function configure() {
       frame = 0;
-      if (!mounted || !track || !stage || !copy || !scene || !device || !focus || !portal || !portalImage) return;
-      // Clear legacy inline geometry when the development preview refreshes.
-      for (const property of ['width', 'height', 'transform', 'border-radius']) portal.style.removeProperty(property);
-      portalImage.style.removeProperty('will-change');
+      if (!mounted || !track || !stage || !copy || !scene || !device || !focus || !photoImage) return;
+      // Re-measure the unscaled phone after a viewport or font change.
+      device.style.transform = 'none';
+      if (copyContent) copyContent.style.transform = 'none';
       const header = document.querySelector<HTMLElement>('header.site-header');
       pinTop = Math.max(0, header?.getBoundingClientRect().bottom ?? 80);
       const dock = document.querySelector<HTMLElement>('[data-product-mobile-dock]');
@@ -82,11 +122,11 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       track.dataset.compact = !mobile && available < 640 ? 'true' : 'false';
       const copyHeight = copy.getBoundingClientRect().height;
       // A hidden lazy image may not load yet; the phone uses the same photo.
-      const sourceImage = portalImage.naturalWidth > 0 ? portalImage : focus.querySelector<HTMLImageElement>('img');
+      const sourceImage = photoImage;
       const imageReady = Boolean(sourceImage?.naturalWidth && sourceImage.naturalHeight);
       enabled = !preference.matches && !photoFailed.current && imageReady && available >= (mobile ? copyHeight + 240 : Math.max(320, copyHeight + 24));
       const stageHeight = Math.max(1, available);
-      distance = Math.max(1, stageHeight * 1.15);
+      distance = Math.max(1, stageHeight * 2.6);
       track.style.setProperty('--notice-pin-top', `${pinTop}px`);
       track.style.setProperty('--notice-stage-height', `${stageHeight}px`);
       track.style.setProperty('--notice-scroll-distance', `${distance}px`);
@@ -94,11 +134,11 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
 
       // Measure the final layout first, including the responsive screen inside the device.
       device.style.transform = 'none';
-      const phoneAreaHeight = mobile && enabled ? Math.max(1, scene.clientHeight - copyHeight - 30) : scene.clientHeight;
-      const width = Math.min(300, scene.clientWidth * (mobile ? .6 : .3), phoneAreaHeight * .87 * baseWidth / baseHeight);
+      const phoneAreaHeight = mobile && enabled ? Math.max(1, scene.clientHeight - copyHeight - 45) : scene.clientHeight;
+      const width = Math.min(300, scene.clientWidth * (mobile ? .6 : .3), phoneAreaHeight * (mobile && enabled ? .95 : !mobile && available < 640 ? .84 : .87) * baseWidth / baseHeight);
       const height = width * baseHeight / baseWidth;
       const left = mobile ? (scene.clientWidth - width) / 2 : scene.clientWidth * .75 - width / 2;
-      const top = mobile && enabled ? copyHeight + (scene.clientHeight - copyHeight - height) / 2 : (scene.clientHeight - height) / 2;
+      const top = mobile && enabled ? copyHeight + 12 : (scene.clientHeight - height) / 2;
       device.style.width = `${width}px`;
       device.style.height = `${height}px`;
       device.style.left = `${left}px`;
@@ -107,17 +147,29 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       const a = focus.getBoundingClientRect(), b = scene.getBoundingClientRect();
       if (a.width > 0 && a.height > 0 && sourceImage?.naturalWidth && sourceImage.naturalHeight) {
         const sceneWidth = b.width, sceneHeight = b.height;
-        const sourceScale = Math.max(sceneWidth / sourceImage.naturalWidth, sceneHeight / sourceImage.naturalHeight);
-        const targetScale = Math.max(a.width / sourceImage.naturalWidth, a.height / sourceImage.naturalHeight);
-        const imageScale = targetScale / sourceScale;
-        const [objectX, objectY] = getComputedStyle(portalImage).objectPosition.split(' ').map((value) => parseFloat(value) / 100);
-        const left = a.left - b.left, top = a.top - b.top;
+        const deviceBounds = device.getBoundingClientRect();
+        const copyBounds = copyContent?.getBoundingClientRect();
+        const startScale = Math.max(sceneWidth / a.width, sceneHeight / a.height) * 1.025;
+        const [objectX, objectY] = getComputedStyle(photoImage).objectPosition.split(' ').map(value => parseFloat(value) / 100);
+        const deviceLeft = deviceBounds.left - b.left, deviceTop = deviceBounds.top - b.top;
+        const offsetX = a.left - deviceBounds.left, offsetY = a.top - deviceBounds.top;
         geometry = {
-          left, top, right: sceneWidth - left - a.width, bottom: sceneHeight - top - a.height,
-          radius: 10 * width / baseWidth, imageScale,
-          imageX: left + (a.width - sceneWidth * imageScale) * (Number.isFinite(objectX) ? objectX : .5),
-          imageY: top + (a.height - sceneHeight * imageScale) * (Number.isFinite(objectY) ? objectY : .5),
+          sourceWidth: sceneWidth, sourceHeight: sceneHeight,
+          naturalWidth: sourceImage.naturalWidth, naturalHeight: sourceImage.naturalHeight,
+          deviceLeft, deviceTop, screenOffsetX: offsetX, screenOffsetY: offsetY,
+          screenWidth: a.width, screenHeight: a.height, baseScale: width / baseWidth,
+          startScale, startX: sceneWidth / 2 - deviceLeft - (offsetX + a.width / 2) * startScale,
+          startY: sceneHeight / 2 - deviceTop - (offsetY + a.height / 2) * startScale,
+          objectX: Number.isFinite(objectX) ? objectX : .5, objectY: Number.isFinite(objectY) ? objectY : .5,
+          copyRight: (copyBounds?.right ?? 0) - b.left, copyBottom: (copyBounds?.bottom ?? 0) - b.top, mobile,
         };
+        if (enabled) {
+          photoImage.style.width = `${sourceImage.naturalWidth}px`;
+          photoImage.style.height = `${sourceImage.naturalHeight}px`;
+          photoImage.style.maxWidth = 'none';
+          photoImage.style.right = 'auto';
+          photoImage.style.bottom = 'auto';
+        }
       } else {
         geometry = null;
         enabled = false;
@@ -125,6 +177,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       }
       lastProgress = -1;
       lastLanding = -1;
+      lastScene = -1;
       draw();
     }
 
@@ -162,48 +215,69 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       window.removeEventListener('resize', requestLayout);
       preference.removeEventListener('change', requestLayout);
     };
-  }, [baseWidth, baseHeight]);
+  }, [baseWidth, baseHeight, story.key]);
+
+  const walkthrough = story.walkthrough;
+  const brand = <Image src="/images/logo.png" alt="" width={158} height={24} className={styles.logo} />;
+  const browserBar = <div className={styles.browser}><LockKeyhole size={7} /> landlordheaven.co.uk</div>;
 
   return (
-    <section id={homepage ? 'section8-notice-reveal' : `product-reveal-${story.key}`} className={styles.section} aria-labelledby={`product-reveal-heading-${story.key}`} data-product-reveal={story.key}>
-        <div ref={trackRef} className={styles.track} data-motion="off" data-compact="false" data-format="phone" data-variant={story.variant}>
-          <div ref={stageRef} className={styles.stage}>
-            <div ref={copyRef} className={styles.copy}>
+    <section id={homepage ? 'section8-notice-reveal' : `product-reveal-${story.key}`} className={styles.section} aria-labelledby={`product-reveal-heading-${story.key}`} data-product-reveal={story.key} data-reveal-version="phone-sequence-3">
+      <div ref={trackRef} className={styles.track} data-motion="off" data-compact="false" data-format="phone" data-scene="3">
+        <div ref={stageRef} className={styles.stage}>
+          <div ref={copyRef} className={styles.copy}>
+            <div ref={copyContentRef} className={styles.copyContent}>
               <p className="public-eyebrow">{story.eyebrow}</p>
               <h2 id={`product-reveal-heading-${story.key}`}>{story.title}</h2>
               <p className={styles.description}>{story.description}</p>
+            </div>
+            <div className={styles.actions}>
               <TrackedLink href={story.href} pagePath={story.pagePath} pageType={homepage ? 'homepage' : 'product_page'} ctaLabel={story.cta} ctaPosition="section" eventName={homepage ? 'homepage_primary_cta_click' : 'entry_page_primary_cta_click'} routeIntent={homepage ? 'section8_scroll_reveal' : 'product_scroll_reveal'} product={story.key} className={`hero-btn-primary ${styles.cta}`}>
                 {story.cta} <ArrowRight size={18} aria-hidden="true" />
               </TrackedLink>
               {story.secondary ? <TrackedLink className={styles.secondary} href={story.secondary.href} pagePath={story.pagePath} pageType="product_page" ctaLabel={story.secondary.label} ctaPosition="section" eventName="entry_page_secondary_cta_click" routeIntent="product_scroll_reveal" product={story.key}>{story.secondary.label} <ArrowRight size={15} aria-hidden="true" /></TrackedLink> : null}
-              <p className={styles.price}>{story.priceNote ?? `${story.price} · Preview before payment`}</p>
-              <div className={styles.proof}><Check size={15} aria-hidden="true" /> Guided questions. Documents built from your answers.</div>
-            </div>
-            <div ref={sceneRef} className={styles.scene} aria-hidden="true">
-              <div ref={deviceRef} className={styles.device}>
-                <div className={styles.screen}>
-                  <div className={styles.browser}><LockKeyhole size={8} /> landlordheaven.co.uk</div>
-                  <div className={styles.screenBody}>
-                    <Image src="/images/logo.png" alt="" width={158} height={24} className={styles.logo} />
-                    <span className={styles.eyebrow}>{story.eyebrow}</span>
-                    <h3>{story.document}</h3>
-                    <div ref={focusRef} className={styles.propertyPhoto}>
-                      <Image src={story.photo} alt="" fill unoptimized className={styles.photo} onLoad={() => refreshRef.current()} onError={() => { photoFailed.current = true; refreshRef.current(); }} />
-                    </div>
-                    <div className={styles.steps}>{story.steps.map((step, index) => <div key={step}><span>{index + 1}</span>{step}</div>)}</div>
-                    <div className={styles.document}><FileText size={23} /><div><strong>Prepared around your answers</strong><span>Review before payment</span></div></div>
-                    <p className={styles.example}>Illustrative pack overview</p>
-                  </div>
-                </div>
-              </div>
-              <div ref={portalRef} className={styles.photoPortal}>
-                <Image ref={portalImageRef} src={story.photo} alt="" fill unoptimized className={styles.photo} onLoad={() => refreshRef.current()} onError={() => { photoFailed.current = true; refreshRef.current(); }} />
-              </div>
-              <span className={styles.scrollCue}>Your next step, brought together <ArrowDown size={14} /></span>
-              <span className={styles.finalCaption}>{story.document}</span>
+              <p className={styles.price}>{story.priceNote ?? `${story.price} \u00b7 Preview before payment`}</p>
             </div>
           </div>
+          <div ref={sceneRef} className={styles.scene} aria-hidden="true">
+            <div ref={deviceRef} className={styles.device}>
+              <div className={styles.screen}>
+                <div ref={focusRef} className={styles.propertyPhoto} data-phone-screen>
+                  <div ref={el => { paneRefs.current[0] = el; }} className={`${styles.pane} ${styles.coverPane}`} data-phone-scene="0">
+                    <Image ref={photoImageRef} src={story.photo} alt="" fill unoptimized loading="eager" fetchPriority="low" className={styles.photo} onLoad={() => refreshRef.current()} onError={() => { photoFailed.current = true; refreshRef.current(); }} />
+                    <div className={styles.coverShade} />
+                    <div className={styles.coverDetails}><div className={styles.coverBrand}>{brand}</div>
+                    <div className={styles.coverCopy}><span>Your next step</span><h3>{story.document}</h3><p>A clearer file, built from your details.</p></div></div>
+                  </div>
+                  <div ref={el => { paneRefs.current[1] = el; }} className={styles.pane} data-phone-scene="1">
+                    {browserBar}<div className={styles.paneBody}>{brand}<span className={styles.eyebrow}>01 / Guided preparation</span><h3>{walkthrough.questionTitle}</h3><p className={styles.paneIntro}>A clear question at each step.</p>
+                      <div className={styles.fields}>{walkthrough.fields.map((field, i) => <div className={styles.field} key={field}><span>{field}</span><div className={styles.fieldPlaceholder} style={{ width: `${65 - i * 8}%` }} /><ChevronRight size={12} /></div>)}</div>
+                      <div className={styles.smallButton}>Continue <ArrowRight size={12} /></div>
+                    </div>
+                  </div>
+                  <div ref={el => { paneRefs.current[2] = el; }} className={styles.pane} data-phone-scene="2">
+                    {browserBar}<div className={styles.paneBody}>{brand}<span className={styles.eyebrow}>02 / Review the information</span><h3>{walkthrough.reviewTitle}</h3><p className={styles.paneIntro}>Keep the important details together.</p>
+                      <div className={styles.checkRows}>{walkthrough.checks.map((check) => <div className={styles.checkRow} key={check}><ListChecks size={17} /><span>{check}</span><ChevronRight size={11} /></div>)}</div>
+                      <div className={styles.reviewNote}>Review your answers and any flagged issues before continuing.</div>
+                      <div className={styles.smallButton}>Continue to preview <ArrowRight size={12} /></div>
+                    </div>
+                  </div>
+                  <div ref={el => { paneRefs.current[3] = el; }} className={styles.pane} data-phone-scene="3">
+                    {browserBar}<div className={styles.paneBody}>{brand}<span className={styles.eyebrow}>03 / Your document file</span><h3>{walkthrough.previewTitle}</h3><p className={styles.paneIntro}>See the paperwork you are preparing.</p>
+                      <div className={styles.documents}>{walkthrough.documents.map((document) => <div className={styles.document} key={document}><FileText size={20} /><strong>{document}</strong><span>PDF</span></div>)}</div>
+                      <div className={styles.smallButton}>Review your documents <ArrowRight size={12} /></div>
+                    </div>
+                  </div>
+                  <span className={styles.example}>Illustrative walkthrough</span>
+                </div>
+              </div>
+              <div className={styles.sensor} />
+            </div>
+            <span className={styles.scrollCue}>Scroll to explore <ArrowDown size={14} /></span>
+            <div className={styles.sequenceProgress}><div className={styles.progressBars}>{STAGE_LABELS.map((label, i) => <span key={label} data-step={i} />)}</div><span ref={captionRef}>Pack preview</span></div>
+          </div>
         </div>
+      </div>
     </section>
   );
 }
