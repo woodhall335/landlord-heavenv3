@@ -1,0 +1,284 @@
+{
+  "viewports": 5,
+  "states": 15,
+  "directNoticeWizard": "passed",
+  "pinnedCta": "passed",
+  "reducedMotion": {
+    "motion": "off",
+    "position": "relative",
+    "transform": "translate(0px, 0px) scale(1)"
+  },
+  "report": [
+    {
+      "name": "desktop",
+      "p": 0,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 104,
+      "pinTop": 104,
+      "imageLoaded": true,
+      "transform": "translate(-607.357px, -1270.43px) scale(5.67242)"
+    },
+    {
+      "name": "desktop",
+      "p": 0.5,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 104,
+      "pinTop": 104,
+      "imageLoaded": true,
+      "transform": "translate(-304.013px, -635.914px) scale(3.33879)"
+    },
+    {
+      "name": "desktop",
+      "p": 1,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 103.71875,
+      "pinTop": 104,
+      "imageLoaded": true,
+      "transform": "translate(0px, 0px) scale(1)"
+    },
+    {
+      "name": "tablet",
+      "p": 0,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 91,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(-622.885px, -1303.79px) scale(6.44142)"
+    },
+    {
+      "name": "tablet",
+      "p": 0.5,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 91,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(-311.443px, -651.894px) scale(3.72072)"
+    },
+    {
+      "name": "tablet",
+      "p": 1,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 90.5,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(0px, 0px) scale(1)"
+    },
+    {
+      "name": "mobile",
+      "p": 0,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 91,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(-337.268px, -705.031px) scale(5.15974)"
+    },
+    {
+      "name": "mobile",
+      "p": 0.5,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 91,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(-168.9px, -353.071px) scale(3.08315)"
+    },
+    {
+      "name": "mobile",
+      "p": 1,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 90.8125,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(0px, 0px) scale(1)"
+    },
+    {
+      "name": "narrow",
+      "p": 0,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 91,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(-309.142px, -646.258px) scale(5.15974)"
+    },
+    {
+      "name": "narrow",
+      "p": 0.5,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 91,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(-154.754px, -323.511px) scale(3.08233)"
+    },
+    {
+      "name": "narrow",
+      "p": 1,
+      "motion": "on",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 90.734375,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(0px, 0px) scale(1)"
+    },
+    {
+      "name": "short-mobile",
+      "p": 0,
+      "motion": "off",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": 90.8125,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(0px, 0px) scale(1)"
+    },
+    {
+      "name": "short-mobile",
+      "p": 0.5,
+      "motion": "off",
+      "overflow": false,
+      "ctaVisible": true,
+      "ctaUncovered": true,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": -118.1875,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(0px, 0px) scale(1)"
+    },
+    {
+      "name": "short-mobile",
+      "p": 1,
+      "motion": "off",
+      "overflow": false,
+      "ctaVisible": false,
+      "ctaUncovered": false,
+      "target": {
+        "pathname": "/wizard/flow",
+        "product": "notice_only",
+        "type": "eviction",
+        "jurisdiction": "england"
+      },
+      "stageTop": -328.1875,
+      "pinTop": 91,
+      "imageLoaded": true,
+      "transform": "translate(0px, 0px) scale(1)"
+    }
+  ],
+  "errors": []
+}
