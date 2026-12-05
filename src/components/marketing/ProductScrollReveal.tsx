@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { ArrowDown, ArrowRight, FileText, LockKeyhole, ListChecks, ChevronRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
-import type { ProductRevealStory } from '@/lib/marketing/product-scroll-reveals';
+import { getProductRevealFollowup, type ProductRevealStory } from '@/lib/marketing/product-scroll-reveals';
 import { getProductRevealFrame } from '@/lib/marketing/product-reveal-timeline';
 import styles from './ProductScrollReveal.module.css';
 
@@ -17,6 +17,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const copyContentRef = useRef<HTMLDivElement>(null);
+  const messageRefs = useRef<Array<HTMLDivElement | null>>([]);
   const paneRefs = useRef<Array<HTMLDivElement | null>>([]);
   const captionRef = useRef<HTMLSpanElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -87,6 +88,15 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
         copyContent.style.opacity = String(copyOpacity);
         copyContent.style.transform = `translate3d(0, ${(pose.tone === 'light' ? -8 : 8) * (1 - copyOpacity)}px, 0)`;
       }
+      const messageProgress = enabled ? Math.max(0, Math.min(1, (p - .54) / .08)) : 0;
+      const messageMix = messageProgress * messageProgress * (3 - 2 * messageProgress);
+      messageRefs.current.forEach((message, index) => {
+        if (!message) return;
+        const opacity = index === 0 ? 1 - messageMix : messageMix;
+        message.style.opacity = String(opacity);
+        message.style.transform = `translate3d(0, ${(index === 0 ? -10 : 10) * (1 - opacity)}px, 0)`;
+        message.setAttribute('aria-hidden', String(opacity < .5));
+      });
       track.style.setProperty('--intro-scrim', String(pose.introScrim));
       track.style.setProperty('--details-opacity', String(pose.detailsOpacity));
       track.style.setProperty('--phone-progress', String(p >= .38 ? 1 : 0));
@@ -218,18 +228,25 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
   }, [baseWidth, baseHeight, story.key]);
 
   const walkthrough = story.walkthrough;
-  const brand = <Image src="/images/logo.png" alt="" width={158} height={24} className={styles.logo} />;
+  const followup = getProductRevealFollowup(story);
   const browserBar = <div className={styles.browser}><LockKeyhole size={7} /> landlordheaven.co.uk</div>;
 
   return (
-    <section id={homepage ? 'section8-notice-reveal' : `product-reveal-${story.key}`} className={styles.section} aria-labelledby={`product-reveal-heading-${story.key}`} data-product-reveal={story.key} data-reveal-version="phone-sequence-3">
+    <section id={homepage ? 'section8-notice-reveal' : `product-reveal-${story.key}`} className={styles.section} aria-labelledby={`product-reveal-heading-${story.key}`} data-product-reveal={story.key} data-reveal-version="phone-sequence-4">
       <div ref={trackRef} className={styles.track} data-motion="off" data-compact="false" data-format="phone" data-scene="3">
         <div ref={stageRef} className={styles.stage}>
           <div ref={copyRef} className={styles.copy}>
             <div ref={copyContentRef} className={styles.copyContent}>
-              <p className="public-eyebrow">{story.eyebrow}</p>
-              <h2 id={`product-reveal-heading-${story.key}`}>{story.title}</h2>
-              <p className={styles.description}>{story.description}</p>
+              <div ref={el => { messageRefs.current[0] = el; }} className={styles.copyMessage} data-reveal-message="0">
+                <p className="public-eyebrow">{story.eyebrow}</p>
+                <h2 id={`product-reveal-heading-${story.key}`}>{story.title}</h2>
+                <p className={styles.description}>{story.description}</p>
+              </div>
+              <div ref={el => { messageRefs.current[1] = el; }} className={styles.copyMessage} data-reveal-message="1" aria-hidden="true">
+                <p className="public-eyebrow">{followup.eyebrow}</p>
+                <h3>{followup.title}</h3>
+                <p className={styles.description}>{followup.description}</p>
+              </div>
             </div>
             <div className={styles.actions}>
               <TrackedLink href={story.href} pagePath={story.pagePath} pageType={homepage ? 'homepage' : 'product_page'} ctaLabel={story.cta} ctaPosition="section" eventName={homepage ? 'homepage_primary_cta_click' : 'entry_page_primary_cta_click'} routeIntent={homepage ? 'section8_scroll_reveal' : 'product_scroll_reveal'} product={story.key} className={`hero-btn-primary ${styles.cta}`}>
@@ -246,24 +263,24 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
                   <div ref={el => { paneRefs.current[0] = el; }} className={`${styles.pane} ${styles.coverPane}`} data-phone-scene="0">
                     <Image ref={photoImageRef} src={story.photo} alt="" fill unoptimized loading="eager" fetchPriority="low" className={styles.photo} onLoad={() => refreshRef.current()} onError={() => { photoFailed.current = true; refreshRef.current(); }} />
                     <div className={styles.coverShade} />
-                    <div className={styles.coverDetails}><div className={styles.coverBrand}>{brand}</div>
+                    <div className={styles.coverDetails}>
                     <div className={styles.coverCopy}><span>Your next step</span><h3>{story.document}</h3><p>A clearer file, built from your details.</p></div></div>
                   </div>
                   <div ref={el => { paneRefs.current[1] = el; }} className={styles.pane} data-phone-scene="1">
-                    {browserBar}<div className={styles.paneBody}>{brand}<span className={styles.eyebrow}>01 / Guided preparation</span><h3>{walkthrough.questionTitle}</h3><p className={styles.paneIntro}>A clear question at each step.</p>
+                    {browserBar}<div className={styles.paneBody}><span className={styles.eyebrow}>01 / Guided preparation</span><h3>{walkthrough.questionTitle}</h3><p className={styles.paneIntro}>A clear question at each step.</p>
                       <div className={styles.fields}>{walkthrough.fields.map((field, i) => <div className={styles.field} key={field}><span>{field}</span><div className={styles.fieldPlaceholder} style={{ width: `${65 - i * 8}%` }} /><ChevronRight size={12} /></div>)}</div>
                       <div className={styles.smallButton}>Continue <ArrowRight size={12} /></div>
                     </div>
                   </div>
                   <div ref={el => { paneRefs.current[2] = el; }} className={styles.pane} data-phone-scene="2">
-                    {browserBar}<div className={styles.paneBody}>{brand}<span className={styles.eyebrow}>02 / Review the information</span><h3>{walkthrough.reviewTitle}</h3><p className={styles.paneIntro}>Keep the important details together.</p>
+                    {browserBar}<div className={styles.paneBody}><span className={styles.eyebrow}>02 / Review the information</span><h3>{walkthrough.reviewTitle}</h3><p className={styles.paneIntro}>Keep the important details together.</p>
                       <div className={styles.checkRows}>{walkthrough.checks.map((check) => <div className={styles.checkRow} key={check}><ListChecks size={17} /><span>{check}</span><ChevronRight size={11} /></div>)}</div>
                       <div className={styles.reviewNote}>Review your answers and any flagged issues before continuing.</div>
                       <div className={styles.smallButton}>Continue to preview <ArrowRight size={12} /></div>
                     </div>
                   </div>
                   <div ref={el => { paneRefs.current[3] = el; }} className={styles.pane} data-phone-scene="3">
-                    {browserBar}<div className={styles.paneBody}>{brand}<span className={styles.eyebrow}>03 / Your document file</span><h3>{walkthrough.previewTitle}</h3><p className={styles.paneIntro}>See the paperwork you are preparing.</p>
+                    {browserBar}<div className={styles.paneBody}><span className={styles.eyebrow}>03 / Your document file</span><h3>{walkthrough.previewTitle}</h3><p className={styles.paneIntro}>See the paperwork you are preparing.</p>
                       <div className={styles.documents}>{walkthrough.documents.map((document) => <div className={styles.document} key={document}><FileText size={20} /><strong>{document}</strong><span>PDF</span></div>)}</div>
                       <div className={styles.smallButton}>Review your documents <ArrowRight size={12} /></div>
                     </div>

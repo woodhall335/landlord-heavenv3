@@ -177,3 +177,31 @@ export function getAssistedRevealStory(service: 'section8' | 'possession' | 'mon
     steps: ['Discuss your case and documents', 'Agree the preparation scope', 'Review your prepared paperwork'],
   };
 }
+
+/** The second left-hand message accompanies the settled phone and pack review. */
+export function getProductRevealFollowup(story: ProductRevealStory): { eyebrow: string; title: string; description: string } {
+  if (story.key.startsWith('assisted_')) return {
+    eyebrow: 'Preparation agreed with you', title: 'Your paperwork, brought together.',
+    description: 'Once the scope is agreed, we prepare the documents around your information and evidence, with practical instructions for your next step. You review and sign the paperwork yourself.',
+  };
+  if (story.variant === 'agreement') return {
+    eyebrow: 'Review your tenancy setup', title: 'Clear terms. A practical start.',
+    description: `Review your ${story.document.toLowerCase()} and supporting records together. Check the details before payment, then keep the documents ready for your tenancy.`,
+  };
+  if (story.variant === 'market' || story.key === 'section13_defensive') return {
+    eyebrow: 'From rent details to paperwork', title: 'A clearer basis for your next step.',
+    description: 'Bring your proposed rent, supporting information and relevant checks together. Review the wording and any flagged issues before paying for your pack.',
+  };
+  if (story.variant === 'ledger') return {
+    eyebrow: 'From unpaid rent to a clear file', title: 'The figures. The records. The next step.',
+    description: 'Keep the debt breakdown, payments and supporting paperwork together. Review the claim details and any flagged issues before payment.',
+  };
+  if (story.variant === 'file') return {
+    eyebrow: 'Your possession paperwork', title: 'One structured file to work through.',
+    description: 'Bring the notice, court forms and supporting evidence into one preparation flow. Review the details and use the instructions to guide service, filing and the hearing.',
+  };
+  return {
+    eyebrow: 'Your notice and service file', title: 'Know what to serve. Keep the record.',
+    description: 'Review your Section 8 notice alongside the service paperwork and next-step instructions. Check the details and any flagged issues before payment.',
+  };
+}
