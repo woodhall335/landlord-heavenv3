@@ -29,9 +29,9 @@ describe('Phase 1 commercial positioning', () => {
     expect(noticeSource).toContain('Form 3A Section 8 notice, N215 certificate of service, and service instructions');
 
     expect(completePackSource).toContain('Review-ready Section 8 court and possession file');
-    expect(completePackSource).toContain('Prepare the full possession file, not just the court forms');
+    expect(completePackSource).not.toContain('Prepare the full possession file, not just the court forms');
     expect(completePackSource).toContain('/images/illustrations/products/possession-court-pack-waterbrush-v1.webp');
-    expect(completePackSource).toContain('N5, N119, witness statement, and evidence collection checklist');
+    expect(completePackSource).toContain('N5, N119, witness statement');
 
     expect(rentIncreaseHubSource).toContain("reviewPillLayout: 'stacked'");
   });

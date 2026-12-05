@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { HeaderConfig } from '@/components/layout/HeaderConfig';
 import { AssistedPrepServicesShowcase } from '@/components/assisted-prep/AssistedPrepServicesShowcase';
@@ -162,25 +161,6 @@ export default function NoticeOnlyPage() {
           title="See where Stage 1 fits"
           intro="Stage 1 covers preparing and serving the notice, then waiting for the notice period to end before any court claim."
         />
-      </>
-    ),
-    afterPostHeroContent: (
-      <>
-        <section className="scroll-mt-24 bg-white py-10 md:py-12" aria-label="Notice stage route">
-          <a href={descriptor.wizardHref} className="block w-full">
-            <picture>
-              <source media="(max-width: 767px)" srcSet="/images/illustrations/products/section8-notice-preparation-waterbrush-v1.webp" />
-              <Image
-                src="/images/illustrations/products/section8-notice-preparation-waterbrush-v1.webp"
-                alt="Waterbrush illustration of the Section 8 notice and service route"
-                width={1672}
-                height={941}
-                className="h-auto w-full"
-                sizes="100vw"
-              />
-            </picture>
-          </a>
-        </section>
       </>
     ),
     earlyProofBand: {

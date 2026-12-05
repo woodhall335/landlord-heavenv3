@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 import { HeaderConfig } from '@/components/layout/HeaderConfig';
 import { AssistedPrepServicesShowcase } from '@/components/assisted-prep/AssistedPrepServicesShowcase';
 import { GoldenPackProof } from '@/components/marketing/GoldenPackProof';
@@ -154,21 +152,7 @@ export default function MoneyClaimPage() {
             />
           </div>
         </div>
-        <section className="scroll-mt-24 bg-white py-10 md:py-12" aria-label="Money claim route">
-          <Link href={descriptor.wizardHref} className="block w-full">
-            <picture>
-              <source media="(max-width: 767px)" srcSet="/images/illustrations/money-claim/money-claim-debt-recovery-waterbrush-v1.webp" />
-              <Image
-                src="/images/illustrations/money-claim/money-claim-debt-recovery-waterbrush-v1.webp"
-                alt="Choose the money claim route"
-                width={1672}
-                height={941}
-                className="h-auto w-full"
-                sizes="100vw"
-              />
-            </picture>
-          </Link>
-        </section>
+
       </>
     ),
     earlyProofBand: {
@@ -318,31 +302,6 @@ export default function MoneyClaimPage() {
           title: 'It keeps recovery in view after judgment',
           body:
             'The pack shows what can happen if you win but still need to enforce the order.',
-        },
-      ],
-    },
-    howItWorks: {
-      title: 'How it works',
-      intro:
-        'We keep the demand letter, figures, and claim papers tied to the same facts.',
-      steps: [
-        {
-          step: 'Step 01',
-          title: 'Add the debt details',
-          body:
-            'Enter the rent arrears, damage, bills, or other amounts owed and explain what the tenant is being asked to pay.',
-        },
-        {
-          step: 'Step 02',
-          title: 'Build the pre-action and claim paperwork',
-          body:
-            'Prepare the letter, reply documents, claim narrative, and schedules before you issue.',
-        },
-        {
-          step: 'Step 03',
-          title: 'File and follow through',
-          body:
-            'Use the filing guide to issue the claim and keep the enforcement guidance ready if judgment still does not lead to payment.',
         },
       ],
     },

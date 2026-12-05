@@ -630,7 +630,7 @@ function ObjectionBlock({ block }: { block: ProductSalesObjectionBlock }) {
   );
 }
 
-function HowItWorks({ content }: { content: ProductSalesPageContent['howItWorks'] }) {
+function HowItWorks({ content }: { content: NonNullable<ProductSalesPageContent['howItWorks']> }) {
   const image = content.imageSrc ? (
     content.imageHref ? (
       <Link
@@ -1018,7 +1018,7 @@ export function PublicProductSalesPage({ content }: { content: ProductSalesPageC
           />
         </>
       )}
-      <HowItWorks content={content.howItWorks} />
+      {content.howItWorks ? <HowItWorks content={content.howItWorks} /> : null}
       <CtaBand
         cta={content.cta}
         tracking={tracking ? { ...tracking, position: 'final' } : undefined}

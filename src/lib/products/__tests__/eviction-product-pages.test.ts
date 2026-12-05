@@ -36,7 +36,7 @@ describe('Section 8 eviction product pages', () => {
     const source = readSource('src/app/products/complete-pack/page.tsx');
 
     expect(source).toContain('Review-ready Section 8 court and possession file');
-    expect(source).toContain('Prepare the full possession file, not just the court forms');
+    expect(source).not.toContain('Prepare the full possession file, not just the court forms');
     expect(source).toContain('/images/illustrations/products/possession-court-pack-waterbrush-v1.webp');
     expect(source).toContain('descriptor.wizardHref');
     expect(source).toContain('Stage 2 includes the notice and court claim');

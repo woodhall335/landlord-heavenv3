@@ -204,7 +204,6 @@ const pageContracts: PageContract[] = [
     sectionTitles: [
       'Why a landlord money claim needs more than one form',
       'How this pack helps',
-      'How it works',
       'Prepare the money claim without piecing it together',
       'Money Claim Pack FAQs',
     ],

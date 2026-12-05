@@ -191,7 +191,7 @@ export interface ProductSalesPageContent {
     intro: ReactNode;
     cards: ProductSalesCard[];
   };
-  howItWorks: {
+  howItWorks?: {
     title: string;
     intro: ReactNode;
     steps: ProductSalesStep[];

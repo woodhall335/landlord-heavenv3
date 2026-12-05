@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { HeaderConfig } from '@/components/layout/HeaderConfig';
 import { AssistedPrepServicesShowcase } from '@/components/assisted-prep/AssistedPrepServicesShowcase';
 import { GoldenPackProof } from '@/components/marketing/GoldenPackProof';
@@ -168,43 +167,6 @@ export default function CompleteEvictionPackPage() {
         />
       </>
     ),
-    afterPostHeroContent: (
-      <>
-        <section className="scroll-mt-24 bg-white py-10 md:py-12" aria-label="Complete pack stage route">
-          <a href={descriptor.wizardHref} className="block w-full">
-            <picture>
-              <source media="(max-width: 767px)" srcSet="/images/illustrations/products/possession-court-pack-waterbrush-v1.webp" />
-              <Image
-                src="/images/illustrations/products/possession-court-pack-waterbrush-v1.webp"
-                alt="Waterbrush illustration of the complete court and possession route"
-                width={1672}
-                height={941}
-                className="h-auto w-full"
-                sizes="100vw"
-              />
-            </picture>
-          </a>
-        </section>
-      </>
-    ),
-    earlyProofBand: {
-      priceLabel: product.displayPrice,
-      valueSummary:
-        'Prepare the full possession file, not just the court forms. You can check the claim forms and supporting file before you pay. This is procedural document preparation, not legal advice.',
-      imageSrc: '/images/illustrations/products/possession-court-pack-waterbrush-v1.webp',
-      imageAlt: 'Waterbrush illustration of the complete Section 8 eviction pack',
-      imageHref: descriptor.wizardHref,
-      mobileImageFirstFullBleed: true,
-      includedBullets: [
-        'Form 3A, N215, service instructions, arrears schedule, checks, and case summary',
-        'N5, N119, witness statement, and evidence collection checklist',
-        'Court bundle index, court filing guide, hearing checklist, what-happens-next guide, and arrears engagement letter',
-      ],
-      bestFor:
-        'The case is likely to go to court, or you want the notice and possession claim prepared together from the start.',
-      notFor:
-        'You only need to serve the notice first and want to decide about court later.',
-    },
     whatYouGet: {
       title: 'What you get in the combined pack',
       intro:
