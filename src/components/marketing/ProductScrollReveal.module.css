@@ -64,3 +64,14 @@
 .photoPortal { display: none; position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; contain: layout paint; transform-origin: top left; }
 .track[data-motion='on'] .photoPortal { display: block; will-change: clip-path, opacity; }
 .track[data-motion='on'] .photoPortal .photo { transform-origin: top left; will-change: transform; }
+
+/* Keep the pinned reveal usable in laptop windows and at increased browser zoom. */
+@media(min-width:768px) {
+ .track[data-compact='true'] .copy { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+ .track[data-compact='true'] .copy h2 { font-size: clamp(1.85rem,3vw,2.8rem); margin-top: .75rem; }
+ .track[data-compact='true'] .description { font-size: .95rem; line-height: 1.65; margin-top: .8rem; }
+ .track[data-compact='true'] .cta { margin-top: 1.1rem; min-height: 48px; padding-top: .75rem; padding-bottom: .75rem; }
+ .track[data-compact='true'] .price { margin-top: .6rem; }
+ .track[data-compact='true'] .proof, .track[data-compact='true'] .finalCaption { display: none; }
+ .track[data-compact='true'] .secondary { margin-top: .4rem; }
+}

@@ -77,11 +77,14 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       const dockHeight = dock && getComputedStyle(dock).display !== 'none' ? dock.getBoundingClientRect().height : 0;
       const available = window.innerHeight - pinTop - dockHeight;
       const mobile = window.matchMedia('(max-width: 767px)').matches;
+      // Desktop browser zoom and laptop toolbars can leave less vertical space.
+      // Adapt the copy before measuring it instead of disabling every reveal.
+      track.dataset.compact = !mobile && available < 640 ? 'true' : 'false';
       const copyHeight = copy.getBoundingClientRect().height;
       // A hidden lazy image may not load yet; the phone uses the same photo.
       const sourceImage = portalImage.naturalWidth > 0 ? portalImage : focus.querySelector<HTMLImageElement>('img');
       const imageReady = Boolean(sourceImage?.naturalWidth && sourceImage.naturalHeight);
-      enabled = !preference.matches && !photoFailed.current && imageReady && available >= (mobile ? copyHeight + 240 : Math.max(540, copyHeight + 32));
+      enabled = !preference.matches && !photoFailed.current && imageReady && available >= (mobile ? copyHeight + 240 : Math.max(320, copyHeight + 24));
       const stageHeight = Math.max(1, available);
       distance = Math.max(1, stageHeight * 1.15);
       track.style.setProperty('--notice-pin-top', `${pinTop}px`);
@@ -163,7 +166,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
 
   return (
     <section id={homepage ? 'section8-notice-reveal' : `product-reveal-${story.key}`} className={styles.section} aria-labelledby={`product-reveal-heading-${story.key}`} data-product-reveal={story.key}>
-        <div ref={trackRef} className={styles.track} data-motion="off" data-format="phone" data-variant={story.variant}>
+        <div ref={trackRef} className={styles.track} data-motion="off" data-compact="false" data-format="phone" data-variant={story.variant}>
           <div ref={stageRef} className={styles.stage}>
             <div ref={copyRef} className={styles.copy}>
               <p className="public-eyebrow">{story.eyebrow}</p>
