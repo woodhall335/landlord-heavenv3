@@ -88,8 +88,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
         copyContent.style.opacity = String(copyOpacity);
         copyContent.style.transform = `translate3d(0, ${(pose.tone === 'light' ? -8 : 8) * (1 - copyOpacity)}px, 0)`;
       }
-      const messageProgress = enabled ? Math.max(0, Math.min(1, (p - .54) / .08)) : 0;
-      const messageMix = messageProgress * messageProgress * (3 - 2 * messageProgress);
+      const messageMix = enabled ? pose.messageMix : 0;
       messageRefs.current.forEach((message, index) => {
         if (!message) return;
         const opacity = index === 0 ? 1 - messageMix : messageMix;
@@ -99,7 +98,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       });
       track.style.setProperty('--intro-scrim', String(pose.introScrim));
       track.style.setProperty('--details-opacity', String(pose.detailsOpacity));
-      track.style.setProperty('--phone-progress', String(p >= .38 ? 1 : 0));
+      track.style.setProperty('--phone-progress', String(p >= .72 ? 1 : 0));
       if (track.dataset.tone !== pose.tone) track.dataset.tone = pose.tone;
       for (let i = 0; i < paneRefs.current.length; i++) {
         const pane = paneRefs.current[i];
@@ -136,7 +135,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       const imageReady = Boolean(sourceImage?.naturalWidth && sourceImage.naturalHeight);
       enabled = !preference.matches && !photoFailed.current && imageReady && available >= (mobile ? copyHeight + 240 : Math.max(320, copyHeight + 24));
       const stageHeight = Math.max(1, available);
-      distance = Math.max(1, stageHeight * 2.6);
+      distance = Math.max(1, stageHeight * 4.6);
       track.style.setProperty('--notice-pin-top', `${pinTop}px`);
       track.style.setProperty('--notice-stage-height', `${stageHeight}px`);
       track.style.setProperty('--notice-scroll-distance', `${distance}px`);
@@ -232,7 +231,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
   const browserBar = <div className={styles.browser}><LockKeyhole size={7} /> landlordheaven.co.uk</div>;
 
   return (
-    <section id={homepage ? 'section8-notice-reveal' : `product-reveal-${story.key}`} className={styles.section} aria-labelledby={`product-reveal-heading-${story.key}`} data-product-reveal={story.key} data-reveal-version="phone-sequence-4">
+    <section id={homepage ? 'section8-notice-reveal' : `product-reveal-${story.key}`} className={styles.section} aria-labelledby={`product-reveal-heading-${story.key}`} data-product-reveal={story.key} data-reveal-version="phone-sequence-5">
       <div ref={trackRef} className={styles.track} data-motion="off" data-compact="false" data-format="phone" data-scene="3">
         <div ref={stageRef} className={styles.stage}>
           <div ref={copyRef} className={styles.copy}>
@@ -253,7 +252,6 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
                 {story.cta} <ArrowRight size={18} aria-hidden="true" />
               </TrackedLink>
               {story.secondary ? <TrackedLink className={styles.secondary} href={story.secondary.href} pagePath={story.pagePath} pageType="product_page" ctaLabel={story.secondary.label} ctaPosition="section" eventName="entry_page_secondary_cta_click" routeIntent="product_scroll_reveal" product={story.key}>{story.secondary.label} <ArrowRight size={15} aria-hidden="true" /></TrackedLink> : null}
-              <p className={styles.price}>{story.priceNote ?? `${story.price} \u00b7 Preview before payment`}</p>
             </div>
           </div>
           <div ref={sceneRef} className={styles.scene} aria-hidden="true">
