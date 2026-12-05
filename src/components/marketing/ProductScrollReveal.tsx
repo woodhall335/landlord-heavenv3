@@ -18,42 +18,59 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
   const deviceRef = useRef<HTMLDivElement>(null);
   const focusRef = useRef<HTMLDivElement>(null);
   const portalRef = useRef<HTMLDivElement>(null);
+  const portalImageRef = useRef<HTMLImageElement>(null);
   const refreshRef = useRef<() => void>(() => {});
   const photoFailed = useRef(false);
 
   useEffect(() => {
     const track = trackRef.current, stage = stageRef.current, copy = copyRef.current;
-    const scene = sceneRef.current, device = deviceRef.current, focus = focusRef.current, portal = portalRef.current;
-    if (!track || !stage || !copy || !scene || !device || !focus || !portal) return;
+    const scene = sceneRef.current, device = deviceRef.current, focus = focusRef.current, portal = portalRef.current, portalImage = portalImageRef.current;
+    if (!track || !stage || !copy || !scene || !device || !focus || !portal || !portalImage) return;
     if (typeof window.matchMedia !== 'function') return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0, mounted = true, nearby = true, enabled = false;
-    let geometry: { left: number; top: number; width: number; height: number; radius: number } | null = null;
+    let geometry: {
+      left: number; top: number; right: number; bottom: number; radius: number;
+      imageScale: number; imageX: number; imageY: number;
+    } | null = null;
+    let lastProgress = -1, lastLanding = -1;
     let pinTop = 92, distance = 1;
     const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+    // Zero velocity and acceleration at both ends avoids a visible stop at landing.
+    const ease = (n: number) => n * n * n * (n * (n * 6 - 15) + 10);
 
     function draw() {
       frame = 0;
       if (!mounted || !device || !track || !scene) return;
       const p = enabled ? clamp((pinTop - track.getBoundingClientRect().top) / distance) : 1;
-      const zoom = clamp((p - .1) / .78);
-      const t = zoom * zoom * (3 - 2 * zoom);
-      // Animate the photograph independently. Phone text stays at its final size.
-      if (geometry && portal && enabled) {
-        portal.style.width = `${scene.clientWidth + (geometry.width - scene.clientWidth) * t}px`;
-        portal.style.height = `${scene.clientHeight + (geometry.height - scene.clientHeight) * t}px`;
-        portal.style.transform = `translate3d(${geometry.left * t}px, ${geometry.top * t}px, 0)`;
-        portal.style.borderRadius = `${geometry.radius * t}px`;
-        portal.style.opacity = String(1 - clamp((t - .92) / .08));
+      if (p === lastProgress) return;
+      lastProgress = p;
+      const landing = ease(clamp((p - .1) / .74));
+      // Keep the image layer at its full size. Only transforms and clipping change
+      // during scrolling, so the phone interface and page layout stay stationary.
+      if (geometry && portal && portalImage && enabled && landing !== lastLanding) {
+        const { left, top, right, bottom, radius, imageScale, imageX, imageY } = geometry;
+        portal.style.clipPath = `inset(${top * landing}px ${right * landing}px ${bottom * landing}px ${left * landing}px round ${radius * landing}px)`;
+        portalImage.style.transform = `translate3d(${imageX * landing}px, ${imageY * landing}px, 0) scale(${1 + (imageScale - 1) * landing})`;
       }
-      device.style.opacity = enabled ? String(clamp((t - .5) / .35)) : '1';
-      track.style.setProperty('--reveal-progress', String(t));
-      track.dataset.tone = enabled && t < .4 ? 'light' : 'dark';
+      // Geometry is exact from 84%. Hold it, then crossfade identical crops.
+      // Both scroll directions use the same timeline, including rapid reversals.
+      if (portal) portal.style.opacity = String(enabled ? 1 - ease(clamp((p - .86) / .08)) : 0);
+      device.style.opacity = enabled ? String(ease(clamp((p - .46) / .28))) : '1';
+      if (landing !== lastLanding) {
+        track.style.setProperty('--reveal-progress', String(landing));
+        track.dataset.tone = enabled && landing < .4 ? 'light' : 'dark';
+        lastLanding = landing;
+      }
     }
 
     function configure() {
       frame = 0;
-      if (!mounted || !track || !stage || !copy || !scene || !device || !focus || !portal) return;
+      if (!mounted || !track || !stage || !copy || !scene || !device || !focus || !portal || !portalImage) return;
+      // Clear legacy inline geometry when the development preview refreshes.
+      for (const property of ['width', 'height', 'transform', 'border-radius']) portal.style.removeProperty(property);
+      portalImage.style.removeProperty('will-change');
       const header = document.querySelector<HTMLElement>('header.site-header');
       pinTop = Math.max(0, header?.getBoundingClientRect().bottom ?? 80);
       const dock = document.querySelector<HTMLElement>('[data-product-mobile-dock]');
@@ -61,7 +78,10 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       const available = window.innerHeight - pinTop - dockHeight;
       const mobile = window.matchMedia('(max-width: 767px)').matches;
       const copyHeight = copy.getBoundingClientRect().height;
-      enabled = !preference.matches && !photoFailed.current && available >= (mobile ? copyHeight + 240 : Math.max(540, copyHeight + 32));
+      // A hidden lazy image may not load yet; the phone uses the same photo.
+      const sourceImage = portalImage.naturalWidth > 0 ? portalImage : focus.querySelector<HTMLImageElement>('img');
+      const imageReady = Boolean(sourceImage?.naturalWidth && sourceImage.naturalHeight);
+      enabled = !preference.matches && !photoFailed.current && imageReady && available >= (mobile ? copyHeight + 240 : Math.max(540, copyHeight + 32));
       const stageHeight = Math.max(1, available);
       distance = Math.max(1, stageHeight * 1.15);
       track.style.setProperty('--notice-pin-top', `${pinTop}px`);
@@ -82,13 +102,26 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
       device.style.top = `${top}px`;
       device.style.setProperty('--notice-screen-scale', String(width / baseWidth));
       const a = focus.getBoundingClientRect(), b = scene.getBoundingClientRect();
-      if (a.width > 0 && a.height > 0) {
-        geometry = { left: a.left - b.left, top: a.top - b.top, width: a.width, height: a.height, radius: 10 * width / baseWidth };
+      if (a.width > 0 && a.height > 0 && sourceImage?.naturalWidth && sourceImage.naturalHeight) {
+        const sceneWidth = b.width, sceneHeight = b.height;
+        const sourceScale = Math.max(sceneWidth / sourceImage.naturalWidth, sceneHeight / sourceImage.naturalHeight);
+        const targetScale = Math.max(a.width / sourceImage.naturalWidth, a.height / sourceImage.naturalHeight);
+        const imageScale = targetScale / sourceScale;
+        const [objectX, objectY] = getComputedStyle(portalImage).objectPosition.split(' ').map((value) => parseFloat(value) / 100);
+        const left = a.left - b.left, top = a.top - b.top;
+        geometry = {
+          left, top, right: sceneWidth - left - a.width, bottom: sceneHeight - top - a.height,
+          radius: 10 * width / baseWidth, imageScale,
+          imageX: left + (a.width - sceneWidth * imageScale) * (Number.isFinite(objectX) ? objectX : .5),
+          imageY: top + (a.height - sceneHeight * imageScale) * (Number.isFinite(objectY) ? objectY : .5),
+        };
       } else {
         geometry = null;
         enabled = false;
         track.dataset.motion = 'off';
       }
+      lastProgress = -1;
+      lastLanding = -1;
       draw();
     }
 
@@ -103,6 +136,8 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
     const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(requestLayout) : null;
     resize?.observe(copy);
     resize?.observe(scene);
+    const dock = document.querySelector('[data-product-mobile-dock]');
+    if (dock) resize?.observe(dock);
     if (document.querySelector('header.site-header')) resize?.observe(document.querySelector('header.site-header')!);
     const visibility = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(([entry]) => {
       nearby = entry.isIntersecting;
@@ -159,7 +194,7 @@ export function ProductScrollReveal({ story, homepage = false }: { story: Produc
                 </div>
               </div>
               <div ref={portalRef} className={styles.photoPortal}>
-                <Image src={story.photo} alt="" fill unoptimized className={styles.photo} onLoad={() => refreshRef.current()} onError={() => { photoFailed.current = true; refreshRef.current(); }} />
+                <Image ref={portalImageRef} src={story.photo} alt="" fill unoptimized className={styles.photo} onLoad={() => refreshRef.current()} onError={() => { photoFailed.current = true; refreshRef.current(); }} />
               </div>
               <span className={styles.scrollCue}>Your next step, brought together <ArrowDown size={14} /></span>
               <span className={styles.finalCaption}>{story.document}</span>

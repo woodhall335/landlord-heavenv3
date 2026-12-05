@@ -62,4 +62,5 @@
 @media(prefers-reduced-motion:reduce) { .device { will-change:auto !important; }.track { height:auto !important; }.track .stage { position:relative !important; top:auto !important; height:auto !important; } }
 
 .photoPortal { display: none; position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; contain: layout paint; transform-origin: top left; }
-.track[data-motion='on'] .photoPortal { display: block; }
+.track[data-motion='on'] .photoPortal { display: block; will-change: clip-path, opacity; }
+.track[data-motion='on'] .photoPortal .photo { transform-origin: top left; will-change: transform; }
