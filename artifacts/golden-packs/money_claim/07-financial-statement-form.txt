@@ -2,104 +2,150 @@ Financial Statement Form
 Pre-Action Protocol for Debt Claims
 Use this form to show income and outgoings if you want to propose a payment plan. The
 claim details already provided by the landlord are shown below.
-Tenant / debtor Tom Tenant
-Property / address 2 High Street London E1 2BB
-Claimant Alice Landlord
-Amount claimed £2964.34
-Reference golden-money-claim-001
+Tenant / debtor
+Tom Tenant
+Property / address
+2 High Street London E1 2BB
+Claimant
+Alice Landlord
+Amount claimed
+£3084.04
+Reference
+golden-money-claim-001
 Complete the sections that apply to your circumstances and return this form with the Reply Form
 within 30 days. This is focused on whether a payment plan is realistic.
-
--- 1 of 5 --
 
 Financial Statement Form
 Your details and monthly income
 YOUR DETAILS
-Full name Tom Tenant
-Address 2 High Street London E1 2BB
-Postcode E1 2BB
+Full name
+Tom Tenant
+Address
+2 High Street London E1 2BB
+Postcode
+E1 2BB
 Date of birth
 Number of dependants
 SECTION 1: MONTHLY INCOME
 List regular income after tax and deductions.
-Wages / salary after tax £
-Self-employment income £
-Universal Credit £
-Child Benefit / Child Tax Credit £
-Housing Benefit / LHA £
-Pension £
-DLA / PIP £
-Carer's Allowance £
-Partner's income £
-Other income: £
-Total monthly income: £
-
--- 2 of 5 --
+Wages / salary after tax
+£
+Self-employment income
+£
+Universal Credit
+£
+Child Benefit / Child Tax Credit
+£
+Housing Benefit / LHA
+£
+Pension
+£
+DLA / PIP
+£
+Carer's Allowance
+£
+Partner's income
+£
+Other income:
+£
+Total monthly income:
+£
 
 Financial Statement Form
 Monthly outgoings
 SECTION 2: MONTHLY OUTGOINGS
 Housing costs
-Current rent or housing payment £
-Council Tax £
-Gas £
-Electricity £
-Water £
-Buildings / contents insurance £
+Current rent or housing payment
+£
+Council Tax
+£
+Gas
+£
+Electricity
+£
+Water
+£
+Buildings / contents insurance
+£
 Household costs
-Food and groceries £
-Toiletries and household products £
-Telephone / mobile phone £
-Internet / TV licence £
-Clothing and footwear £
+Food and groceries
+£
+Toiletries and household products
+£
+Telephone / mobile phone
+£
+Internet / TV licence
+£
+Clothing and footwear
+£
 Travel and transport
-Car insurance / tax / MOT £
-Petrol / diesel £
-Public transport £
-Car repairs / servicing £
-
--- 3 of 5 --
+Car insurance / tax / MOT
+£
+Petrol / diesel
+£
+Public transport
+£
+Car repairs / servicing
+£
 
 Financial Statement Form
 More outgoings and available income
 Childcare and education
-Childcare costs £
-School meals / uniforms £
-Child maintenance payments £
+Childcare costs
+£
+School meals / uniforms
+£
+Child maintenance payments
+£
 Health and other regular payments
-Prescription charges £
-Dental / optical costs £
-Other medical costs £
-Credit card minimum payments £
-Loan repayments £
-Other debts: £
-Other essential costs: £
-Total monthly outgoings: £
+Prescription charges
+£
+Dental / optical costs
+£
+Other medical costs
+£
+Credit card minimum payments
+£
+Loan repayments
+£
+Other debts:
+£
+Other essential costs:
+£
+Total monthly outgoings:
+£
 SECTION 3: AVAILABLE INCOME
-Total monthly income £
-Total monthly outgoings £
-Available income £
+Total monthly income
+£
+Total monthly outgoings
+£
+Available income
+£
 PRIORITY DEBTS AND CREDITORS
-Priority debts: Other creditors:
-
--- 4 of 5 --
+Priority debts:
+Other creditors:
 
 Financial Statement Form
 Savings, offer and declaration
 SECTION 4: SAVINGS AND VEHICLES
 Only include money or items that could realistically affect a payment proposal. Do not list ordinary household items.
-Savings £
-Vehicles £
-Other relevant assets: £
+Savings
+£
+Vehicles
+£
+Other relevant assets:
+£
 SECTION 5: PAYMENT OFFER
-I can afford to pay: £ per
+I can afford to pay:
+£
+per
 Starting from:
-I will continue to pay current rent or housing costs in full: Yes No
+I will continue to pay current rent or housing costs in full: Yes
+No
 SECTION 6: ADDITIONAL INFORMATION
 DECLARATION
 I confirm that the information I have given on this form is true and complete to the best of my knowledge.
 Signature:
-Name: Tom Tenant
+Name:
+Tom Tenant
 Date:
-
--- 5 of 5 --

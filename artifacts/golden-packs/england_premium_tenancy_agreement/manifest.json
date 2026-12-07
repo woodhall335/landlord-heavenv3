@@ -16,7 +16,7 @@
         "html": "england_premium_tenancy_agreement/england-tenancy-setup-summary.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -70,7 +70,7 @@
         "html": "england_premium_tenancy_agreement/england-keys-handover-record.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -88,7 +88,7 @@
         "html": "england_premium_tenancy_agreement/england-utilities-handover-sheet.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -106,7 +106,7 @@
         "html": "england_premium_tenancy_agreement/england-pet-request-addendum.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -124,7 +124,7 @@
         "html": "england_premium_tenancy_agreement/england-tenancy-variation-record.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -142,7 +142,7 @@
         "html": "england_premium_tenancy_agreement/deposit_protection_certificate.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -178,7 +178,7 @@
         "html": "england_premium_tenancy_agreement/england-premium-management-schedule.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

@@ -3,14 +3,20 @@ golden-money-claim-001
 JURISDICTION
 england
 GENERATED
-31 May 2026
-Schedule of Rent Arrears
-POSSESSION SUPPORT SCHEDULE
-PROPERTY: 2 High Street London
-DEFENDANT: Tom Tenant
-CLAIMANT: Alice Landlord
-CLAIM REFERENCE: golden-money-claim-001
-SCHEDULE DATE: 31 May 2026
+7 December 2026
+MONEY CLAIM PACK
+Rent arrears schedule
+A clear record of rent due, payments received and the running balance.
+PROPERTY:
+2 High Street London, E1 2BB
+DEFENDANT:
+Tom Tenant
+CLAIMANT:
+Alice Landlord
+CLAIM REFERENCE:
+golden-money-claim-001
+SCHEDULE DATE:
+7 December 2026
 Arrears Summary
 RENT AMOUNT
 £950.00 monthly
@@ -20,22 +26,37 @@ TENANCY START DATE
 1 January 2024
 TOTAL ARREARS CLAIMED
 £2430.00
-Period Due Date Rent Due Paid Arrears Running Balance
-December 2025 1 December 2025 £950.00 £0.00 £950.00 £950.00
-January 2026 1 January 2026 £950.00 £0.00 £950.00 £1900.00
-February 2026 1 February 2026 £950.00 £420.00 £530.00 £2430.00
-Total Arrears Outstanding £2430.00 £2430.00
-Payment Allocation Method: Payments have been allocated using the FIFO (First In, First Out)
-method, applying payments to the oldest outstanding rent periods first. This is the standard court-
-accepted method for arrears allocation.
-Evidence Requirements: Attach proof of payments received, bank statements, and rent ledgers behind
-this schedule. The County Court expects a clear period-by-period breakdown matching the tenancy rent
-frequency.
-
--- 1 of 2 --
-
-Generated: 31 May 2026
-Landlord Heaven Possession Pack | England
-This schedule supports the arrears case and any later possession claim.
-
--- 2 of 2 --
+PERIOD
+DUE DATE
+RENT DUE
+PAID
+ARREARS
+RUNNING BALANCE
+December 2025
+1 December 2025
+£950.00
+£0.00
+£950.00
+£950.00
+January 2026
+1 January 2026
+£950.00
+£0.00
+£950.00
+£1900.00
+February 2026
+1 February 2026
+£950.00
+£420.00
+£530.00
+£2430.00
+Total Arrears Outstanding
+£2430.00
+£2430.00
+Payment Allocation Method: Payments have been allocated using the FIFO (First In, First Out) method, applying payments to
+the oldest outstanding rent periods first. This is the standard court-accepted method for arrears allocation.
+Evidence Requirements: Attach proof of payments received, bank statements, and rent ledgers behind this schedule. The
+County Court expects the arrears figure to be supported by clear tenancy and rent-account evidence.
+Generated: 7 December 2026
+Money Claim Pack | England
+This schedule supports the money claim for rent arrears.

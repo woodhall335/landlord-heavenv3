@@ -3,28 +3,39 @@ Pre-Action Protocol for Debt Claims
 This form is for the tenant or debtor to reply to the Letter Before Claim. The case details already provided by the
 landlord are shown below.
 CASE DETAILS
-Tenant / debtor Tom Tenant
-Address 2 High Street London E1 2BB
-Postcode E1 2BB
+Tenant / debtor
+Tom Tenant
+Address
+2 High Street London E1 2BB
+Postcode
+E1 2BB
 Telephone
 Email
 CLAIMANT'S DETAILS
-Claimant's name Alice Landlord
-Amount claimed £2964.34
-Letter date 31 May 2026
-Reply deadline 30 June 2026
-Reference golden-money-claim-001
+Claimant's name
+Alice Landlord
+Amount claimed
+£3084.04
+Letter date
+7 December 2026
+Reply deadline
+6 January 2027
+Reference
+golden-money-claim-001
 YOUR RESPONSE
 Tick the option that applies.
 Option 1: I agree I owe the full amount and will pay in full.
 I will pay in full by:
 Option 2: I agree I owe the money but need a payment plan.
-I can afford to pay: £ per week
-£ per month
-Other: £ per
+I can afford to pay:
+£
+per week
+£
+per month
+Other:
+£
+per
 I have enclosed a Financial Statement Form.
-
--- 1 of 3 --
 
 Reply Form
 Dispute and evidence
@@ -48,8 +59,6 @@ Photographs
 Emails or letters
 Other:
 
--- 2 of 3 --
-
 Reply Form
 Declaration and return details
 MORE INFORMATION OR SUPPORT
@@ -59,12 +68,14 @@ I am seeking advice from:
 DECLARATION
 I confirm that the information I have given on this form is true and complete to the best of my knowledge.
 Signature:
-Name: Tom Tenant
+Name:
+Tom Tenant
 Date:
 WHERE TO SEND THIS FORM
-Return to Alice Landlord
-Postal address 1 High Street London E1 1AA
-Email alice@example.com
+Return to
+Alice Landlord
+Postal address
+1 High Street London E1 1AA
+Email
+alice@example.com
 Return the completed form within 30 days of the Letter Before Claim, unless a different date is shown above.
-
--- 3 of 3 --

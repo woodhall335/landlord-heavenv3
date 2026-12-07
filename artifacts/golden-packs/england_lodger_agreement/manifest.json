@@ -16,7 +16,7 @@
         "html": "england_lodger_agreement/england-room-let-summary.html"
       },
       "extraction": {
-        "pageCount": 4,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -52,7 +52,7 @@
         "html": "england_lodger_agreement/england-lodger-checklist.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -70,7 +70,7 @@
         "html": "england_lodger_agreement/england-keys-handover-record.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -88,7 +88,7 @@
         "html": "england_lodger_agreement/england-lodger-house-rules-appendix.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

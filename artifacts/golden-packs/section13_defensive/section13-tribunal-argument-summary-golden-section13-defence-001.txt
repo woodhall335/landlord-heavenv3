@@ -1,28 +1,30 @@
 Tribunal Argument Summary
 This is the landlord's concise argument brief for the hearing file.
-The proposed rent of £1285.00 per month is supported by current comparable evidence and sits below
-the adjusted median of £1297.50 pcm.
+The proposed rent of £1285.00 per month is supported by current comparable evidence and sits below the
+adjusted median of £1297.50 pcm.
 Adjusted median market rent: £1297.50 pcm
 Argument in brief
-The proposal should be judged by reference to nearby open-market comparables, not by the size of the
-increase from the previous rent alone.
-The landlord relies on the comparable evidence in this file and says the proposed rent of £1285.00 per month
-should be judged against that market evidence, not against the size of the increase alone.
-The proposed rent looks broadly aligned with the justified market calculation currently available.
-No safer-range guidance is currently needed from the market calculation.
-The proposed rent of £1285.00 per month is below the justified median market rent of £1297.50 per month.
-Based on the comparables analysed under section 13(4) of the Housing Act 1988 (as amended), the
-proposed increase is presented as reasonable with a moderate likelihood of challenge and strong evidence.
-The selected justification factors score 0/100 (Weak). The proposed rent reflects recent local listings,
-condition, and current market positioning for similar two-bedroom homes.
+The landlord relies on the comparable evidence in this file and says the proposed rent of £1285.00 per month should
+be judged against that market evidence, not against the size of the increase alone.
+The landlord proposes £1,285.00 per month, with an intended start date of 1 June 2026. The proposed rent should
+be assessed against comparable open-market lettings on comparable terms.
+The proposed rent is £1,285.00 per month equivalent. The comparable median is £1,297.50 per month, with a
+middle range of £1,272.50 to £1,318.75. This is a guide from the recorded listings, not a valuation or a tribunal
+decision. 8 comparable listings inform this assessment. Asking rents are not proof of achieved rents.
+8 listings used; 8 source-backed; 8 dated within 90 days. Strong evidence. A source link does not independently
+verify a listing or an achieved rent.
+The landlord's explanation for the proposed rent: The proposed rent reflects recent local listings, condition, and
+current market positioning for similar two-bedroom homes.
+Property features are recorded as context. They do not add an automatic percentage premium. Any quantified
+adjustment should identify the difference from the comparable and the evidence for its amount.
 Strength of the evidence
-Strong evidence is based on 8 comparable homes used in the market calculation, 8 source-backed entries,
-and 8 comparables dated within the 90-day freshness window. The file reads as a well-supported market
-review rather than a bare assertion.
-Comparable 1: Flat 2, The Calls, Leeds LS1 at raw £1240.00 pcm, adjusted to £1240.00 pcm, dated 15 March
-2026. Included because it is a close like-for-like market match.
-Comparable 2: Apartment 14, Sovereign Street, Leeds LS1 at raw £1265.00 pcm, adjusted to £1265.00 pcm,
-dated 15 March 2026. Included because it is a close like-for-like market match.
+Strong evidence is based on 8 comparable homes used in the market calculation, 8 source-backed entries, and 8
+comparables dated within the 90-day freshness window. The file reads as a well-supported market review rather than
+a bare assertion.
+Comparable 1: Flat 2, The Calls, Leeds LS1 at raw £1240.00 pcm, adjusted to £1240.00 pcm, dated 15 March 2026.
+Included because it is a close like-for-like market match.
+Comparable 2: Apartment 14, Sovereign Street, Leeds LS1 at raw £1265.00 pcm, adjusted to £1265.00 pcm, dated
+15 March 2026. Included because it is a close like-for-like market match.
 Comparable calculation basis
 Median calculated from 8 comparable listings used in the market calculation.
 Used in market calculation
@@ -31,12 +33,11 @@ Included in calculation: Yes
 Freshness: 24 days old
 Source: scraped | https://example.com/leeds-rent-comparable-1
 Distance: 0.20 miles
-Tribunal-Ready Rent Increase Pack | Tribunal argument summary Page 1 of 4
-
--- 1 of 4 --
+Source date (published): 15 March 2026
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 1 of 4
 
 Tribunal Argument Summary
-Source date (published): 15 March 2026
 Adjustment reason: No adjustment applied
 Use / exclusion reason: Included because it is a close like-for-like market match.
 2. Apartment 14, Sovereign Street, Leeds LS1 | raw £1265.00 pcm | adjusted £1265.00 pcm
@@ -69,15 +70,14 @@ Freshness: 24 days old
 Source: scraped | https://example.com/leeds-rent-comparable-5
 Distance: 0.50 miles
 Source date (published): 15 March 2026
-Tribunal-Ready Rent Increase Pack | Tribunal argument summary Page 2 of 4
-
--- 2 of 4 --
-
-Tribunal Argument Summary
 Adjustment reason: No adjustment applied
 Use / exclusion reason: Included because it is a close like-for-like market match.
 6. Apartment 6, Wellington Street, Leeds LS1 | raw £1315.00 pcm | adjusted £1315.00 pcm
 Included in calculation: Yes
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 2 of 4
+
+Tribunal Argument Summary
 Freshness: 24 days old
 Source: scraped | https://example.com/leeds-rent-comparable-6
 Distance: 0.50 miles
@@ -102,25 +102,22 @@ Adjustment reason: No adjustment applied
 Use / exclusion reason: Included because it is a close like-for-like market match.
 If challenged, say this
 1. Anchor to evidence
-Say: The proposed rent is based on comparable local properties and the recorded adjustments, not on a
-percentage increase alone.
+Say: The proposed rent is based on comparable local properties and the recorded adjustments, not on a percentage
+increase alone.
 2. Position in the range
 Say: The figure sits below the adjusted median of £1297.50 pcm and should be judged against the adjusted
 comparable range recorded in the report.
-Tribunal-Ready Rent Increase Pack | Tribunal argument summary Page 3 of 4
-
--- 3 of 4 --
+3. Strength of evidence
+Say: The proposal is supported by 8 source-backed comparables, with 8 listings inside the 90-day freshness window.
+4. Bundle integrity
+Say: The full bundle includes the notice, service record, justification report, Tribunal Argument Summary, and the
+supporting documents I rely on.
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 3 of 4
 
 Tribunal Argument Summary
-3. Strength of evidence
-Say: The proposal is supported by 8 source-backed comparables, with 8 listings inside the 90-day freshness
-window.
-4. Bundle integrity
-Say: The full bundle includes the notice, service record, justification report, Tribunal Argument Summary, and
-the supporting documents I rely on.
 Important limit
-This summary is a concise argument brief drawn from the saved case facts and comparable analysis. It
-supports presentation of the case, but it does not guarantee a tribunal outcome.
-Tribunal-Ready Rent Increase Pack | Tribunal argument summary Page 4 of 4
-
--- 4 of 4 --
+This summary is a concise argument brief drawn from the saved case facts and comparable analysis. It supports
+presentation of the case, but it does not guarantee a tribunal outcome.
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 4 of 4

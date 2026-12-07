@@ -683,13 +683,14 @@ function getSupportDocumentFamily(
     '/templates/residential/',
     '/templates/tenancy/',
     '/templates/lodger/',
+    '/templates/premium/',
     '/templates/deposit_protection_certificate.hbs',
     '/templates/tenancy_deposit_information.hbs',
   ];
 
   if (
     normalizedPath.includes('_shared/standalone/checklist_standalone.hbs') ||
-    /\/ast_[^/]*\.hbs$/.test(normalizedPath)
+    /\/(?:ast_|prt_|occupation_contract)[^/]*\.hbs$/.test(normalizedPath)
   ) {
     return 'tenancy';
   }
@@ -719,25 +720,13 @@ function getSupportDocumentFamily(
 }
 
 function buildSupportDocumentFamilyArtwork(family: SupportDocumentFamily): string {
-  const commonStart = '<svg class="lh-family-artwork" viewBox="0 0 64 52" role="img"';
-
-  if (family === 'tenancy') {
-    return `${commonStart} aria-label="Tenancy home and key"><path class="lh-family-artwork-wash" d="M4 11C13 1 36 0 51 8c15 8 17 27 5 37-12 10-37 8-48-3C-1 33-2 19 4 11Z"/><path d="M5 27 25 10l20 17v19H10V27"/><path d="M19 46V31h12v15M46 35a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm7 7h8m-3 0v5"/></svg>`;
-  }
-
-  if (family === 'money-claim') {
-    return `${commonStart} aria-label="Money claim ledger"><path class="lh-family-artwork-wash" d="M5 8C17-1 40 0 54 10c13 10 12 29-1 38-14 8-39 4-48-8C-2 30-2 14 5 8Z"/><rect x="7" y="5" width="33" height="42" rx="2"/><path d="M15 15h17M15 24h17M15 33h17M25 8v36"/><circle cx="49" cy="34" r="9"/><path d="M46 30h6m-6 4h5m-4-8v16"/></svg>`;
-  }
-
-  if (family === 'rent-increase') {
-    return `${commonStart} aria-label="Rent increase home and upward arrow"><path class="lh-family-artwork-wash" d="M4 12C14 1 35-1 51 7c16 9 18 27 6 38-12 11-37 9-49-1C-2 35-3 20 4 12Z"/><path d="M5 29 24 13l19 16v18H10V29M18 47V34h12v13"/><path d="M48 39V10m-8 8 8-8 8 8"/></svg>`;
-  }
-
-  if (family === 'possession') {
-    return `${commonStart} aria-label="Possession notice and evidence file"><path class="lh-family-artwork-wash" d="M5 8C16-1 39 0 53 9c14 10 14 29 1 39-14 9-39 5-49-7C-2 31-2 15 5 8Z"/><rect x="6" y="7" width="29" height="38" rx="2"/><path d="M13 17h15M13 25h15M13 33h11"/><path d="M34 27h12l5 5h9v16H34zM45 40l4 4 8-9"/></svg>`;
-  }
-
-  return `${commonStart} aria-label="Supporting document"><path class="lh-family-artwork-wash" d="M5 8C16-1 40 0 54 10c13 10 12 29-1 38-14 8-39 4-48-8C-2 30-2 14 5 8Z"/><rect x="8" y="5" width="34" height="42" rx="2"/><path d="M16 16h18M16 25h18M16 34h12"/><circle cx="49" cy="37" r="10"/><path d="m44 37 4 4 7-9"/></svg>`;
+  const name: SupportIllustrationName = family === 'possession' ? 'possession-hearing' : family === 'default' ? 'service-instructions' : family;
+  const labels: Record<SupportDocumentFamily, string> = {
+    tenancy: 'Tenancy home and key', 'money-claim': 'Money claim ledger',
+    'rent-increase': 'Rent increase home and upward arrow', possession: 'Possession notice and evidence file', default: 'Supporting document',
+  };
+  const dataUri = getSupportHeaderIllustrationDataUri(name);
+  return dataUri ? `<img class="lh-family-artwork lh-header-illustration" src="${dataUri}" alt="${labels[family]}" />` : '';
 }
 
 type SupportIllustrationName =
@@ -786,6 +775,34 @@ function getSupportIllustrationDataUri(name: SupportIllustrationName): string | 
     supportIllustrationDataUris.set(name, null);
     return null;
   }
+}
+
+const supportHeaderIllustrationDataUris = new Map<SupportIllustrationName, string | null>();
+
+function getSupportHeaderIllustrationDataUri(name: SupportIllustrationName): string | null {
+  if (supportHeaderIllustrationDataUris.has(name)) return supportHeaderIllustrationDataUris.get(name) ?? null;
+  try {
+    // Opaque RGB JPEG avoids transparency/gradient colour differences between PDF renderers.
+    const file = join(process.cwd(), 'config', 'jurisdictions', '_shared', 'print', 'illustrations', SUPPORT_ILLUSTRATION_FILES[name].replace('-print.webp', '-header.jpg'));
+    const uri = `data:image/jpeg;base64,${readFileSync(file).toString('base64')}`;
+    supportHeaderIllustrationDataUris.set(name, uri);
+    return uri;
+  } catch {
+    supportHeaderIllustrationDataUris.set(name, null);
+    return null;
+  }
+}
+
+function replaceSupportHeaderIcons(html: string, templatePath: string, family: SupportDocumentFamily): string {
+  const name: SupportIllustrationName = /service_record_notes/.test(templatePath) ? 'service-continuity'
+    : /service_instructions/.test(templatePath) ? 'service-instructions'
+    : /checklist_section_8|compliance_checklist/.test(templatePath) ? 'validity-review'
+    : /what_happens_next/.test(templatePath) ? 'what-happens-next'
+    : family === 'possession' ? 'possession-hearing' : family === 'default' ? 'service-instructions' : family;
+  const uri = getSupportHeaderIllustrationDataUri(name);
+  if (!uri) return html;
+  return html.replace(/<svg\b[^>]*class=["'][^"']*\bs8-artwork\b[^"']*["'][^>]*>[\s\S]*?<\/svg>/gi,
+    `<img class="s8-artwork lh-header-illustration" src="${uri}" alt="Supporting document illustration" />`);
 }
 
 function injectSupportIllustrationSources(html: string): string {
@@ -932,6 +949,15 @@ function hasSupportDocumentChromeMarkup(html: string): boolean {
   return /<div\b[^>]*class=(["'])[^"']*\blh-pack-masthead\b[^"']*\1/i.test(html);
 }
 
+/** PDF.js cannot render some gradient shadings emitted by Chromium print. */
+function flattenSupportDocumentGradients(html: string): string {
+  return html.replace(/background(?:-image)?\s*:\s*([^;{}]*(?:linear|radial|conic)-gradient\([^;{}]*)(;|(?=\}))/gi, (_match, value: string) => {
+    const gradient = value.slice(value.search(/(?:linear|radial|conic)-gradient/i));
+    const firstColour = gradient.match(/#[a-f0-9]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)|var\([^)]*\)/i)?.[0] || '#ffffff';
+    return `background: ${firstColour};`;
+  });
+}
+
 export function applyPremiumSupportDocumentTheme(
   html: string,
   templatePath: string,
@@ -947,10 +973,11 @@ export function applyPremiumSupportDocumentTheme(
     bodyClasses.push(`lh-support-doc--${supportDocumentFamily}`);
   }
 
+  html = flattenSupportDocumentGradients(replaceSupportHeaderIcons(html, templatePath, supportDocumentFamily));
   const chrome = buildSupportDocumentChrome(
     data,
     supportDocumentFamily,
-    !html.includes('class="s8-artwork"'),
+    !/class=["'][^"']*\bs8-artwork\b/.test(html),
   );
   const templateName = templatePath.replace(/\\/g, '/').split('/').pop() || '';
   const isIllustratedGuide = data.compact_support_record === true ||

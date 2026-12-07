@@ -1810,13 +1810,9 @@ body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark img {
   position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;transform:none;
   opacity:var(--lh-footer-art-opacity,.55) !important;filter:none !important;
 }
-body.lh-support-doc .s8-page-watermark::after,
-body.lh-support-doc .s8-closing-illustration::after,
-body.lh-support-doc .lh-fragment-end-illustration::after,
-body.lh-support-doc .hearing-page-watermark::after {
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to bottom,#fff 0%,transparent var(--lh-footer-art-fade-end,42%),transparent 100%);
-}
+/* Footer illustrations are already composited onto white with a natural painted fade.
+   Do not add PDF transparency gradients: some preview renderers show colour bands. */
+
 /* Keep short-guide closing guidance near the foot of the page, over the faint artwork. */
 body.lh-support-doc.lh-s8-premium.lh-s8-next-guide,
 body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity {
@@ -1833,3 +1829,19 @@ body.lh-support-doc.lh-s8-premium.lh-s8-next-guide > .handoff-box,
 body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity > .note-box:last-child {
   position:relative;z-index:1;margin-top:auto;background:transparent !important;
 }
+
+/* Raster header artwork is shared by every non-prescribed support output. */
+body.lh-support-doc .lh-family-artwork {
+  width:132px;height:68px;flex:0 0 132px;object-fit:contain;overflow:hidden;
+}
+body.lh-support-doc img.s8-artwork {
+  object-fit:contain;height:auto;max-height:110px;stroke:none;fill:none;
+}
+body.lh-support-doc .lh-pack-meta-item strong {
+  overflow-wrap:anywhere;
+}
+
+/* Keep short setup summaries together without shrinking the shared body type. */
+body.lh-support-doc.lh-compact-support-summary .clause {margin-top:7pt;}
+body.lh-support-doc.lh-compact-support-summary .subpoints li {margin-bottom:3pt;}
+body.lh-support-doc.lh-compact-support-summary .detail-table td {padding:3pt 6pt;}

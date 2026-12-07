@@ -3,94 +3,39 @@ golden-student-tenancy-001
 JURISDICTION
 England
 GENERATED
-31 May 2026
-FOR PROPERTIES IN ENGLAND
+7 December 2026
 Student Move-Out & Guarantor Schedule
-Student move-out, replacement, and guarantor support schedule
-This schedule records the practical end-of-term, guarantor, and replacement details for the
-tenancy.
-PREPARED 16 April 2026 FILE
-REFERENCE
-RL-ENGLAND-
-STUDENT-TA-
-TENANCY-001
-EFFECTIVE DATE 2 May 2026 DOCUMENT
-TYPE
-Student move-out
-schedule
-PROPERTY 12 Example Street, London, SW1A 1AA
-TENANT(S) Aisha Student, Ben
-Student, Cara
-Student
-REFERENCE
-PERIOD (NOT
-FIXED TERM)
-2 May 2026 onward on
-a periodic basis
-RENT £1500.00 DEPOSIT £1500.00
-Parties
-This agreement is made on 16 April 2026 by the parties identified below in relation to the Property in England.
-
--- 1 of 4 --
-
-LANDLORD Jane Landlord
-3 Owner Road, London, SW1A 2BB
-Email: jane@example.com
-Telephone: 07123 456789
-TENANT 1 Aisha Student
+This schedule records the practical end-of-term, guarantor, and replacement details for the tenancy.
+PROPERTY
 12 Example Street, London, SW1A 1AA
-Email: aisha@example.com
-Telephone: 07000 200001
-TENANT 2 Ben Student
-12 Example Street, London, SW1A 1AA
-Email: ben@example.com
-Telephone: 07000 200002
-TENANT 3 Cara Student
-12 Example Street, London, SW1A 1AA
-Email: cara@example.com
-Telephone: 07000 200003
-Defined Terms
-PROPERTY 12 Example Street, London, SW1A 1AA
-LANDLORD Jane Landlord
-TENANT Aisha Student
-
--- 2 of 4 --
-
-Operative Provisions
+LANDLORD
+Jane
+Landlord
+TENANT(S)
+Aisha Student, Ben Student,
+Cara Student
+Record details
 1. Student Move-Out and Guarantor Schedule
-GUARANTOR
-REQUIRED
+GUARANTOR REQUIRED
 Yes
-GUARANTOR
-SCOPE
+GUARANTOR SCOPE
 Rent and all tenant obligations
-REPLACEMENT
-REQUEST NOTICE
-WINDOW
+REPLACEMENT REQUEST
+NOTICE WINDOW
 21 days
-REPLACEMENT
-COSTS
+REPLACEMENT COSTS
 Outgoing tenant
-MOVE-OUT KEYS
-AND RETURN
-PROCESS
+MOVE-OUT KEYS AND
+RETURN PROCESS
 Keys to be returned to the managing agent office.
-CLEANING AND
-ROOM HAND-
-BACK STANDARD
+CLEANING AND ROOM
+HAND-BACK STANDARD
 Professional-clean standard for kitchen and bathrooms.
-END-OF-TERM
-RETURN
+END-OF-TERM RETURN
 STANDARD
 Rooms to be returned clean and with all keys.
-Execution
-Keep this schedule with the student agreement, any guarantor deed, and the check-out file.
+Completed record
 FILE OWNER
 Jane Landlord
-Signature Date
-
--- 3 of 4 --
-
-Landlord Heaven file copy RL-ENGLAND-STUDENT-TA-TENANCY-001
-
--- 4 of 4 --
+Signature
+Date

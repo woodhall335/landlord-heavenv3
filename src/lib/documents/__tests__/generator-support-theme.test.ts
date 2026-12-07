@@ -88,8 +88,8 @@ describe('support document theming', () => {
     expect(themed).toContain('lh-pack-masthead');
     expect(themed).toContain('support-001');
     expect(themed).toContain('class="lh-brand-logo"');
-    expect(themed).toContain('class="lh-family-artwork"');
-    expect(themed).toContain('class="lh-family-artwork-wash"');
+    expect(themed).toContain('class="lh-family-artwork lh-header-illustration"');
+    expect(themed).not.toContain('<svg class="lh-family-artwork"');
     expect(themed).toContain('font-family: Georgia, serif;');
     expect(themed).toContain('font-size: 9.7pt;');
     expect(themed).toContain('body.lh-support-doc h1 {');
@@ -101,7 +101,7 @@ describe('support document theming', () => {
     expect(themed).not.toContain('LANDLORDHEAVEN');
     expect(themed).not.toContain('Legal documents for landlords');
     expect(themed).not.toContain('linear-gradient(135deg');
-    expect(themed).toContain('linear-gradient(to bottom,#fff');
+    expect(themed).not.toContain('linear-gradient(');
   });
 
   it('still injects masthead markup when print CSS already defines the masthead class', () => {
@@ -144,14 +144,14 @@ describe('support document theming', () => {
     expect(themed).toContain('lh-fragment-support-doc');
     expect(themed).toContain('Money Claim Pack');
     expect(themed).toContain('class="lh-brand-logo"');
-    expect(themed).toContain('aria-label="Money claim ledger"');
+    expect(themed).toContain('alt="Money claim ledger"');
     expect(themed).toContain('class="lh-fragment-end-illustration"');
     expect(themed).toContain('data:image/jpeg;base64,');
     expect(themed).not.toContain('lh-fragment-end-artwork');
     expect(themed).toContain('.lh-brand-mark {\n  width: 168px;');
     expect(themed).toContain('border-radius: 0;');
     expect(themed).not.toContain('linear-gradient(135deg');
-    expect(themed).toContain('linear-gradient(to bottom,#fff');
+    expect(themed).not.toContain('linear-gradient(');
   });
 
   it('keeps the footer illustration on every page of a content-heavy guide', () => {
@@ -165,6 +165,22 @@ describe('support document theming', () => {
     expect(themed).toContain('<div class="lh-fragment-end-illustration"');
     expect(themed).toContain('--lh-footer-art-height:100mm');
     expect(themed).toContain('position:fixed;top:auto;bottom:0;');
+  });
+
+  it('flattens legacy support gradients without losing contrasting heading text', () => {
+    const html = '<html><head><style>.header{background:linear-gradient(135deg,#5b36b3,#a080d0);color:white}</style></head><body><h1>Guide</h1></body></html>';
+    const themed = applyPremiumSupportDocumentTheme(html, 'uk/wales/templates/premium/key_schedule.hbs', { jurisdiction: 'Wales' });
+    expect(themed).not.toContain('linear-gradient(');
+    expect(themed).toContain('background: #5b36b3;');
+    expect(themed).toContain('color:white');
+  });
+
+  it('replaces the Section 8 hero icon with painted raster artwork without duplicating the masthead illustration', () => {
+    const html = '<html><head></head><body><div class="s8-document-intro"><svg class="s8-artwork" viewBox="0 0 10 10"><path d="M0 0" /></svg></div></body></html>';
+    const themed = applyPremiumSupportDocumentTheme(html, 'uk/england/templates/eviction/service_instructions_section_8.hbs', { jurisdiction: 'England' });
+    expect(themed).toContain('<img class="s8-artwork lh-header-illustration"');
+    expect(themed).not.toContain('<svg class="s8-artwork"');
+    expect(themed).not.toContain('<img class="lh-family-artwork');
   });
 
   it('leaves official forms unchanged', () => {
@@ -232,7 +248,7 @@ describe('support document theming', () => {
     expect(themed).toContain('agreement-001');
     expect(themed).toContain('class="lh-brand-logo"');
     expect(themed).not.toContain('linear-gradient(135deg');
-    expect(themed).toContain('linear-gradient(to bottom,#fff');
+    expect(themed).not.toContain('linear-gradient(');
   });
 
   it('applies tenancy-specific masthead sizing only to tenancy-family outputs', () => {
@@ -272,8 +288,8 @@ describe('support document theming', () => {
       const themed = applyPremiumSupportDocumentTheme(fragment, templatePath, {
         jurisdiction: 'England',
       });
-      expect(themed).toContain(`aria-label="${artworkLabel}"`);
-      expect(themed).toContain('class="lh-family-artwork-wash"');
+      expect(themed).toContain(`alt="${artworkLabel}"`);
+      expect(themed).not.toContain('<svg class="lh-family-artwork"');
     }
   });
 

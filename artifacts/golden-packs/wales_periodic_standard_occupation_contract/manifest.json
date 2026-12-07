@@ -10,8 +10,13 @@
       "category": "agreement",
       "documentType": "wales_periodic_standard_occupation_contract",
       "fileName": "tenancy_agreement.pdf",
-      "files": { "pdf": "wales_periodic_standard_occupation_contract/tenancy_agreement.pdf" },
-      "extraction": { "pageCount": 40, "method": "pypdf" }
+      "files": {
+        "pdf": "wales_periodic_standard_occupation_contract/tenancy_agreement.pdf"
+      },
+      "extraction": {
+        "pageCount": 40,
+        "method": "pypdf"
+      }
     },
     {
       "title": "Inventory & Schedule of Condition (Wales)",
@@ -19,8 +24,13 @@
       "category": "schedule",
       "documentType": "wales_periodic_inventory_schedule",
       "fileName": "inventory_schedule.pdf",
-      "files": { "pdf": "wales_periodic_standard_occupation_contract/inventory_schedule.pdf" },
-      "extraction": { "pageCount": 9, "method": "pypdf" }
+      "files": {
+        "pdf": "wales_periodic_standard_occupation_contract/inventory_schedule.pdf"
+      },
+      "extraction": {
+        "pageCount": 9,
+        "method": "pypdf"
+      }
     },
     {
       "title": "Pre-Tenancy Compliance Checklist (Wales)",
@@ -28,8 +38,13 @@
       "category": "checklist",
       "documentType": "wales_periodic_compliance_checklist",
       "fileName": "compliance_checklist.pdf",
-      "files": { "pdf": "wales_periodic_standard_occupation_contract/compliance_checklist.pdf" },
-      "extraction": { "pageCount": 3, "method": "pypdf" }
+      "files": {
+        "pdf": "wales_periodic_standard_occupation_contract/compliance_checklist.pdf"
+      },
+      "extraction": {
+        "pageCount": 4,
+        "method": "pypdf"
+      }
     }
   ]
 }

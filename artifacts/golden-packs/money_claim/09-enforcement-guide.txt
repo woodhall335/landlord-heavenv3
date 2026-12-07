@@ -3,22 +3,25 @@ golden-money-claim-001
 JURISDICTION
 england
 GENERATED
-31 May 2026
+7 December 2026
 Enforcement Guide
 Practical steps after obtaining a County Court Judgment
 MONEY CLAIM - POST-JUDGMENT
-CLAIMANT: Alice Landlord
-DEFENDANT: Tom Tenant
-CLAIM AMOUNT: £2964.34
+CLAIMANT:
+Alice Landlord
+DEFENDANT:
+Tom Tenant
+CLAIM AMOUNT:
+£3084.04
 Important Notice: This guide explains the main enforcement routes after judgment, but it is not a
 substitute for advice on the facts of your own case. Enforcement only works if the defendant has wages,
 funds, property, or other assets you can realistically reach.
 Introduction
-Getting judgment is an important step, but it does not guarantee payment on its own. If the defendant still
-does not pay within the time allowed by the court, you need to choose an enforcement route that matches
-what you know about their finances and assets.
-This guide explains the main enforcement methods available in England, what each one is for, the typical
-court fee, and how to decide which route is worth trying first.
+Getting judgment is an important step, but it does not guarantee payment on its own. If the defendant still does
+not pay within the time allowed by the court, you need to choose an enforcement route that matches what you
+know about their finances and assets.
+This guide explains the main enforcement methods available in England, what each one is for, the typical court
+fee, and how to decide which route is worth trying first.
 Your selected enforcement preferences
 Based on your answers, these are the methods you said were most relevant to the case:
 Attachment of Earnings - deductions from wages
@@ -28,17 +31,15 @@ Checklist before you proceed
 Wait at least 14 days from judgment unless the order says otherwise
 Check whether the defendant has applied for time to pay or filed an appeal
 Gather what you know about wages, bank accounts, vehicles, property, or other reachable assets
-Ask whether the defendant looks able to pay anything at all, because enforcement with no realistic target
-can waste more money
 
--- 1 of 6 --
-
+Ask whether the defendant looks able to pay anything at all, because enforcement with no realistic target can
+waste more money
 Be ready to pay the court fee up front even though some costs may later be recoverable
 Main enforcement methods
 The main methods available after a County Court Judgment are set out below.
 1. Attachment of Earnings Order
-What it is: An order telling the defendant's employer to deduct money from wages and send it through the
-court toward the judgment debt.
+What it is: An order telling the defendant's employer to deduct money from wages and send it through the court
+toward the judgment debt.
 When it is usually worth considering:
 The defendant is employed rather than self-employed
 You know where they work
@@ -66,8 +67,6 @@ Does not depend on knowing an employer or bank
 Can be effective where goods of value are clearly present
 Risks or limits:
 
--- 2 of 6 --
-
 Many defendants have few goods worth taking
 Some items are protected from seizure
 Goods may already be missing, encumbered, or not worth enough to cover the debt
@@ -76,8 +75,8 @@ How to apply: Complete form N323 and file it with the court that entered judgmen
 Note: For debts over £5,000, a transfer to the High Court may be the better enforcement route. That
 usually means applying for a Writ of Control through form N293A.
 3. Third Party Debt Order
-What it is: An order freezing money held for the defendant by a bank or other third party and, if the court
-allows it, paying that money toward the judgment debt.
+What it is: An order freezing money held for the defendant by a bank or other third party and, if the court allows
+it, paying that money toward the judgment debt.
 When it is usually worth considering:
 You have reliable information about the defendant's bank or another source holding money for them
 You want to target funds rather than goods or wages
@@ -93,17 +92,15 @@ Some funds may be protected or harder to reach than expected
 Court fee: £110
 How to apply: Complete form N349 and file it with the best bank details you have.
 4. Charging Order
-What it is: An order securing the judgment debt against the defendant's property or land so the debt sits
-against that asset.
+What it is: An order securing the judgment debt against the defendant's property or land so the debt sits against
+that asset.
 When it is usually worth considering:
 The defendant owns property
 The debt is substantial enough to justify the extra step
 You can wait for a longer-term recovery route if immediate payment is unlikely
 Advantages:
-
--- 3 of 6 --
-
 Places the debt against a significant asset
+
 May encourage payment or settlement
 Can preserve your position if the property is later sold or refinanced
 Risks or limits:
@@ -114,8 +111,8 @@ Court fee: £110 for the interim charging order, plus any later fees
 How to apply: Complete form N379 and support it with evidence that the defendant owns the property in
 question.
 5. Order to Obtain Information
-What it is: An order requiring the defendant to attend court and answer questions on oath about wages,
-assets, debts, and ability to pay.
+What it is: An order requiring the defendant to attend court and answer questions on oath about wages, assets,
+debts, and ability to pay.
 When it is usually worth considering:
 You do not know enough about the defendant's finances to choose an enforcement route confidently
 You suspect there are wages, property, or accounts but need more detail
@@ -131,31 +128,44 @@ It adds another step before actual recovery action
 Court fee: £55
 How to apply: Complete form N316 and file it with the court.
 
--- 4 of 6 --
-
 Fees and costs
-Method Court
+Method
+Court
 fee
-Other likely cost Recoverable?
+Other likely cost
+Recoverable?
 Attachment of
 Earnings
-£110 Usually none Often yes if enforcement
+£110
+Usually none
+Often yes if enforcement
 succeeds
 Warrant of Control (up
 to £600)
-£77 Agent fees may arise Partly
+£77
+Agent fees may arise
+Partly
 Warrant of Control
 (over £600)
-£110 Agent fees may arise Partly
-Third Party Debt Order £110 Usually none Often yes if funds are
+£110
+Agent fees may arise
+Partly
+Third Party Debt Order
+£110
+Usually none
+Often yes if funds are
 recovered
-Charging Order £110 Land Registry and later application
+Charging Order
+£110
+Land Registry and later application
 costs may apply
 Sometimes, depending on
 outcome
 Order to Obtain
 Information
-£55 Usually none Potentially
+£55
+Usually none
+Potentially
 How to choose the right route
 1. Start with what the defendant actually has.
 Wages, bank funds, goods, and property each point toward a different enforcement method.
@@ -163,21 +173,18 @@ Wages, bank funds, goods, and property each point toward a different enforcement
 The question is not just whether you can enforce, but whether the chosen method has a realistic chance of
 recovery.
 3. Use information first if the picture is unclear.
-If you do not know enough about the defendant's finances, an Order to Obtain Information may save
-wasted applications later.
+If you do not know enough about the defendant's finances, an Order to Obtain Information may save wasted
+applications later.
 4. Review the result quickly.
 If one route fails but fresh information comes in, another route may still be justified.
 Practical next steps
-Based on your claim for £2964.34 against Tom Tenant, the usual order is:
+Based on your claim for £3084.04 against Tom Tenant, the usual order is:
 1. Wait 14 days to see whether the judgment is paid voluntarily
 2. Send a short final demand if payment still has not arrived
-3. If you still do not know enough about the defendant's finances, consider an Order to Obtain
-Information
+3. If you still do not know enough about the defendant's finances, consider an Order to Obtain Information
 4. Choose the enforcement route that matches what the defendant actually has, whether wages, bank
 funds, goods, or property
 5. Review the result promptly and decide whether a second route is justified
-
--- 5 of 6 --
 
 Important warnings
 Do Not Harass the Defendant: Keep all contact measured and lawful. Do not threaten, harass, or try to
@@ -195,8 +202,6 @@ Money Claim Online:
 https://www.moneyclaim.gov.uk
 This guide is practical support for post-judgment enforcement. If recovery is likely to be contested or
 complicated, independent legal advice may still be worthwhile.
-Generated: 31 May 2026
+Generated: 7 December 2026
 Landlord Heaven Money Claim Pack | England
 This guide supports the steps landlords usually consider after a County Court Judgment has been entered.
-
--- 6 of 6 --

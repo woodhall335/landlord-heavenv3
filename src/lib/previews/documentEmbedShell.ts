@@ -29,9 +29,7 @@ export function buildPdfEmbedHtml(title: string, pdfBytes: Uint8Array): string {
       html, body {
         margin: 0;
         min-height: 100%;
-        background:
-          radial-gradient(circle at top, rgba(151,118,255,0.12), transparent 36%),
-          var(--bg);
+        background: #f4f4f6;
         color: var(--text);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
@@ -197,9 +195,12 @@ export function buildPdfEmbedHtml(title: string, pdfBytes: Uint8Array): string {
           pagesEl.innerHTML = '';
           for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
             const page = await pdf.getPage(pageNumber);
-            const viewport = page.getViewport({ scale: 1.35 });
+            const nativeViewport = page.getViewport({ scale: 1 });
+            const displayScale = pagesEl.clientWidth / nativeViewport.width;
+            const renderScale = Math.min(3, Math.max(1.35, displayScale * Math.min(window.devicePixelRatio || 1, 2)));
+            const viewport = page.getViewport({ scale: renderScale });
             const canvas = document.createElement('canvas');
-            const context = canvas.getContext('2d');
+            const context = canvas.getContext('2d', { alpha: false });
             canvas.width = viewport.width;
             canvas.height = viewport.height;
             const shell = document.createElement('div');

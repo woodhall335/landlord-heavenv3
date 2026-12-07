@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-31T17:25:18.046Z",
+  "generatedAt": "2026-12-07T12:30:00.000Z",
   "outputRoot": "C:\\Users\\t_moh\\Documents\\GitHub\\landlord-heavenv3\\artifacts\\golden-packs",
   "packs": [
     {
@@ -20,7 +20,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/england-hmo-setup-summary.html"
           },
           "extraction": {
-            "pageCount": 4,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -74,7 +74,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/england-keys-handover-record.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -92,7 +92,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/england-utilities-handover-sheet.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -110,7 +110,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/england-pet-request-addendum.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -128,7 +128,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/england-tenancy-variation-record.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -146,7 +146,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/deposit_protection_certificate.html"
           },
           "extraction": {
-            "pageCount": 6,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -182,7 +182,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/england-hmo-house-rules-appendix.html"
           },
           "extraction": {
-            "pageCount": 4,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -226,7 +226,7 @@
             "html": "money_claim/02-schedule-of-arrears.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -262,7 +262,7 @@
             "html": "money_claim/04-letter-before-claim.html"
           },
           "extraction": {
-            "pageCount": 4,
+            "pageCount": 3,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -334,7 +334,7 @@
             "html": "money_claim/08-filing-guide.html"
           },
           "extraction": {
-            "pageCount": 6,
+            "pageCount": 5,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -395,7 +395,7 @@
             "html": "england_premium_tenancy_agreement/england-tenancy-setup-summary.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -449,7 +449,7 @@
             "html": "england_premium_tenancy_agreement/england-keys-handover-record.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -467,7 +467,7 @@
             "html": "england_premium_tenancy_agreement/england-utilities-handover-sheet.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -485,7 +485,7 @@
             "html": "england_premium_tenancy_agreement/england-pet-request-addendum.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -503,7 +503,7 @@
             "html": "england_premium_tenancy_agreement/england-tenancy-variation-record.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -521,7 +521,7 @@
             "html": "england_premium_tenancy_agreement/deposit_protection_certificate.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -557,7 +557,7 @@
             "html": "england_premium_tenancy_agreement/england-premium-management-schedule.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -583,7 +583,7 @@
             "html": "england_lodger_agreement/england-room-let-summary.html"
           },
           "extraction": {
-            "pageCount": 4,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -619,7 +619,7 @@
             "html": "england_lodger_agreement/england-lodger-checklist.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -637,7 +637,7 @@
             "html": "england_lodger_agreement/england-keys-handover-record.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -655,7 +655,7 @@
             "html": "england_lodger_agreement/england-lodger-house-rules-appendix.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -670,7 +670,7 @@
       "documentCount": 8,
       "documents": [
         {
-          "title": "Case Summary — Stage 1 Notice & Service",
+          "title": "Case Summary \u00e2\u20ac\u201d Stage 1 Notice & Service",
           "description": "Front-page summary of the notice file and the main risks before service",
           "category": "guidance",
           "documentType": "case_summary",
@@ -681,7 +681,7 @@
             "html": "notice_only/case_summary.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -717,7 +717,7 @@
             "html": "notice_only/service_instructions_s8.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -735,7 +735,7 @@
             "html": "notice_only/validity_checklist_s8.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -753,7 +753,7 @@
             "html": "notice_only/compliance_declaration.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -789,7 +789,7 @@
             "html": "notice_only/rent_schedule_arrears_statement.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -822,7 +822,7 @@
       "documentCount": 15,
       "documents": [
         {
-          "title": "Case Summary — Stage 2 Court & Possession",
+          "title": "Case Summary \u00e2\u20ac\u201d Stage 2 Court & Possession",
           "description": "Complete summary of your eviction case and selected grounds",
           "category": "guidance",
           "documentType": "case_summary",
@@ -833,7 +833,7 @@
             "html": "complete_pack/eviction_case_summary.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -851,7 +851,7 @@
             "html": "complete_pack/court_readiness_status.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -903,7 +903,7 @@
             "html": "complete_pack/schedule_of_arrears.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -975,7 +975,7 @@
             "html": "complete_pack/court_bundle_index.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1011,7 +1011,7 @@
             "html": "complete_pack/hearing_checklist.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 4,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1029,7 +1029,7 @@
             "html": "complete_pack/arrears_engagement_letter.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1083,7 +1083,7 @@
             "html": "complete_pack/service_instructions_s8.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1109,7 +1109,7 @@
             "html": "england_standard_tenancy_agreement/england-tenancy-setup-summary.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1163,7 +1163,7 @@
             "html": "england_standard_tenancy_agreement/england-keys-handover-record.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1181,7 +1181,7 @@
             "html": "england_standard_tenancy_agreement/england-utilities-handover-sheet.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1199,7 +1199,7 @@
             "html": "england_standard_tenancy_agreement/england-pet-request-addendum.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1217,7 +1217,7 @@
             "html": "england_standard_tenancy_agreement/england-tenancy-variation-record.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1235,7 +1235,7 @@
             "html": "england_standard_tenancy_agreement/deposit_protection_certificate.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1315,7 +1315,7 @@
             "html": "england_student_tenancy_agreement/england-keys-handover-record.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1333,7 +1333,7 @@
             "html": "england_student_tenancy_agreement/england-utilities-handover-sheet.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1351,7 +1351,7 @@
             "html": "england_student_tenancy_agreement/england-pet-request-addendum.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1369,7 +1369,7 @@
             "html": "england_student_tenancy_agreement/england-tenancy-variation-record.html"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1387,7 +1387,7 @@
             "html": "england_student_tenancy_agreement/deposit_protection_certificate.html"
           },
           "extraction": {
-            "pageCount": 6,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1405,7 +1405,7 @@
             "html": "england_student_tenancy_agreement/prescribed_information_pack.html"
           },
           "extraction": {
-            "pageCount": 8,
+            "pageCount": 7,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1441,7 +1441,7 @@
             "html": "england_student_tenancy_agreement/england-student-move-out-schedule.html"
           },
           "extraction": {
-            "pageCount": 4,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1466,7 +1466,7 @@
             "text": "section13_standard/section13-rent-increase-summary-golden-section13-standard-001.txt"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1559,7 +1559,7 @@
             "text": "section13_defensive/section13-rent-increase-summary-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1610,7 +1610,7 @@
             "text": "section13_defensive/section13-property-condition-comparison-sheet-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 3,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1695,7 +1695,7 @@
             "text": "section13_defensive/section13-tribunal-defence-guide-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1746,7 +1746,7 @@
             "text": "section13_defensive/section13-tribunal-bundle-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 20,
+            "pageCount": 31,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"

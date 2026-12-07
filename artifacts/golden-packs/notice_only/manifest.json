@@ -5,7 +5,7 @@
   "documentCount": 8,
   "documents": [
     {
-      "title": "Case Summary — Stage 1 Notice & Service",
+      "title": "Case Summary \u00e2\u20ac\u201d Stage 1 Notice & Service",
       "description": "Front-page summary of the notice file and the main risks before service",
       "category": "guidance",
       "documentType": "case_summary",
@@ -16,7 +16,7 @@
         "html": "notice_only/case_summary.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -52,7 +52,7 @@
         "html": "notice_only/service_instructions_s8.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -70,7 +70,7 @@
         "html": "notice_only/validity_checklist_s8.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -88,7 +88,7 @@
         "html": "notice_only/compliance_declaration.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -124,7 +124,7 @@
         "html": "notice_only/rent_schedule_arrears_statement.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

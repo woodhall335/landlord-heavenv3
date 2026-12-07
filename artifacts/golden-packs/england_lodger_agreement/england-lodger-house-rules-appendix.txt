@@ -3,59 +3,27 @@ golden-lodger-001
 JURISDICTION
 England
 GENERATED
-31 May 2026
-FOR PROPERTIES IN ENGLAND
+7 December 2026
 Lodger House Rules Appendix
-Resident-landlord room-let house-rules appendix
 This appendix records the practical shared-home rules and room-let expectations for the room let.
-PREPARED 16 April
-2026
-FILE
-REFERENCE
-RL-ENGLAND-LODGER-
-AGREEMENT-LODGER-001
-EFFECTIVE DATE 2 May
-2026
-DOCUMENT
-TYPE
-House rules appendix
-PROPERTY 12 Example Street, London, SW1A 1AA
-LODGER Alice
-Tenant
-ROOM LET
-START DATE
-2 May 2026
-RENT £1500.00 DEPOSIT £1500.00
-Parties
-This agreement is made on 16 April 2026 by the parties identified below in relation to the Property in England.
-LANDLORD Jane Landlord
-3 Owner Road, London, SW1A 2BB
-Email: jane@example.com
-Telephone: 07123 456789
-LODGER Alice Tenant
+PROPERTY
 12 Example Street, London, SW1A 1AA
-Email: alice@example.com
-Telephone: 07000 111111
-
--- 1 of 3 --
-
-Defined Terms
-PROPERTY 12 Example Street, London, SW1A 1AA
-RESIDENT
 LANDLORD
 Jane Landlord
-LODGER Alice Tenant
-Operative Provisions
+LODGER
+Alice Tenant
+Record details
 1. Lodger House Rules Appendix
-LICENCE FEE £1500.00
+LICENCE FEE
+£1500.00
 These house rules form part of the shared-home record and should sit alongside the room-let agreement and
 handover notes.
 2. Guests, Quiet Hours, and Shared Facilities
 General shared-home note: No overnight guests without prior agreement.
 Guest and overnight guest expectations should be recorded clearly.
 Quiet hours should be agreed clearly.
-Kitchen, bathroom, laundry, food storage, and fridge use should be handled respectfully and in line with
-the shared-home routine.
+Kitchen, bathroom, laundry, food storage, and fridge use should be handled respectfully and in line with the
+shared-home routine.
 Smoking, vaping, alcohol, or drugs should follow the resident-landlord house policy and be dealt with
 promptly if an issue arises.
 3. Cleaning, Storage, and Household Routine
@@ -63,32 +31,26 @@ The resident landlord and lodger should understand the shared-space cleaning arr
 Rubbish and recycling should be dealt with in line with the household arrangements.
 Food, fridge space, cupboards, and bathroom storage should be used in the way the resident landlord has
 recorded for the shared home.
-Any shared household expenses or consumables that sit outside the licence fee should be explained
-clearly and updated in writing if they change.
-
--- 2 of 3 --
-
+Any shared household expenses or consumables that sit outside the licence fee should be explained clearly
+and updated in writing if they change.
 4. Security, Privacy, and Respectful Conduct
 Keys should be kept secure and returned at the end of the arrangement.
+
 The resident landlord should explain privacy and room-access expectations clearly as part of the shared-
 home arrangement.
 Respectful behaviour is expected in the room, shared areas, and around neighbours or other occupiers.
 The lodger should not interfere with safety equipment, building security, or access arrangements for the
 home.
 5. Conflict Handling and End of Arrangement
-Issues should be raised promptly and a short written note kept where there is a dispute or repeated
-problem.
-The resident landlord may end the arrangement on notice, and serious misconduct may justify shorter
-notice where lawful and reasonable.
-At the end of the arrangement the lodger should return keys, clear the room, leave shared areas
-reasonably clean, and settle any unpaid licence fees or agreed shared charges.
+Issues should be raised promptly and a short written note kept where there is a dispute or repeated problem.
+The resident landlord may end the arrangement on notice, and serious misconduct may justify shorter notice
+where lawful and reasonable.
+At the end of the arrangement the lodger should return keys, clear the room, leave shared areas reasonably
+clean, and settle any unpaid licence fees or agreed shared charges.
 A forwarding address should be given if the resident landlord may need to send post-arrangement
 correspondence.
-Execution
-Store the appendix alongside the lodger agreement, checklist, and key handover record.
+Completed record
 FILE OWNER
 Jane Landlord
-Signature Date
-Landlord Heaven file copy RL-ENGLAND-LODGER-AGREEMENT-LODGER-001
-
--- 3 of 3 --
+Signature
+Date

@@ -9,5 +9,8 @@ describe('buildPdfEmbedHtml', () => {
     expect(html).toContain('pdfjsLib.GlobalWorkerOptions.workerSrc');
     expect(html).toContain('pdf.worker.min.js');
     expect(html).toContain('pdfjsLib.getDocument');
+    expect(html).toContain('pagesEl.clientWidth / nativeViewport.width');
+    expect(html).toContain("getContext('2d', { alpha: false })");
+    expect(html).not.toContain('radial-gradient(');
   });
 });

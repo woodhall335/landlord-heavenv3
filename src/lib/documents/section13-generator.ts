@@ -911,6 +911,13 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
   } catch {
     // The report remains usable if an optional illustration asset is unavailable.
   }
+  let headerArtwork: PDFImage | null = null;
+  try {
+    headerArtwork = await pdfDoc.embedJpg(await fs.readFile(path.join(process.cwd(),
+      'config/jurisdictions/_shared/print/illustrations/rent-increase-watercolour-header.jpg')));
+  } catch {
+    // Decorative artwork is optional; the report content remains available.
+  }
   let page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let cursorY = PAGE_HEIGHT - MARGIN_Y;
   const compactFrontPage = title === 'Rent Increase Summary';
@@ -929,37 +936,13 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
   const brandBorderStrong = rgb(0.776, 0.714, 0.937);
 
   const drawRentIncreaseHeaderArtwork = () => {
-    const originX = PAGE_WIDTH - MARGIN_X - 54;
-    const originY = PAGE_HEIGHT - MARGIN_Y - 27;
-    const line = (x1: number, y1: number, x2: number, y2: number) => {
-      page.drawLine({
-        start: { x: originX + x1, y: originY + y1 },
-        end: { x: originX + x2, y: originY + y2 },
-        thickness: 1.25,
-        color: brandText,
-      });
-    };
-
-    page.drawEllipse({
-      x: originX + 25,
-      y: originY + 12,
-      xScale: 31,
-      yScale: 27,
-      color: brandSurface,
+    if (!headerArtwork) return;
+    const size = headerArtwork.scaleToFit(94, 44);
+    page.drawImage(headerArtwork, {
+      x: PAGE_WIDTH - MARGIN_X - size.width,
+      y: PAGE_HEIGHT - MARGIN_Y - 29,
+      width: size.width, height: size.height,
     });
-
-    line(1, 10, 15, 22);
-    line(15, 22, 29, 10);
-    line(5, 13, 5, 0);
-    line(5, 0, 25, 0);
-    line(25, 0, 25, 13);
-    line(12, 0, 12, 8);
-    line(12, 8, 18, 8);
-    line(18, 8, 18, 0);
-    line(38, 1, 38, 23);
-    line(32, 17, 38, 23);
-    line(38, 23, 44, 17);
-    line(31, 1, 45, 1);
   };
 
   const getComparableImage = async (source: string | null): Promise<PDFImage | null> => {

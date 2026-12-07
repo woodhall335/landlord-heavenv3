@@ -2,38 +2,36 @@ Tribunal Bundle Cover Sheet
 Pack: Tribunal-Ready Rent Increase Pack
 Property: 10 Sample Road, Leeds, LS1 1AA
 Tenant(s): Alex Tenant, Jordan Tenant
-Prepared on: 31 May 2026
+Prepared on: 07 December 2026
 Rules version: england_assured_section13_2026-05-01
 Bundle purpose
 Prepared for any tenant challenge to the proposed rent under section 13 of the Housing Act 1988.
 Recorded service method and date: First class post on 25 March 2026.
 Recorded proposed new rent and start date: £1285.00 per month from 01 June 2026.
-Core exhibits are the signed Form 4A notice, the market-rent justification report, the argument summary, the
-service record, and the supporting response materials relied on by the landlord.
-Tribunal-Ready Rent Increase Pack | Bundle cover Page 1 of 1
-
--- 1 of 34 --
+Core exhibits are the signed Form 4A notice, the market-rent justification report, the argument summary, the service
+record, and the supporting response materials relied on by the landlord.
+Tribunal-Ready Rent Increase Pack | Bundle cover
+Page 1 of 1
 
 Tribunal Bundle Index
 Bundle cover sheet (1 page)
-Exhibit A: Rent Increase Summary (2 pages)
+Exhibit A: Rent Increase Summary (1 page)
 Exhibit B: Form 4A rent increase notice (9 pages)
 Exhibit C: Rent increase justification report (7 pages)
-Exhibit D: Property condition comparison sheet (3 pages)
+Exhibit D: Property condition comparison sheet (2 pages)
 Exhibit E: Tenant argument and landlord response guide (1 page)
 Exhibit F: Tribunal Argument Summary (4 pages)
 Exhibit G: Proof of service record (1 page)
 Exhibit H: Rent increase cover letter (1 page)
-Exhibit I: Tribunal defence guide (2 pages)
+Exhibit I: Tribunal defence guide (1 page)
 Exhibit J: Landlord response template (1 page)
 Exhibit K: Tribunal legal briefing (1 page)
-Tribunal-Ready Rent Increase Pack | Bundle index Page 1 of 1
-
--- 2 of 34 --
+Tribunal-Ready Rent Increase Pack | Bundle index
+Page 1 of 1
 
 Rent Increase Summary
-This summary keeps the proposed rent increase, service record, and market evidence aligned on one
-front page.
+This summary keeps the proposed rent increase, service record, and market evidence aligned on one front
+page.
 Property: 10 Sample Road, Leeds, LS1 1AA
 Tenant(s): Alex Tenant, Jordan Tenant
 Core facts
@@ -45,41 +43,35 @@ Evidence strength: Strong evidence
 Challenge band: Moderate likelihood of challenge
 Comparable count: 8 used in calculation
 Evidence footing
-This proposal is grounded in 8 comparable two-bedroom homes used in the market calculation, all listed
-within the last 90 days and all source-backed.
-Current case position: The proposed rent is supported by current market evidence and sits within the
-lower-to-mid range of comparable properties locally.
-Median calculated from 8 comparable listings used in the market calculation.
-Listings are filtered for similar bedroom count, property type, distance, and freshness where possible.
-No immediate structured warning is recorded from the current comparable and service checks, but the file
-should still be reviewed before service.
+The proposed rent is £1,285.00 per month equivalent. The comparable median is £1,297.50 per month, with a
+middle range of £1,272.50 to £1,318.75. This is a guide from the recorded listings, not a valuation or a tribunal
+decision.
+8 listings used; 8 source-backed; 8 dated within 90 days. Strong evidence. A source link does not independently
+verify a listing or an achieved rent.
 What this file does
-It keeps Form 4A, the market evidence, and the proof-of-service record together so the proposed increase can
-be explained consistently.
-If referred to the tribunal, the question is the open-market rent for the property on comparable terms, not
-simply whether the increase feels large or small.
+It keeps Form 4A, the market evidence, and the proof-of-service record together so the proposed increase can be
+explained consistently.
+If referred to the tribunal, the question is the open-market rent for the property on comparable terms, not simply
+whether the increase feels large or small.
 Service and validity checks
+The entered start date (1 June 2026) passes the timing checks using the service date supplied. Confirm actual
+service before relying on it.
 Final check before service: use the correct Form 4A, give at least two months' notice, keep the service method
-recorded, and make sure the current and proposed rent figures match across the notice and supporting
-papers.
-Landlord Heaven | Section 13 rent increase summary Page 1 of 2
-
--- 3 of 34 --
-
-Rent Increase Summary
-If the tenant queries the increase, reply from the same comparable evidence and consider a written
-agreement if a revised figure or later start date is accepted.
+recorded, and make sure the current and proposed rent figures match across the notice and supporting papers.
+If the tenant queries the increase, reply from the same comparable evidence and consider a written agreement if a
+revised figure or later start date is accepted.
 Next step
-Serve Form 4A using the recorded method, keep the market evidence and service record with it, and answer
-any tenant query from the same figures and comparables.
-Landlord Heaven | Section 13 rent increase summary Page 2 of 2
+Serve Form 4A using the recorded method, keep the market evidence and service record with it, and answer any
+tenant query from the same figures and comparables.
+Landlord Heaven | Section 13 rent increase summary
+Page 1 of 1
 
--- 4 of 34 --
+Form 4A  Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
 
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26) ©Crown copyright 2026
+         ©Crown copyright 2026
 Page 1
 Form 4A
-Landlord's notice proposing a new rent for
+Landlord’s notice proposing a new rent for
 assured tenancies in the private rented sector
 Housing Act 1988 section 13(2), as amended
 This notice tells you that your landlord is proposing a new rent.
@@ -99,7 +91,7 @@ service, use one of those.
 If it does not you can serve
 it by handing it over to your
 tenant in person, leaving
-it at the tenant's address
+it at the tenant’s address
 or sending it by registered
 post.
 Information for the tenant
@@ -113,12 +105,11 @@ given in question 4.6.
 There is information in Section 5 on how to take action if you disagree
 with the proposed rent and where you can find advice.
 
--- 5 of 34 --
-
 Page 2
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
 1. The tenant(s) details
-1.1 Name(s) of tenant(s)
+1.1
+Name(s) of tenant(s)
 Notes to landlord: You
 can complete and sign this
 notice electronically or by
@@ -126,29 +117,49 @@ hand.
 Note 1.1: If it is a joint
 tenancy, provide the names
 of each of the tenants.
-1.2 Address of premises to which the tenancy relates
+1.2	 Address of premises to which the tenancy relates
 First line of address
 Second line of address
 Town or city
 County (optional)
 Postcode
 2. Details of the landlord
-2.1 Name Note 2.1: It is important
+2.1
+Name
+Note 2.1: It is important
 that your tenant(s) can
 contact someone about this
 proposed rent increase.
-2.2 Contact address
+2.2	 Contact address
 First line of address
 Second line of address
 Town or city
 County (optional)
 Postcode
-
--- 6 of 34 --
+Leeds
+Taylor Landlord
+10 Sample Road
+Alex Tenant
+Jordan Tenant
+1 Landlord Terrace
+Leeds
+L
+S
+1
+1
+A
+A
+L
+S
+2
+2
+B
+B
 
 Page 3
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
-2.3 Contact details Note to landlord 2.3:
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+2.3	 Contact details
+Note to landlord 2.3:
 Phone number and email are
 recommended but optional.
 If you provide an email
@@ -159,14 +170,16 @@ documents on you.
 Phone number
 Email
 3. Details of the agent (if applicable)
-3.1 Name
-3.2 Contact address
+3.1
+Name
+3.2	 Contact address
 First line of address
 Second line of address
 Town or city
 County (optional)
 Postcode
-3.3 Contact details Note to agent 3.3: Phone
+3.3	 Contact details
+Note to agent 3.3: Phone
 number and email are
 recommended but optional.
 If you provide an email
@@ -176,11 +189,12 @@ use this address to serve
 documents on you.
 Phone number
 Email
-
--- 7 of 34 --
+01130000000
+landlord@example.com
 
 4. The rent
-4.1 Current rent
+4.1
+Current rent
 Notes to landlord
 Note 4.1: Insert how often
 the rent is paid, such as per
@@ -189,16 +203,19 @@ month. This is the tenancy
 period. This must be a
 month or less.
 £
+
 Frequency (per week, per month)
-4.2 The tenancy started on
-Day Month Year
-4.3 The most recent rent increase (if applicable) was on
+4.2	 The tenancy started on
+Day
+Month	 Year
+4.3	 The most recent rent increase (if applicable) was on
 Note 4.3: If there has not
 been a rent increase since
 the start of the tenancy,
 leave blank.
-Day Month Year
-4.4 Give the date of the first rent increase after 11 February 2003.
+Day
+Month	 Year
+4.4	 Give the date of the first rent increase after 11 February 2003.
 Note 4.4: This question is
 required to show whether
 52 weeks or 53 weeks
@@ -207,27 +224,33 @@ increase. See Note A3.
 If there has not been an
 increase since 11 February
 2003, leave blank.
-Day Month Year
-4.5 The landlord is proposing a new rent of Note 4.5: Insert how often
+Day
+Month	 Year
+4.5	 The landlord is proposing a new rent of
+Note 4.5: Insert how often
 the rent should be paid,
 such as per week, fortnight,
 four weeks, month. This is
 the tenancy period. This
 must be a month or less.
+
 Amount
 £
+
 Frequency (per week, per month)
 Page 4
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
-4.6 The new rent will start on
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+4.6	 The new rent will start on
 Note 4.6: There are rules
 about how soon this date
 can be. See guidance in
 Note A at the end of this
 notice.
-Day Month Year
-4.7 Payments for certain bills or charges may be included in your rent.
-The amount of the charges per tenancy period (if any) are: Note 4.7: It is helpful for
+Day
+Month	 Year
+4.7	 Payments for certain bills or charges may be included in your rent.
+The amount of the charges per tenancy period (if any) are:
+Note 4.7: It is helpful for
 the tenants to understand
 the breakdown of charges
 included in the rent.
@@ -250,20 +273,77 @@ Satellite TV.
 Follow the guidance in Note
 B at the end of this notice.
 Amount included and separately
-identified (enter 'nil' if appropriate)
-Charges Existing charge Proposed new
+identified (enter ‘nil’ if appropriate)
+Charges
+Existing charge
+Proposed new
 charge
-Council tax £ £
-Water charges £ £
+Council tax
+£
+£
+Water charges
+£
+£
 Electricity, gas or
-other fuel £ £
+other fuel
+£
+£
 Communication
-services £ £
-Fixed service charges £ £
+services
+£
+£
+Fixed service charges
+£
+£
+1200.00
+Monthly
+0
+1
+0
+3
+2
+0
+2
+5
+0
+1
+0
+4
+2
+0
+2
+5
+0
+1
+0
+4
+2
+0
+2
+5
+1285.00
+Monthly
+0
+1
+0
+6
+2
+0
+2
+6
+nil
+nil
+nil
+nil
+nil
+nil
+nil
+nil
+nil
+nil
 
--- 8 of 34 --
-
-Signed Note to landlord: If you
+Signed
+Note to landlord: If you
 are joint landlords either
 each sign this notice using
 the additional signatures
@@ -271,39 +351,50 @@ box below, or agree for one
 landlord to sign this notice
 on behalf of you all.
 Page 5
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
-Landlord
-Landlord's Agent
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+  Landlord
+  Landlord’s Agent
 Print name
 Date
-Day Month Year
+Day
+Month	 Year
 Additional signatures for joint landlords
 1. Signature, full name, address, and capacity of signatory (landlord).
 2. Signature, full name, address, and capacity of signatory (landlord).
 3. Signature, full name, address, and capacity of signatory (landlord).
-
--- 9 of 34 --
+Taylor Landlord
+
+Taylor Landlord
+2
+5
+0
+3
+2
+0
+2
+6
 
 Page 6
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
 5. What you (the tenant) should do next
-5.1 If you accept the proposed new rent, you should make arrangements to pay
+5.1
+If you accept the proposed new rent, you should make arrangements to pay
 it.
-• If you pay by standing order, update the amount. Get in touch with your
+•	 If you pay by standing order, update the amount. Get in touch with your
 bank if you are unsure how to do this.
-• If you are claiming Universal Credit, you should tell the Department for
+•	 If you are claiming Universal Credit, you should tell the Department for
 Work and Pensions once the rent increase starts. You can find advice at:
 www.gov.uk/universal-credit/changes-of-circumstances
-• If you are claiming Housing Benefit, you should tell your Housing Benefit
+•	 If you are claiming Housing Benefit, you should tell your Housing Benefit
 Office in your local authority. You can find advice at:
 www.gov.uk/housing-benefit/report-a-change-of-circumstances
-• To check affordability, you can search for Local Housing Allowance rates in
+•	 To check affordability, you can search for Local Housing Allowance rates in
 your local authority at: https://lha-direct.voa.gov.uk/
-5.2 If you do not accept the new rent, there are steps you must take before the
+5.2	 If you do not accept the new rent, there are steps you must take before the
 starting date shown in question 4.6. The new rent will start from this date
 unless you take one of the following actions:
-• Agree with your landlord, in writing, to change or delay the rent increase.
-• Refer the new rent to the tribunal if you believe the proposed rent is
+•	 Agree with your landlord, in writing, to change or delay the rent increase.
+•	 Refer the new rent to the tribunal if you believe the proposed rent is
 higher than the market rate, or if you believe there is another problem with
 this notice. For example, if the landlord did not give it to you at least two
 months before the date of the proposed increase.
@@ -326,28 +417,26 @@ rent amount until the tribunal has made its decision.
 You might find it helpful to check similar properties in your area to get an
 idea of the market rate.
 
--- 10 of 34 --
-
 Page 7
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
-5.3 If you have any questions about this notice or are worried you might
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+5.3	 If you have any questions about this notice or are worried you might
 not be able to pay your rent, you should speak with your landlord
 and/or seek advice. These are places you can find advice:
-• the Shelter website: www.shelter.org.uk
-• a citizens advice, housing advice centre, or law centre
-• a legal representative - you can find a solicitor at:
+•	 the Shelter website: www.shelter.org.uk
+•	 a citizens advice, housing advice centre, or law centre
+•	 a legal representative – you can find a solicitor at:
 https://solicitors.lawsociety.org.uk/
-If you're worried about becoming homeless, you should contact
+If you’re worried about becoming homeless, you should contact
 your local authority for support.
 Note A: When the proposed new rent can start
-A1. The date in question 4.6 of this notice must meet the three
+A1.	 The date in question 4.6 of this notice must meet the three
 requirements below. These requirements are set out in section
 13(2) of the Housing Act 1988, as amended by the Regulatory
 Reform (Assured Periodic Tenancies) (Rent Increases) Order 2003
-and the Renters' Rights Act 2025.
-A2. First requirement: in all cases, this notice must be served at least
+and the Renters’ Rights Act 2025.
+A2.	 First requirement: in all cases, this notice must be served at least
 two months before the new rent can start.
-A3. Second requirement: The first rent increase cannot start until
+A3.	 Second requirement: The first rent increase cannot start until
 52 weeks have passed since the tenancy began. For assured
 agricultural occupancies, this rule is different, and you should use
 Form 5 in the social rented sector or Form 5A in the private rented
@@ -364,32 +453,29 @@ cycle, protecting tenants from increasingly early rent demands.
 For example, for a weekly tenancy, the landlord could choose a
 fixed date such as the first Monday in April each year. This rule,
 introduced on 11th February 2003, is the reason for question 4.4.
-A4. Third requirement: in all cases, the new rent must start at the
+A4.	 Third requirement: in all cases, the new rent must start at the
 beginning of a tenancy period. First example: if a monthly tenancy
 starts on the 20th of April, the new rent must start on the 20th day of
 the month when the increase begins. Second example: if a weekly
 tenancy started on a Monday, the new rent must begin on a Monday.
 
--- 11 of 34 --
-
 Page 8
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
 Note B: Guidance on charges included in the rent
-B1. In the second and third columns of the table in question 4.7, write
-either 'nil' or the amount of the proposed charge (which may be
+B1.	 In the second and third columns of the table in question 4.7, write
+either ‘nil’ or the amount of the proposed charge (which may be
 the same as now). Only include bills or charges if they are included
 within the rent and the tenant does not pay these directly to a third
 party, or to the landlord in addition to rent. Only include service
 charges where the tenant has agreed in the tenancy agreement to
 pay a fixed amount.
+
 Do not include any variable service charges (within the meaning of
 section 18 of the Landlord and Tenant Act 1985) that change based
 on costs.
 
--- 12 of 34 --
-
 Page 9
-Form 4A Landlord's notice proposing a new rent for assured tenancies in the private rented sector (05.26)
+Form 4A Landlord’s notice proposing a new rent for assured tenancies in the private rented sector (05.26)
 Extra sheets
 Include the number of the section and question which is being continued.
 If necessary, continue on a
@@ -397,16 +483,16 @@ separate sheet, remembering
 to sign and date it.
 Signature
 Date
-Day Month Year
-
--- 13 of 34 --
+Day
+Month	 Year
 
 Rent Increase Justification Report
-This report explains why the proposed rent is supported by local comparable evidence.
+This report assesses the proposed rent against the recorded local comparable evidence, including any
+weaknesses.
 The proposed rent is supported by current market evidence and sits within the lower-to-mid range of
 comparable properties locally.
-The recorded comparables support the proposed rent and place it below the adjusted median of
-£1297.50 pcm.
+The recorded comparables support the proposed rent and place it below the adjusted median of £1297.50
+pcm.
 Property: 10 Sample Road, Leeds, LS1 1AA
 Key points
 - Proposed rent: £1285.00 per month
@@ -421,68 +507,66 @@ Adjusted market range: lower quartile £1272.50 pcm | median £1297.50 pcm | upp
 Proposed rent: £1285.00 per month (£1285.00 pcm equivalent)
 The proposed rent of £1285.00 per month sits between the lower quartile and the median of the adjusted
 comparable range, against an adjusted range of £1272.50 to £1318.75 pcm and a median of £1297.50 pcm.
-Your proposed rent (£1285.00) sits below the justified median comparable rent (£1297.50 pcm), with strong
-evidence based on 8 recent source-backed comparables.
-Strong evidence is based on 8 comparable homes used in the market calculation, 8 source-backed entries,
-and 8 comparables dated within the 90-day freshness window. The file reads as a well-supported market
-review rather than a bare assertion.
+Your proposed rent (£1285.00 pcm equivalent) sits below the median comparable rent (£1297.50 pcm), with strong
+evidence and 8 comparables dated within 90 days.
+Strong evidence is based on 8 comparable homes used in the market calculation, 8 source-backed entries, and 8
+comparables dated within the 90-day freshness window. The file reads as a well-supported market review rather than
+a bare assertion.
 The proposed rent looks broadly aligned with the justified market calculation currently available.
 No safer-range guidance is currently needed from the market calculation.
-Challenge band: Moderate likelihood of challenge - Based on where your proposed rent sits within the
-adjusted comparable rent range.
-Landlord Heaven | Comparable analysis and justification Page 1 of 7
-
--- 14 of 34 --
+Challenge band: Moderate likelihood of challenge - Based on where your proposed rent sits within the adjusted
+comparable rent range.
+Evidence band: Strong evidence - Based on how many comparables you have, how recent they are, and how many
+are source-backed rather than manual or heavily overridden.
+Landlord Heaven | Comparable analysis and justification
+Page 1 of 7
 
 Rent Increase Justification Report
-Evidence band: Strong evidence - Based on how many comparables you have, how recent they are, and how
-many are source-backed rather than manual or heavily overridden.
 Statutory and tribunal framing
-This report is prepared on the basis of Housing Act 1988 section 13(2) and section 13(4), as amended for
-assured tenancies from 1 May 2026.
+This report is prepared on the basis of Housing Act 1988 section 13(2) and section 13(4), as amended for assured
+tenancies from 1 May 2026.
 The new rent must be proposed on the current Form 4A, served with at least two months notice, aligned to the
 tenancy period, and timed so that the 52-week / 53-week anti-drift rule is satisfied.
-If the tenant refers the notice to the tribunal, the question is the open-market rent for the property on
-comparable terms rather than the size of the increase from the previous rent alone.
-Comparable selection, adjustment discipline, and evidence freshness are therefore central. Unsupported or
-stale comparables weaken the landlord position even where the notice itself is valid.
+If the tenant refers the notice to the tribunal, the question is the open-market rent for the property on comparable
+terms rather than the size of the increase from the previous rent alone.
+Comparable selection, adjustment discipline, and evidence freshness are therefore central. Unsupported or stale
+comparables weaken the landlord position even where the notice itself is valid.
 Recorded reasoning
-The proposed rent of £1285.00 per month is below the justified median market rent of £1297.50 per month.
-Based on the comparables analysed under section 13(4) of the Housing Act 1988 (as amended), the
-proposed increase is presented as reasonable with a moderate likelihood of challenge and strong evidence.
-The selected justification factors score 0/100 (Weak). The proposed rent reflects recent local listings,
-condition, and current market positioning for similar two-bedroom homes.
-Case-specific note: The proposed rent reflects recent local listings, condition, and current market positioning
-for similar two-bedroom homes.
-Justification-weighted calculation
-No selected justification factors have been applied to the supportable range.
-Justification adjustment: 0%.
+The proposed rent of £1285.00 per month is below the median comparable rent of £1297.50 per month when
+compared on a monthly basis. The recorded evidence is assessed as strong evidence; the position indicator is
+moderate likelihood of challenge. These indicators do not determine the open-market rent or predict a tribunal
+decision. Recorded property features do not establish a market premium without supporting evidence. The proposed
+rent reflects recent local listings, condition, and current market positioning for similar two-bedroom homes.
+Case-specific note: The proposed rent reflects recent local listings, condition, and current market positioning for
+similar two-bedroom homes.
+Comparable calculation and property context
+No additional property features were recorded.
+No automatic percentage premium is added for selected features. Any monetary adjustment must be explained
+against an individual comparable.
 Raw comparable range: lower quartile £1272.50 pcm | median £1297.50 pcm | upper quartile £1318.75 pcm.
-Adjusted supportable range: lower quartile £1272.50 pcm | median £1297.50 pcm | upper quartile £1318.75
-pcm.
+Adjusted supportable range: lower quartile £1272.50 pcm | median £1297.50 pcm | upper quartile £1318.75 pcm.
 The proposed rent of £1285.00 pcm is assessed against the adjusted supportable range.
 Condition and adjustment check
-Condition considered: use the saved comparable notes, photographs, and any inspection material kept with
-the file to explain whether the subject property is stronger, weaker, or broadly similar.
+Condition considered: use the saved comparable notes, photographs, and any inspection material kept with the file
+to explain whether the subject property is stronger, weaker, or broadly similar.
 Size and bedroom count considered: 2 bedroom property compared against the saved comparable schedule.
-Adjustments applied: no separate manual adjustment is recorded beyond the comparable figures saved in the
-file, so the landlord position should explain why the chosen comparables were treated as sufficiently similar.
-Landlord Heaven | Comparable analysis and justification Page 2 of 7
-
--- 15 of 34 --
+Adjustments applied: no separate manual adjustment is recorded beyond the comparable figures saved in the file, so
+the landlord position should explain why the chosen comparables were treated as sufficiently similar.
+Landlord Heaven | Comparable analysis and justification
+Page 2 of 7
 
 Rent Increase Justification Report
 Comparable overview
-- Comparable base: 8 comparable two-bedroom properties used in the market calculation, with all listed
-within the last 90 days and all source-backed
+- Comparable base: 8 comparable two-bedroom properties used in the market calculation, with all listed within
+the last 90 days and all source-backed
 - Challenge band: Moderate likelihood of challenge
 - Evidence band: Strong evidence
 - Median calculated from 8 comparable listings used in the market calculation.
 - Listings are filtered for similar bedroom count, property type, distance, and freshness where possible.
 Recorded listing cards
-These thumbnail cards give the landlord and tenant a quick visual reference for the recorded local listings.
-Some listings may be context-only or excluded; the comparable schedule below controls which figures are
-used in the market calculation.
+These thumbnail cards give the landlord and tenant a quick visual reference for the recorded local listings. Some
+listings may be context-only or excluded; the comparable schedule below controls which figures are used in the
+market calculation.
 Listing
 Comparable 1: Flat 2, The Calls, Leeds LS1
 Raw rent £1240.00 pcm | adjusted £1240.00 pcm
@@ -498,9 +582,8 @@ Comparable 3: Flat 5, Brewery Wharf, Leeds LS10
 Raw rent £1275.00 pcm | adjusted £1275.00 pcm
 2 bedrooms | 0.40 miles away | source date 15 March 2026
 Source: scraped | listing link saved in case file
-Landlord Heaven | Comparable analysis and justification Page 3 of 7
-
--- 16 of 34 --
+Landlord Heaven | Comparable analysis and justification
+Page 3 of 7
 
 Rent Increase Justification Report
 Listing
@@ -528,27 +611,26 @@ Comparable 8: Apartment 21, East Parade, Leeds LS1
 Raw rent £1345.00 pcm | adjusted £1345.00 pcm
 2 bedrooms | 0.50 miles away | source date 15 March 2026
 Source: scraped | listing link saved in case file
-Landlord Heaven | Comparable analysis and justification Page 4 of 7
-
--- 17 of 34 --
+Landlord Heaven | Comparable analysis and justification
+Page 4 of 7
 
 Rent Increase Justification Report
 Market evidence picture
 8 used comparable 2-bed homes in the market calculation
 Median calculated from 8 comparable listings used in the market calculation.
 Listings are filtered for similar bedroom count, property type, distance, and freshness where possible.
-Comparable 1: Flat 2, The Calls, Leeds LS1 at raw £1240.00 pcm, adjusted to £1240.00 pcm, dated 15 March
+Comparable 1: Flat 2, The Calls, Leeds LS1 at raw £1240.00 pcm, adjusted to £1240.00 pcm, dated 15 March 2026.
+Included because it is a close like-for-like market match.
+Comparable 2: Apartment 14, Sovereign Street, Leeds LS1 at raw £1265.00 pcm, adjusted to £1265.00 pcm, dated
+15 March 2026. Included because it is a close like-for-like market match.
+Comparable 3: Flat 5, Brewery Wharf, Leeds LS10 at raw £1275.00 pcm, adjusted to £1275.00 pcm, dated 15 March
 2026. Included because it is a close like-for-like market match.
-Comparable 2: Apartment 14, Sovereign Street, Leeds LS1 at raw £1265.00 pcm, adjusted to £1265.00 pcm,
-dated 15 March 2026. Included because it is a close like-for-like market match.
-Comparable 3: Flat 5, Brewery Wharf, Leeds LS10 at raw £1275.00 pcm, adjusted to £1275.00 pcm, dated 15
-March 2026. Included because it is a close like-for-like market match.
 Comparable 4: Apartment 8, Park Row, Leeds LS1 at raw £1290.00 pcm, adjusted to £1290.00 pcm, dated 15
 March 2026. Included because it is a close like-for-like market match.
 Comparable 5: Flat 11, Riverside Court, Leeds LS1 at raw £1305.00 pcm, adjusted to £1305.00 pcm, dated 15
 March 2026. Included because it is a close like-for-like market match.
-Comparable 6: Apartment 6, Wellington Street, Leeds LS1 at raw £1315.00 pcm, adjusted to £1315.00 pcm,
-dated 15 March 2026. Included because it is a close like-for-like market match.
+Comparable 6: Apartment 6, Wellington Street, Leeds LS1 at raw £1315.00 pcm, adjusted to £1315.00 pcm, dated
+15 March 2026. Included because it is a close like-for-like market match.
 Comparables and adjustments
 Used in market calculation
 1. Flat 2, The Calls, Leeds LS1 | raw £1240.00 pcm | adjusted £1240.00 pcm
@@ -567,14 +649,13 @@ Distance: 0.30 miles
 Source date (published): 15 March 2026
 Adjustment reason: No adjustment applied
 Use / exclusion reason: Included because it is a close like-for-like market match.
-Landlord Heaven | Comparable analysis and justification Page 5 of 7
-
--- 18 of 34 --
-
-Rent Increase Justification Report
 3. Flat 5, Brewery Wharf, Leeds LS10 | raw £1275.00 pcm | adjusted £1275.00 pcm
 Included in calculation: Yes
 Freshness: 24 days old
+Landlord Heaven | Comparable analysis and justification
+Page 5 of 7
+
+Rent Increase Justification Report
 Source: scraped | https://example.com/leeds-rent-comparable-3
 Distance: 0.40 miles
 Source date (published): 15 March 2026
@@ -605,11 +686,234 @@ Source date (published): 15 March 2026
 Adjustment reason: No adjustment applied
 Use / exclusion reason: Included because it is a close like-for-like market match.
 7. Flat 3, Dock Street, Leeds LS10 | raw £1330.00 pcm | adjusted £1330.00 pcm
-Landlord Heaven | Comparable analysis and justification Page 6 of 7
-
--- 19 of 34 --
+Included in calculation: Yes
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-7
+Distance: 0.50 miles
+Source date (published): 15 March 2026
+Adjustment reason: No adjustment applied
+Landlord Heaven | Comparable analysis and justification
+Page 6 of 7
 
 Rent Increase Justification Report
+Use / exclusion reason: Included because it is a close like-for-like market match.
+8. Apartment 21, East Parade, Leeds LS1 | raw £1345.00 pcm | adjusted £1345.00 pcm
+Included in calculation: Yes
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-8
+Distance: 0.50 miles
+Source date (published): 15 March 2026
+Adjustment reason: No adjustment applied
+Use / exclusion reason: Included because it is a close like-for-like market match.
+Final checks before service or filing
+The tenant can refer the proposed rent to the tribunal up to the day before the proposed start date. The tribunal will
+determine the open-market rent, which may be higher or lower than the figure proposed, but the tenant will not be
+required to pay more than the amount first proposed in Form 4A.
+Check that Form 4A is the current prescribed notice and that the completed notice matches the final figures in the
+report.
+Confirm that at least two months notice is given, that the proposed start date aligns with the tenancy period, and that
+the 52/53-week timing rule has been checked.
+Check that the service date, proposed start date, and rent figures match the final Form 4A notice, the proof of
+service record, and the comparable evidence file before sending or relying on them.
+If the tenant queries the increase, respond using the same market evidence. If a revised figure or later start date is
+agreed, record that agreement in writing so it does not conflict with the notice file.
+Landlord Heaven | Comparable analysis and justification
+Page 7 of 7
+
+Property Condition Comparison Sheet
+Use this sheet if the tenant says the property condition or specification is weaker than the comparables relied
+on.
+Property: 10 Sample Road, Leeds, LS1 1AA
+Comparison sheet
+1. Comparable: Flat 2, The Calls, Leeds LS1 | £1240.00 pcm adjusted | 0.2 miles
+Subject property condition: No separate condition note recorded.
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-1
+2. Comparable: Apartment 14, Sovereign Street, Leeds LS1 | £1265.00 pcm adjusted | 0.3 miles
+Subject property condition: No separate condition note recorded.
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-2
+3. Comparable: Flat 5, Brewery Wharf, Leeds LS10 | £1275.00 pcm adjusted | 0.4 miles
+Subject property condition: No separate condition note recorded.
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-3
+4. Comparable: Apartment 8, Park Row, Leeds LS1 | £1290.00 pcm adjusted | 0.4 miles
+Subject property condition: No separate condition note recorded.
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-4
+5. Comparable: Flat 11, Riverside Court, Leeds LS1 | £1305.00 pcm adjusted | 0.5 miles
+Subject property condition: No separate condition note recorded.
+Tribunal-Ready Rent Increase Pack | Property condition comparison sheet
+Page 1 of 2
+
+Property Condition Comparison Sheet
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-5
+6. Comparable: Apartment 6, Wellington Street, Leeds LS1 | £1315.00 pcm adjusted | 0.5 miles
+Subject property condition: No separate condition note recorded.
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-6
+7. Comparable: Flat 3, Dock Street, Leeds LS10 | £1330.00 pcm adjusted | 0.5 miles
+Subject property condition: No separate condition note recorded.
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-7
+8. Comparable: Apartment 21, East Parade, Leeds LS1 | £1345.00 pcm adjusted | 0.5 miles
+Subject property condition: No separate condition note recorded.
+Comparable condition: No separate condition note recorded.
+Features and furnishings: No separate feature comparison recorded.
+Size / bedrooms: 2 bedroom(s).
+Adjustment and reason: No recorded adjustment beyond the saved comparable figure.
+Photos / evidence reference: https://example.com/leeds-rent-comparable-8
+How to use this sheet
+If a comparable needs a condition-based adjustment, say what the difference is and why it matters to market rent.
+If no adjustment was applied, explain why the subject property and comparable were treated as close enough on the
+saved evidence.
+Tribunal-Ready Rent Increase Pack | Property condition comparison sheet
+Page 2 of 2
+
+Tenant Argument and Landlord Response Guide
+This guide helps the landlord answer the most common challenge points without breaking alignment across
+the notice, service record, and evidence file.
+Property: 10 Sample Road, Leeds, LS1 1AA
+Argument and response table
+1. Tenant argument: Rent increase is too high | Response: Keep the reply anchored to the comparable evidence and
+the proposed market position. | Evidence to check: justification report, adjusted range, challenge band (Moderate
+likelihood of challenge). | Document to refer to: Rent Increase Summary and Justification Report.
+2. Tenant argument: Property condition is worse than comparables | Response: Deal with condition directly and
+explain any adjustment or why none was required on the saved evidence. | Evidence to check: property condition
+comparison sheet, photographs, inspection notes. | Document to refer to: Property Condition Comparison Sheet.
+3. Tenant argument: Comparable properties are not similar | Response: Point to locality, bedroom count, and the
+nearest source-backed examples such as Flat 2, The Calls, Leeds LS1. | Evidence to check: comparable table,
+distance, source dates. | Document to refer to: Justification Report and Tribunal Argument Summary.
+4. Tenant argument: Notice served incorrectly | Response: Keep the reply tied to the recorded method, service date,
+and the same Form 4A that appears in the file. | Evidence to check: proof of service record and service chronology. |
+Document to refer to: Proof of Service Record and Cover Letter.
+5. Tenant argument: Start date is invalid | Response: Check the two-month notice rule, tenancy-period alignment,
+and 52/53-week timing before taking a fixed position. | Evidence to check: preview warnings and date calculations. |
+Document to refer to: Rent Increase Summary and Justification Report.
+6. Tenant argument: Tenant cannot afford it | Response: Keep the reply respectful but focused on the tribunal test,
+which is open-market rent rather than affordability alone. | Evidence to check: open-market comparable evidence
+and any written proposal for a revised figure or later date. | Document to refer to: Cover Letter and Landlord
+Response Template.
+Negotiation strategy
+Stand firm where the comparable evidence is current, consistent, and clearly supports the proposed figure.
+Consider a small concession or later start date where the evidence is mixed, a condition point is fair, or a written
+agreement would avoid an unnecessary tribunal reference.
+Record any settlement in writing and make sure any agreed variation does not conflict with the Form 4A position or
+service record already relied on.
+If service is not valid or cannot be proved, the tribunal may reject or discount the notice file before considering
+market rent.
+Tribunal-Ready Rent Increase Pack | Tenant argument and landlord response guide
+Page 1 of 1
+
+Tribunal Argument Summary
+This is the landlord's concise argument brief for the hearing file.
+The proposed rent of £1285.00 per month is supported by current comparable evidence and sits below the
+adjusted median of £1297.50 pcm.
+Adjusted median market rent: £1297.50 pcm
+Argument in brief
+The landlord relies on the comparable evidence in this file and says the proposed rent of £1285.00 per month should
+be judged against that market evidence, not against the size of the increase alone.
+The landlord proposes £1,285.00 per month, with an intended start date of 1 June 2026. The proposed rent should
+be assessed against comparable open-market lettings on comparable terms.
+The proposed rent is £1,285.00 per month equivalent. The comparable median is £1,297.50 per month, with a
+middle range of £1,272.50 to £1,318.75. This is a guide from the recorded listings, not a valuation or a tribunal
+decision. 8 comparable listings inform this assessment. Asking rents are not proof of achieved rents.
+8 listings used; 8 source-backed; 8 dated within 90 days. Strong evidence. A source link does not independently
+verify a listing or an achieved rent.
+The landlord's explanation for the proposed rent: The proposed rent reflects recent local listings, condition, and
+current market positioning for similar two-bedroom homes.
+Property features are recorded as context. They do not add an automatic percentage premium. Any quantified
+adjustment should identify the difference from the comparable and the evidence for its amount.
+Strength of the evidence
+Strong evidence is based on 8 comparable homes used in the market calculation, 8 source-backed entries, and 8
+comparables dated within the 90-day freshness window. The file reads as a well-supported market review rather than
+a bare assertion.
+Comparable 1: Flat 2, The Calls, Leeds LS1 at raw £1240.00 pcm, adjusted to £1240.00 pcm, dated 15 March 2026.
+Included because it is a close like-for-like market match.
+Comparable 2: Apartment 14, Sovereign Street, Leeds LS1 at raw £1265.00 pcm, adjusted to £1265.00 pcm, dated
+15 March 2026. Included because it is a close like-for-like market match.
+Comparable calculation basis
+Median calculated from 8 comparable listings used in the market calculation.
+Used in market calculation
+1. Flat 2, The Calls, Leeds LS1 | raw £1240.00 pcm | adjusted £1240.00 pcm
+Included in calculation: Yes
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-1
+Distance: 0.20 miles
+Source date (published): 15 March 2026
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 1 of 4
+
+Tribunal Argument Summary
+Adjustment reason: No adjustment applied
+Use / exclusion reason: Included because it is a close like-for-like market match.
+2. Apartment 14, Sovereign Street, Leeds LS1 | raw £1265.00 pcm | adjusted £1265.00 pcm
+Included in calculation: Yes
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-2
+Distance: 0.30 miles
+Source date (published): 15 March 2026
+Adjustment reason: No adjustment applied
+Use / exclusion reason: Included because it is a close like-for-like market match.
+3. Flat 5, Brewery Wharf, Leeds LS10 | raw £1275.00 pcm | adjusted £1275.00 pcm
+Included in calculation: Yes
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-3
+Distance: 0.40 miles
+Source date (published): 15 March 2026
+Adjustment reason: No adjustment applied
+Use / exclusion reason: Included because it is a close like-for-like market match.
+4. Apartment 8, Park Row, Leeds LS1 | raw £1290.00 pcm | adjusted £1290.00 pcm
+Included in calculation: Yes
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-4
+Distance: 0.40 miles
+Source date (published): 15 March 2026
+Adjustment reason: No adjustment applied
+Use / exclusion reason: Included because it is a close like-for-like market match.
+5. Flat 11, Riverside Court, Leeds LS1 | raw £1305.00 pcm | adjusted £1305.00 pcm
+Included in calculation: Yes
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-5
+Distance: 0.50 miles
+Source date (published): 15 March 2026
+Adjustment reason: No adjustment applied
+Use / exclusion reason: Included because it is a close like-for-like market match.
+6. Apartment 6, Wellington Street, Leeds LS1 | raw £1315.00 pcm | adjusted £1315.00 pcm
+Included in calculation: Yes
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 2 of 4
+
+Tribunal Argument Summary
+Freshness: 24 days old
+Source: scraped | https://example.com/leeds-rent-comparable-6
+Distance: 0.50 miles
+Source date (published): 15 March 2026
+Adjustment reason: No adjustment applied
+Use / exclusion reason: Included because it is a close like-for-like market match.
+7. Flat 3, Dock Street, Leeds LS10 | raw £1330.00 pcm | adjusted £1330.00 pcm
 Included in calculation: Yes
 Freshness: 24 days old
 Source: scraped | https://example.com/leeds-rent-comparable-7
@@ -625,18 +929,206 @@ Distance: 0.50 miles
 Source date (published): 15 March 2026
 Adjustment reason: No adjustment applied
 Use / exclusion reason: Included because it is a close like-for-like market match.
-Final checks before service or filing
-The tenant can refer the proposed rent to the tribunal up to the day before the proposed start date. The
-tribunal will determine the open-market rent, which may be higher or lower than the figure proposed, but the
-tenant will not be required to pay more than the amount first proposed in Form 4A.
-Check that Form 4A is the current prescribed notice and that the completed notice matches the final figures in
-the report.
-Confirm that at least two months notice is given, that the proposed start date aligns with the tenancy period,
-and that the 52/53-week timing rule has been checked.
-Check that the service date, proposed start date, and rent figures match the final Form 4A notice, the proof of
-service record, and the comparable evidence file before sending or relying on them.
-If the tenant queries the increase, respond using the same market evidence. If a revised figure or later start
-date is agreed, record that agreement in writing so it does not conflict with the notice file.
-Landlord Heaven | Comparable analysis and justification Page 7 of 7
+If challenged, say this
+1. Anchor to evidence
+Say: The proposed rent is based on comparable local properties and the recorded adjustments, not on a percentage
+increase alone.
+2. Position in the range
+Say: The figure sits below the adjusted median of £1297.50 pcm and should be judged against the adjusted
+comparable range recorded in the report.
+3. Strength of evidence
+Say: The proposal is supported by 8 source-backed comparables, with 8 listings inside the 90-day freshness window.
+4. Bundle integrity
+Say: The full bundle includes the notice, service record, justification report, Tribunal Argument Summary, and the
+supporting documents I rely on.
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 3 of 4
 
--- 20 of 34 --
+Tribunal Argument Summary
+Important limit
+This summary is a concise argument brief drawn from the saved case facts and comparable analysis. It supports
+presentation of the case, but it does not guarantee a tribunal outcome.
+Tribunal-Ready Rent Increase Pack | Tribunal argument summary
+Page 4 of 4
+
+SECTION 13 SERVICE RECORD
+(Service evidence support record for the Form 4A notice)
+IMPORTANT: This is a support record, not an official prescribed tribunal form
+Review the recorded method and date, then complete the time, signature, and confirmation after service.
+1. PARTIES
+Landlord:
+Tenant(s):
+Property Address:
+2. DOCUMENT SERVED
+Notice Expiry Date:
+01/06/2026
+3. SERVICE DETAILS
+(Check the recorded details before relying on them)
+Date of Service:
+Time of Service:
+(e.g., 10:30 AM)
+Method of Service:
+(recorded from the wizard; amend if needed)
+Personal delivery (handed directly to tenant)
+Through the letterbox at the property
+By first class post
+(add 2 working days for deemed service)
+By recorded/signed for delivery
+(keep tracking receipt)
+By email
+(only if permitted by tenancy agreement)
+Other method (specify below)
+Tracking Number:
+(if sent by recorded delivery)
+4. DECLARATION
+I confirm that this record reflects how the Form 4A notice was served, to the best of my
+knowledge and belief. I understand that unclear or inaccurate service evidence may weaken
+the landlord position if the tenant refers the proposed rent to the tribunal.
+Name of person who served:
+Signature:
+Date signed:
+Generated by Landlord Heaven
+Taylor Landlord
+Alex Tenant, Jordan Tenant
+10 Sample Road, Leeds, LS1 1AA
+Form 4A - Landlord's notice proposing a new rent
+25/03/2026
+
+Taylor Landlord
+1 Landlord Terrace, Leeds, LS2 2BB
+landlord@example.com
+01130000000
+Alex Tenant, Jordan Tenant
+10 Sample Road, Leeds, LS1 1AA
+25 March 2026
+Dear Tenant,
+Re: Section 13 rent increase notice
+The current rent is £1200.00 per month. The proposed rent is £1285.00 per month, intended to take effect
+from 01 June 2026.
+Please find enclosed Form 4A for 10 Sample Road, Leeds, LS1 1AA, together with the rent increase
+report and service record. The report sets out the comparable market evidence relied on for the proposed
+figure.
+This proposal is grounded in 8 comparable two-bedroom homes used in the market calculation, all listed
+within the last 90 days and all source-backed. The proposed rent sits below the adjusted median of
+£1297.50 pcm.
+The proposed rent is supported by current market evidence and sits within the lower-to-mid range of
+comparable properties locally. Moderate likelihood of challenge; Strong evidence.
+The planned service method is First class post, with 25 March 2026 entered for service. Complete the
+separate service record with the actual delivery details after service.
+The tenant can refer the proposed rent to the tribunal up to the day before the proposed start date. The
+tribunal will determine the open-market rent, which may be higher or lower than the figure proposed, but
+the tenant will not be required to pay more than the amount first proposed in Form 4A.
+Please contact me using the details above if you would like to discuss the proposed rent before the start
+date. Any agreed change should be confirmed in writing.
+Yours sincerely,
+Taylor Landlord
+Landlord Heaven | Section 13 rent increase pack
+
+Tribunal Defence Guide
+This guide shows how to present the Section 13 file clearly if the tenant refers the notice to the tribunal.
+The landlord relies on the comparable evidence in this file and says the proposed rent of £1285.00 per month
+should be judged against that market evidence, not against the size of the increase alone.
+8 listings used; 8 source-backed; 8 dated within 90 days. Strong evidence. A source link does not
+independently verify a listing or an achieved rent.
+If the tenant applies
+If the tenant refers the notice to the tribunal before the proposed start date, review the application promptly and
+answer from the same evidence base used in this pack.
+Keep the Form 4A notice, proof of service record, justification report, Tribunal Argument Summary, photos, EPC,
+safety documents, and any negotiation correspondence together in one hearing file.
+What to file and bring
+Bring the merged tribunal bundle, printed copies of supporting evidence, and a short chronology covering the
+tenancy start date, any earlier increase, and the proposed effective date.
+Use the same band wording throughout: Moderate likelihood of challenge and Strong evidence.
+How to explain the evidence
+Explain why the chosen comparables are relevant, how each adjustment affects the monthly equivalent, and why
+any user override was applied.
+If a point is weak or missing, acknowledge it briefly and return to the strongest nearby comparables rather than
+overstating the file.
+Negotiation and settlement
+Stand firm where the comparable evidence is current, consistent, and clearly supports the proposed figure.
+Consider a small concession or later start date where the evidence is mixed or a condition point is fairly raised, but
+record any agreement in writing so it stays aligned with the notice file.
+Keep your position consistent
+Keep returning to the same market anchor: the proposal is based on 8 comparable two-bedroom properties used in
+the market calculation, with all listed within the last 90 days and all source-backed, not on a target percentage
+increase.
+If challenged, refer back to the recorded comparable table and the adjustments already applied.
+Describe the proposal as below the adjusted median market rent and keep the explanation tied to the Form 4A,
+proof of service, and justification report rather than speculation about what the tribunal may do.
+Be ready to explain property condition, tenancy-period alignment, and how the earliest valid start date was
+calculated under the post-1 May 2026 rules.
+If service is not valid or cannot be proved, the tribunal may reject or discount the notice file before considering
+market rent.
+Tribunal-Ready Rent Increase Pack | Tribunal defence guide
+Page 1 of 1
+
+Landlord Response Template
+Suggested wording for a landlord reply if the tenant asks the tribunal to determine the market rent.
+The recorded comparables support the proposed rent and place it below the adjusted median of £1297.50
+pcm.
+Property: 10 Sample Road, Leeds, LS1 1AA
+Suggested response
+I am the landlord or authorised agent for 10 Sample Road, Leeds, LS1 1AA. Form 4A was served on 25 March 2026
+proposing a rent of £1285.00 per month from 01 June 2026.
+The tenancy is currently charged at £1200.00 per month. The notice date and proposed start date were selected so
+the rent review timetable recorded in the file is met.
+The landlord relies on the comparable evidence exhibited with the justification report. The analysis shows an
+adjusted median market rent of £1297.50 per month, with the proposed rent sitting below the adjusted median of
+£1297.50 pcm.
+The comparable schedule uses nearby properties of similar size and adjusts them to a monthly equivalent so that
+like is compared with like. The proposal is based on that market evidence, not on a target percentage increase from
+the historic rent alone.
+The landlord therefore asks the tribunal to determine that the proposed rent is supported by the market evidence, or
+alternatively to set the market rent at the nearest figure supported by the exhibited comparables.
+Points to confirm in any witness statement or reply
+1. Service method and service date: First class post on 25 March 2026.
+2. Proposed start date: 01 June 2026.
+3. Comparable base: 8 comparable two-bedroom properties used in the market calculation, with all listed within the
+last 90 days and all source-backed.
+4. Current banding: challenge risk is Moderate likelihood of challenge and evidence strength is Strong evidence.
+5. Any manual adjustment or override should be tied back to a recorded factual difference in the comparable
+schedule and not left as an unexplained preference.
+Property-specific explanation
+The landlord's explanation for the proposed rent: The proposed rent reflects recent local listings, condition, and
+current market positioning for similar two-bedroom homes.
+Evidence to attach
+Attach the completed Form 4A, proof of service record, justification report, Tribunal Argument Summary, relevant
+exhibits, and any correspondence showing attempts to resolve the issue before a hearing.
+If photos, EPC records, or tenancy documents are relied on, label them consistently with the bundle index so the
+tribunal can move from the statement to the exhibit without confusion.
+Tribunal-Ready Rent Increase Pack | Landlord response template
+Page 1 of 1
+
+Tribunal Legal Briefing
+This briefing pulls together the main statutory and practical points that sit behind the landlord evidence file.
+The recorded comparables support the proposed rent and place it below the adjusted median of £1297.50
+pcm.
+Statutory framework
+This pack is prepared on the basis of Housing Act 1988 section 13(2) and section 13(4), as amended for assured
+tenancies from 1 May 2026.
+The new rent must be proposed on Form 4A, served with at least two months notice, aligned to the tenancy period,
+and timed so that the 52-week / 53-week anti-drift rule is satisfied.
+What the tribunal considers
+The tribunal considers the market rent for the property on the open market, assuming the same terms, letting
+circumstances, and tenant obligations unless the evidence shows a meaningful difference.
+Comparable selection, adjustment discipline, and evidence freshness are therefore central. Unsupported or stale
+comparables weaken the landlord case even where the notice itself is valid.
+Practical hearing points
+Current banding: Moderate likelihood of challenge | Strong evidence.
+Stay consistent with the report wording. Do not overstate the data. If the evidence is mixed, acknowledge that plainly
+and explain why the proposed figure still sits within a reasonable market range.
+Points the file still has to prove
+The landlord still needs to show that the notice was validly served, that the proposed start date satisfies the statutory
+timing rules, and that the proposed rent is the figure best supported by the comparable evidence on the tribunal
+date.
+A clean service record, a stable chronology, and current comparables usually matter more than broad statements
+that the increase felt reasonable at the time it was proposed.
+If service is not valid or cannot be proved, the tribunal may reject or discount the notice file before considering
+market rent.
+Common weakness points
+Watch for stale comparables, missing source dates, unsupported manual overrides, or a mismatch between the
+dates in Form 4A, the proof of service record, and the narrative documents.
+If one comparable is challenged, be ready to show why the remaining comparables still support the proposed rent or
+where the nearest supported alternative figure sits.
+Tribunal-Ready Rent Increase Pack | Legal briefing
+Page 1 of 1

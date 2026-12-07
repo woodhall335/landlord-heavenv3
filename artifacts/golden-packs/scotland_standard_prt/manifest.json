@@ -10,8 +10,13 @@
       "category": "agreement",
       "documentType": "scotland_private_residential_tenancy_agreement",
       "fileName": "tenancy_agreement.pdf",
-      "files": { "pdf": "scotland_standard_prt/tenancy_agreement.pdf" },
-      "extraction": { "pageCount": 27, "method": "pypdf" }
+      "files": {
+        "pdf": "scotland_standard_prt/tenancy_agreement.pdf"
+      },
+      "extraction": {
+        "pageCount": 27,
+        "method": "pypdf"
+      }
     },
     {
       "title": "Statutory Terms Supporting Notes (April 2024)",
@@ -19,8 +24,13 @@
       "category": "guidance",
       "documentType": "scotland_prt_statutory_terms_supporting_notes",
       "fileName": "scotland_prt_statutory_terms_supporting_notes_april_2024.pdf",
-      "files": { "pdf": "scotland_standard_prt/scotland_prt_statutory_terms_supporting_notes_april_2024.pdf" },
-      "extraction": { "pageCount": 42, "method": "pypdf" }
+      "files": {
+        "pdf": "scotland_standard_prt/scotland_prt_statutory_terms_supporting_notes_april_2024.pdf"
+      },
+      "extraction": {
+        "pageCount": 42,
+        "method": "pypdf"
+      }
     },
     {
       "title": "Inventory & Schedule of Condition (Scotland)",
@@ -28,8 +38,13 @@
       "category": "schedule",
       "documentType": "scotland_inventory_schedule",
       "fileName": "inventory_schedule.pdf",
-      "files": { "pdf": "scotland_standard_prt/inventory_schedule.pdf" },
-      "extraction": { "pageCount": 9, "method": "pypdf" }
+      "files": {
+        "pdf": "scotland_standard_prt/inventory_schedule.pdf"
+      },
+      "extraction": {
+        "pageCount": 9,
+        "method": "pypdf"
+      }
     },
     {
       "title": "Pre-Tenancy Compliance Checklist (Scotland)",
@@ -37,8 +52,13 @@
       "category": "checklist",
       "documentType": "scotland_compliance_checklist",
       "fileName": "compliance_checklist.pdf",
-      "files": { "pdf": "scotland_standard_prt/compliance_checklist.pdf" },
-      "extraction": { "pageCount": 3, "method": "pypdf" }
+      "files": {
+        "pdf": "scotland_standard_prt/compliance_checklist.pdf"
+      },
+      "extraction": {
+        "pageCount": 4,
+        "method": "pypdf"
+      }
     }
   ]
 }

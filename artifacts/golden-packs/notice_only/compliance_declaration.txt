@@ -3,71 +3,42 @@ golden-notice-only-001
 JURISDICTION
 england
 GENERATED
-31 May 2026
-Stage 1: Section 8 Notice & Service Pack
-Compliance Checklist
-READY TO SERVE - NOTICE FILE ALIGNED
-This pack aligns the notice, service, and arrears evidence and evidence for each ground so your case
-does not fall apart on technical errors.
-Most possession cases fail on notice, service, evidence, or consistency errors. Keep the arrears
-evidence and evidence for each ground aligned as the case moves forward.
-PROPERTY 16 Willow Mews York YO24 3HX
-TENANT Ivy Carleton
-NOTICE TYPE Form 3A notice
-TENANCY START DATE 1 January 2024
-GENERATED 31 May 2026
-CRITICAL
-Resolve this before relying on
-the notice or moving on with
-the case.
-RISK
-Significant risk: This may not
-automatically invalidate the
-route, but it can weaken the
-file or create delay.
-OK
-The answers provided record
-this point, but you still need to
-keep the underlying evidence.
+7 December 2026
+SECTION 8 SUPPORTING DOCUMENT
+Readiness review
+REVIEW RISKS BEFORE SERVICE
+Serve the notice correctly using the service instructions in this pack.
+Property
+16 Willow Mews York YO24 3HX
+Tenant
+Ivy Carleton
+Notice
+Form 3A notice
 Dates used in this pack
-Deemed service date used: 3 June 2026
-Notice expiry date: 1 July 2026
-Earliest proceedings date: 1 July 2026
-Total arrears: £3600.00
-Ground 8 threshold: £3600.00 (AT)
-passed: Arrears total aligned at £3600.00.
-passed: Minimum notice period is satisfied from deemed service (3 June 2026).
-passed: Ground 8 threshold is exactly met at £3600.00 and should be treated as a risk position.
-passed: No cross-document conflicts were detected against the recalculated court-pack values.
-
--- 1 of 2 --
-
+Deemed service: 9 December 2026. Earliest proceedings: 6 January 2027.
+Automatic date and consistency checks do not verify your evidence or establish that the notice has been served.
+Check the flagged risks below before use.
 Readiness check
-OK
+Recorded
 Deposit compliance recorded
-Deposit protection and prescribed information are recorded with TDS on 15 January 2024.
-Action: Retain the scheme certificate and prescribed information record with the case file.
-OK
+Deposit protection and prescribed information are
+recorded with TDS on 15 January 2024.
+Recorded
 Gas safety evidence recorded
 Gas safety evidence is recorded on 10 January 2024.
-Action: Keep the gas safety record with the notice and court file.
-OK
+Recorded
 EPC record recorded
 EPC evidence is recorded.
-Action: Retain the EPC record with the case file.
-OK
+Recorded
 How to Rent record recorded
 How to Rent service is recorded on 15 January 2024.
-Action: Keep the service record with the tenancy file.
-OK
+Recorded
 Notice timeline recorded
-Notice served on 31 May 2026 with earliest proceedings date 1 July 2026.
-Action: Keep the service date, expiry date, and proceedings date aligned across the notice, N215, and
-any court papers.
-Next move
-READY TO SERVE - NOTICE FILE ALIGNED
-Serve the notice correctly using the service instructions in this pack.
-Use this checklist as a practical readiness check. It does not replace the tenancy file, the service record,
-or legal advice on the facts of the case.
-
--- 2 of 2 --
+Notice served on 7 December 2026 with earliest
+proceedings date 6 January 2027.
+Check required
+Ground 8 threshold exactly met
+Any further payment may take the balance below the
+mandatory threshold.
+Action: Update the rent account before service, issue
+and the hearing; review the other grounds.

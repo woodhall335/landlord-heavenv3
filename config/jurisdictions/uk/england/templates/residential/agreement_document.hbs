@@ -283,7 +283,7 @@
     }
   </style>
 </head>
-<body{{#if compact_support_record}} class="lh-compact-support-record"{{/if}}>
+<body{{#if compact_support_record}} class="lh-compact-support-record{{#if hide_execution_block}} lh-compact-support-summary{{/if}}"{{/if}}>
   <section class="cover">
     <div class="cover-topline">
       {{#if execution_as_deed}}Executed as a deed{{else}}For properties in England{{/if}}

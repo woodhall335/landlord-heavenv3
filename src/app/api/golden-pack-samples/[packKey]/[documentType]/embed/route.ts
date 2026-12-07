@@ -58,9 +58,7 @@ export async function GET(
       body {
         margin: 0;
         min-height: 100%;
-        background:
-          radial-gradient(circle at top, rgba(151, 118, 255, 0.12), transparent 36%),
-          var(--bg);
+        background: #f4f4f6;
         color: var(--text);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
@@ -248,7 +246,6 @@ export async function GET(
       const zoomOutBtn = document.getElementById('zoom-out');
       const zoomResetBtn = document.getElementById('zoom-reset');
       const zoomInBtn = document.getElementById('zoom-in');
-      let baseScale = 1;
       let zoomScale = 1;
 
       function updateZoomButtons() {
@@ -305,7 +302,11 @@ export async function GET(
 
           for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
             const page = await pdf.getPage(pageNumber);
-            const viewport = page.getViewport({ scale: baseScale });
+            const nativeViewport = page.getViewport({ scale: 1 });
+            const displayScale = pagesEl.clientWidth / nativeViewport.width;
+            const renderScale = Math.min(3, Math.max(1.35,
+              displayScale * Math.min(window.devicePixelRatio || 1, 2)));
+            const viewport = page.getViewport({ scale: renderScale });
             const pageShell = document.createElement('section');
             pageShell.className = 'page';
 
@@ -346,7 +347,7 @@ export async function GET(
     status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
       'X-Robots-Tag': 'index, follow',
     },
   });

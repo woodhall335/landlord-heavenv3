@@ -5,7 +5,7 @@
   "documentCount": 15,
   "documents": [
     {
-      "title": "Case Summary — Stage 2 Court & Possession",
+      "title": "Case Summary \u00e2\u20ac\u201d Stage 2 Court & Possession",
       "description": "Complete summary of your eviction case and selected grounds",
       "category": "guidance",
       "documentType": "case_summary",
@@ -16,7 +16,7 @@
         "html": "complete_pack/eviction_case_summary.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -34,7 +34,7 @@
         "html": "complete_pack/court_readiness_status.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -86,7 +86,7 @@
         "html": "complete_pack/schedule_of_arrears.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -158,7 +158,7 @@
         "html": "complete_pack/court_bundle_index.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -194,7 +194,7 @@
         "html": "complete_pack/hearing_checklist.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 4,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -212,7 +212,7 @@
         "html": "complete_pack/arrears_engagement_letter.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -266,7 +266,7 @@
         "html": "complete_pack/service_instructions_s8.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
