@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 
 const faqs: FAQItem[] = [
   {
-    question: 'What does this product generate?',
+    question: 'What does the Section 8 notice generator prepare?',
     answer:
       'It generates an 8-document Review-ready Section 8 notice and service file for England landlords: Form 3A Section 8 notice, N215 certificate of service, rent arrears schedule, service instructions, validity checklist, compliance declaration, case summary, and what-happens-next guide.',
   },
@@ -105,9 +105,9 @@ export default function NoticeOnlyPage() {
       preset: descriptor.heroPreset,
       badge: descriptor.heroBadge,
       trustText: `England-only Form 3A | N215 and service checks | Preview before paying | Fixed price ${PRODUCTS.notice_only.displayPrice}`,
-      title: 'Notice Only: your guided Section 8 notice and service file',
+      title: 'Create your Section 8 notice for England',
       subtitle:
-        'Use this when the next job is serving notice. Prepare the England Form 3A notice, N215 service record, arrears schedule, service instructions, checks before service, case summary, and next-step guide in one file you can preview before paying.',
+        'Answer guided questions about your tenancy, review the relevant grounds and dates, and preview your Form 3A notice before payment. Your pack also keeps the service record, instructions and supporting arrears schedule together.',
       primaryCta: {
         label: descriptor.primaryCtaLabel,
         href: descriptor.wizardHref,

@@ -16,7 +16,7 @@ const dedupeLinksByHref = <T extends { href: string }>(links: readonly T[]): T[]
 export const productLinks = {
   noticeOnly: {
     href: '/products/notice-only',
-    title: 'Eviction Notice Generator (Section 8, May 2026)',
+    title: 'Section 8 Notice Generator for England',
     description:
       'Section 8 notice product for landlords in England, with checks on grounds, dates, and service before you serve.',
     icon: 'document' as const,
@@ -32,7 +32,7 @@ export const productLinks = {
   },
   moneyClaim: {
     href: '/products/money-claim',
-    title: 'Money Claim Pack',
+    title: 'Landlord Rent Arrears Money Claim Pack',
     description: 'Start a landlord money claim pack for rent, damage, and tenant debts.',
     icon: 'document' as const,
     type: 'product' as const,
@@ -62,7 +62,7 @@ export const toolLinks = {
     type: 'tool' as const,
   },
   section8Generator: {
-    href: '/section-8-notice-generator',
+    href: '/products/notice-only',
     title: 'Section 8 Notice Generator',
     description: 'Start the current England Form 3A Section 8 notice route.',
     icon: 'document' as const,

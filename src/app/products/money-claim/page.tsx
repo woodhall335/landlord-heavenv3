@@ -46,6 +46,10 @@ export const metadata: Metadata = {
 
 const faqs: FAQItem[] = [
   {
+    question: 'Can I prepare a rent arrears claim after the tenant has left?',
+    answer: 'The Money Claim Pack supports preparation for unpaid rent and other tenant debts, including after a tenant has left. It brings your debt schedule, pre-action letter and claim wording together. It does not recover possession, issue a claim for you, or guarantee payment.',
+  },
+  {
     question: 'What does the Money Claim Pack include?',
     answer:
       'It includes the Letter Before Claim, reply and financial statement forms, Particulars of Claim, arrears schedule, interest calculation, the MCOL filing guide, and enforcement guidance for an England landlord claim.',
@@ -97,9 +101,9 @@ export default function MoneyClaimPage() {
       preset: descriptor.heroPreset,
       badge: descriptor.heroBadge,
       trustText: 'Unpaid rent, tenant debt, MCOL/N1 guidance, and preview before paying',
-      title: 'Recover unpaid rent with a landlord money claim pack',
+      title: 'Prepare a landlord money claim for unpaid rent',
       subtitle:
-        'Use this when a tenant owes rent arrears, damage, bills, or other tenancy debt. Build the letter before claim, Particulars of Claim, debt schedule, interest calculation, and MCOL/N1 filing guidance in one file you can check before paying.',
+        'Turn your rent arrears and payment records into a letter before claim, debt schedule and claim paperwork. Review the documents before payment, with MCOL/N1 filing guidance included. This pack pursues tenant debt; it does not seek possession.',
       primaryCta: {
         label: descriptor.primaryCtaLabel,
         href: descriptor.wizardHref,

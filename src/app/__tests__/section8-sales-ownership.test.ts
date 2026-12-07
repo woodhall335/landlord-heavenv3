@@ -19,7 +19,7 @@ describe('Section 8 search ownership and sales paths', () => {
     expect(form3.title).toContain('Create a Section 8 Eviction Notice (Form 3A)');
     expect(form3.description).toContain('Preview before paying £39.99');
     expect(form3.primaryCta.href).toContain('/wizard/flow?');
-    expect(PRODUCT_OWNER_METADATA.noticeOnly.title).toContain('Notice & Service File');
+    expect(PRODUCT_OWNER_METADATA.noticeOnly.title).toContain('Section 8 Notice Generator England');
     expect(PRODUCT_OWNER_METADATA.noticeOnly.title).not.toContain('Form 3A Notice');
   });
 

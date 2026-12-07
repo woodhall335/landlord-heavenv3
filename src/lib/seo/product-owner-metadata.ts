@@ -3,9 +3,9 @@ import { SEO_PRICES } from '@/lib/pricing/products';
 export const PRODUCT_OWNER_METADATA = {
   noticeOnly: {
     path: '/products/notice-only',
-    title: `Section 8 Notice & Service File | Guided Pack | ${SEO_PRICES.evictionNotice.display}`,
+    title: `Section 8 Notice Generator England | ${SEO_PRICES.evictionNotice.display}`,
     description:
-      'Prepare an England notice-stage pack with Form 3A, ground and date checks, N215 service record, arrears schedule where relevant, and preview before payment.',
+      'Create a Section 8 notice for England with guided questions, Form 3A and service paperwork. Include arrears details where relevant. Preview before payment.',
   },
   completePack: {
     path: '/products/complete-pack',
@@ -15,9 +15,9 @@ export const PRODUCT_OWNER_METADATA = {
   },
   moneyClaim: {
     path: '/products/money-claim',
-    title: `Recover Unpaid Rent Money Claim Pack | MCOL & N1 | ${SEO_PRICES.moneyClaim.display}`,
+    title: `Landlord Rent Arrears Money Claim Pack | ${SEO_PRICES.moneyClaim.display}`,
     description:
-      'Recover unpaid rent, property damage, or tenant debt with a landlord money claim pack: letter before claim, particulars, debt schedule, and MCOL/N1 guidance.',
+      'Prepare a landlord money claim for rent arrears or tenant debt, with a letter before claim, debt schedule and MCOL/N1 guidance. Preview before payment.',
   },
   section13Standard: {
     path: '/products/section-13-standard',

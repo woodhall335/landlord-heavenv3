@@ -13,7 +13,7 @@ import { RelatedLinks } from '@/components/seo/RelatedLinks';
 import { productLinks, blogLinks, toolLinks, landingPageLinks } from '@/lib/seo/internal-links';
 import { ToolFunnelTracker } from '@/components/tools/ToolFunnelTracker';
 import { StructuredData, softwareApplicationSchema } from '@/lib/seo/structured-data';
-import { ContextualOffer } from '@/components/conversion/ContextualOffer';
+import { RentArrearsNextSteps } from '@/components/marketing/RentArrearsNextSteps';
 import { trackToolComplete } from '@/lib/journey/events';
 import { setJourneyState, type StageEstimate } from '@/lib/journey/state';
 import { bucketArrears, bucketMonthsInArrears } from '@/lib/journey/stage';
@@ -369,7 +369,7 @@ export default function RentArrearsCalculator() {
         showTrustPositioningBar
         showUsageCounter
         primaryCta={{ label: 'Calculate my rent arrears', href: '#calculator' }}
-        secondaryCta={{ label: 'Prepare my money claim', href: '/products/money-claim' }}
+        secondaryCta={{ label: 'Choose my next step', href: '#arrears-next-steps' }}
       >
         <p className="mt-4 text-sm text-white/90">
           Instant calculation • Clear arrears summary • Built to help landlords prepare the next move
@@ -573,13 +573,7 @@ export default function RentArrearsCalculator() {
               </div>
             </div>
 
-            {totals.totalOutstanding > 0 ? (
-              <ContextualOffer
-                sourceRoute="/tools/rent-arrears-calculator"
-                placement="tool_result"
-                className="mt-8 overflow-hidden rounded-2xl"
-              />
-            ) : null}
+            <RentArrearsNextSteps sourcePath="/tools/rent-arrears-calculator" />
           </div>
         </Card>
 

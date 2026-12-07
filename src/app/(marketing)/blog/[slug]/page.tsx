@@ -1,3 +1,4 @@
+import { RentArrearsNextSteps } from '@/components/marketing/RentArrearsNextSteps';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -902,7 +903,7 @@ export default async function BlogSlugPage({ params }: BlogPageProps) {
                 </Reveal>
               )}
 
-              {!isBespokeRegistrationGuide && (
+              {!isBespokeRegistrationGuide && !['england-section-8-ground-10-11', 'how-to-write-letter-before-action-unpaid-rent'].includes(slug) && (
                 <Reveal as="section" className="mt-8 rounded-2xl border border-[#e9dcff] bg-[#fbf8ff] p-5 shadow-[0_14px_34px_rgba(105,46,212,0.08)] md:p-6" aria-label="Use this guide when">
                   <p className="text-xs font-semibold uppercase tracking-wide text-[#692ed4]">Use this guide when</p>
                   <h2 className="mt-2 text-xl font-bold text-gray-900">You need a practical landlord answer, not just a definition</h2>
@@ -913,6 +914,8 @@ export default async function BlogSlugPage({ params }: BlogPageProps) {
                   </p>
                 </Reveal>
               )}
+
+              {['england-section-8-ground-10-11', 'how-to-write-letter-before-action-unpaid-rent'].includes(slug) ? <RentArrearsNextSteps sourcePath={`/blog/${slug}`} mode={slug === 'england-section-8-ground-10-11' ? 'notice' : 'money'} /> : null}
 
               {isTop30UpgradedPost(post.slug) && (
                 <Reveal as="section" className="mt-8 rounded-2xl border border-[#e9dcff] bg-[#f8f1ff] p-5 shadow-[0_14px_34px_rgba(105,46,212,0.08)] md:p-6" aria-label="Recommended next routes">

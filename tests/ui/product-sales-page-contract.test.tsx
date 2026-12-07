@@ -151,7 +151,7 @@ const pageContracts: PageContract[] = [
   {
     name: 'notice only',
     load: () => import('@/app/products/notice-only/page'),
-    h1: /Notice Only: your guided Section 8 notice and service file/i,
+    h1: /Create your Section 8 notice for England/i,
     sectionTitles: [
       'Why a blank notice is risky',
       'How this puts you in a stronger position',
@@ -200,7 +200,7 @@ const pageContracts: PageContract[] = [
   {
     name: 'money claim',
     load: () => import('@/app/products/money-claim/page'),
-    h1: /Recover unpaid rent with a landlord money claim pack/i,
+    h1: /Prepare a landlord money claim for unpaid rent/i,
     sectionTitles: [
       'Why a landlord money claim needs more than one form',
       'How this pack helps',

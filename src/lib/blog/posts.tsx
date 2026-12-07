@@ -5047,8 +5047,6 @@ const allBlogPosts: BlogPost[] = [
           guarantee possession—the court must also decide it&apos;s <em>reasonable</em> to evict. However,
           they&apos;re invaluable when Ground 8 conditions aren&apos;t met or as a backup strategy.
         </p>
-        {section8GroundNextSteps}
-        {section8TemplateCta}
 
         <div className="bg-blue-50 border-l-4 border-blue-500 p-6 my-8 rounded-r-lg">
           <p className="font-semibold text-blue-800 text-lg mb-2">Strategic Importance</p>
@@ -37425,15 +37423,7 @@ const allBlogPosts: BlogPost[] = [
           penalise you on costs even if you win.
         </p>
 
-        <div className="bg-amber-50 border-l-4 border-amber-500 p-4 my-6 rounded-r-lg">
-          <p className="text-amber-900 text-sm">
-            <strong>Need landlord documents that are ready to use?</strong> Our{' '}
-            <Link href="/products/money-claim" className="text-primary font-semibold hover:underline">
-              Money Claim Pack
-            </Link>{' '}
-            generates a compliant Letter Before Action tailored to your specific claim.
-          </p>
-        </div>
+
 
         <h2 id="what-is-lba" className="scroll-mt-24">What is a Letter Before Action?</h2>
 

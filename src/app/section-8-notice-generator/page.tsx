@@ -20,9 +20,9 @@ const canonical = getCanonicalUrl(path);
 export { UNIVERSAL_HERO_VIEWPORT as viewport } from '@/lib/seo/hero-theme';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Section 8 Notice Generator | England Form 3A Tool',
+  title: 'How to Use a Section 8 Notice Generator | England Guide',
   description:
-    'Use the Section 8 notice generator for England landlords. Prepare Form 3A, grounds, dates, service record, N215, and evidence prompts before you serve.',
+    'Learn how a guided Section 8 notice generator works, what information to gather, and when to choose notice preparation or the complete possession pack.',
   path,
   type: 'article',
   keywords: [
@@ -153,8 +153,8 @@ export default function Section8NoticeGeneratorPage() {
       />
 
       <UniversalHero
-        title="Section 8 notice generator for England landlords"
-        subtitle="Prepare the current Form 3A Section 8 notice route with the grounds, dates, service record, and evidence prompts kept together before you serve."
+        title="How to use a Section 8 notice generator"
+        subtitle="Understand the preparation steps, the tenancy details to gather, and the difference between a notice file and a court pack before you start."
         showReviewPill
         showTrustPositioningBar
         hideMedia
