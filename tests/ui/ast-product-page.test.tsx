@@ -114,14 +114,14 @@ describe('/products/ast page', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Create the right England tenancy agreement for the let/i,
+        name: /Create your England tenancy agreement online/i,
       })
     ).toBeInTheDocument();
 
     const orderedHeadings = [
       screen.getByRole('heading', {
         level: 2,
-        name: "Choose the Renters' Rights Act compliant agreement that fits the let",
+        name: "Which tenancy agreement do you need?",
       }),
       screen.getByRole('heading', { level: 2, name: 'Why you need the right agreement first' }),
       screen.getByRole('heading', { level: 2, name: 'How this helps' }),
@@ -131,6 +131,11 @@ describe('/products/ast page', () => {
     ];
 
     expectHeadingOrder(orderedHeadings);
+    const chooser = document.querySelector('[data-tenancy-chooser]')!;
+    const animation = document.querySelector('[data-product-reveal]')!;
+    expect(chooser).toBeTruthy();
+    expect(chooser.compareDocumentPosition(animation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelectorAll('#tenancy-product-options')).toHaveLength(1);
     expect(
       screen.queryByRole('heading', { level: 2, name: 'Choose the agreement before you start' })
     ).not.toBeInTheDocument();

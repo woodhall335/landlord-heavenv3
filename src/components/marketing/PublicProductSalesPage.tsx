@@ -387,12 +387,14 @@ function EarlyProofBand({ proof }: { proof: ProductSalesEarlyProofBand }) {
 function RouteCard({
   card,
   tracking,
+  compact = false,
 }: {
   card: ProductSalesRouteCard;
+  compact?: boolean;
   tracking?: { pagePath: string; pageType: string; productId: string };
 }) {
   return (
-    <article className="flex h-full flex-col rounded-lg border border-[#E8E1F8] bg-white shadow-sm">
+    <article id={compact ? `tenancy-option-${card.href.split('/').filter(Boolean).at(-1)}` : undefined} className="scroll-mt-32 flex h-full flex-col rounded-lg border border-[#E8E1F8] bg-white shadow-sm">
       <SmartImage src={card.imageSrc} alt={card.imageAlt} className="aspect-[16/10] rounded-b-none" />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-4">
@@ -404,6 +406,7 @@ function RouteCard({
           ) : null}
         </div>
         <p className="mt-3 text-sm leading-6 text-[#4B5565]">{card.whatItIs}</p>
+        {!compact ? (
         <dl className="mt-4 space-y-3 text-sm leading-6 text-[#4B5565]">
           <div>
             <dt className="font-semibold text-[#17142B]">Problem it solves</dt>
@@ -418,6 +421,7 @@ function RouteCard({
             <dd>{card.landlordOutcome}</dd>
           </div>
         </dl>
+        ) : <p className="mt-3 text-sm leading-6 text-[#4B5565]">{card.problemItSolves}</p>}
         <CommercialSeoTrackedCta
           href={card.href}
           label={card.ctaLabel}
@@ -448,7 +452,7 @@ function ComparisonBlock({
       <SectionHeader title={block.title || 'Compare the options'} intro={block.intro} />
       <div className={`mt-10 grid gap-5 md:grid-cols-2 ${block.routeGridClassName || ''}`}>
         {block.routeCards.map((card) => (
-          <RouteCard key={card.name} card={card} tracking={tracking} />
+          <RouteCard key={card.name} card={card} tracking={tracking} compact={tracking?.pagePath === '/products/ast'} />
         ))}
       </div>
     </SectionShell>
@@ -517,11 +521,14 @@ function BreakdownList({
         </div>
       ) : null}
       {whatYouGet.routeCards && whatYouGet.routeCards.length > 0 ? (
-        <div className={`mt-10 grid gap-5 md:grid-cols-2 ${whatYouGet.routeGridClassName || ''}`}>
+        <>
+        {tracking?.pagePath === '/products/ast' ? <nav aria-label="Jump to an agreement" className="mt-6 flex flex-wrap gap-2">{whatYouGet.routeCards.map(card => <Link key={card.href} href={`#tenancy-option-${card.href.split('/').filter(Boolean).at(-1)}`} className="rounded-full border border-[#ded2f3] bg-[#faf7ff] px-4 py-2 text-sm font-semibold text-[#6332a0] transition hover:border-[#9b74db] hover:bg-[#f1e9ff]">{card.name}</Link>)}</nav> : null}
+        <div className={`${tracking?.pagePath === '/products/ast' ? 'mt-6' : 'mt-10'} grid gap-5 md:grid-cols-2 ${whatYouGet.routeGridClassName || ''}`}>
           {whatYouGet.routeCards.map((card) => (
-            <RouteCard key={card.name} card={card} tracking={tracking} />
+            <RouteCard key={card.name} card={card} tracking={tracking} compact={tracking?.pagePath === '/products/ast'} />
           ))}
         </div>
+        </>
       ) : null}
       {whatYouGet.conditionalItems && whatYouGet.conditionalItems.length > 0 ? (
         <div className="mt-12">
@@ -975,6 +982,8 @@ export function PublicProductSalesPage({ content }: { content: ProductSalesPageC
         </SectionShell>
       ) : null}
 
+      {revealStory?.key === 'ast' ? <div id="tenancy-product-options" className="scroll-mt-32" data-tenancy-chooser><BreakdownList whatYouGet={content.whatYouGet} tracking={tracking} /></div> : null}
+
       {revealStory ? (
         <>
           <ProductScrollReveal story={revealStory} />
@@ -987,7 +996,7 @@ export function PublicProductSalesPage({ content }: { content: ProductSalesPageC
           tracking={tracking ? { ...tracking, position: 'selector' } : undefined}
         />
       ) : null}
-      <div id={revealStory?.key === 'ast' ? 'tenancy-product-options' : undefined} className="scroll-mt-32"><BreakdownList whatYouGet={content.whatYouGet} tracking={tracking} /></div>
+      {revealStory?.key !== 'ast' ? <BreakdownList whatYouGet={content.whatYouGet} tracking={tracking} /> : null}
       {content.postHeroContent ? (
         <SectionShell className="bg-white">{content.postHeroContent}</SectionShell>
       ) : null}

@@ -11,8 +11,8 @@ describe('tenancy product pages', () => {
     const source = readSource('src/app/products/ast/page.tsx');
 
     expect(source).toContain('Choose by how the property is let');
-    expect(source).toContain('Compare the five England agreement options.');
-    expect(source).toContain("Choose the Renters' Rights Act compliant agreement that fits the let");
+    expect(source).toContain('For a straightforward whole-property let, start with Standard.');
+    expect(source).toContain("Which tenancy agreement do you need?");
     expect(source).toContain('England tenancy agreement FAQs');
     expect(source).toContain('I searched for an AST or periodic tenancy agreement. Where should I start?');
     expect(source).not.toContain('objectionBlock:');

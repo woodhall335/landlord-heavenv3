@@ -186,12 +186,12 @@ export default function StandardTenancyAgreementPage() {
       />
       <EnglandTenancyPage
         pagePath="/standard-tenancy-agreement"
-        title="Create a Standard Tenancy Agreement — £14.99"
+        title="Create a Standard Tenancy Agreement Online — £14.99"
         subtitle="Choose the rental property’s location, answer the guided questions and review the completed agreement before payment. England, Wales, Scotland and Northern Ireland each use a different tenancy framework."
-        primaryCtaLabel="Choose jurisdiction — £14.99"
+        primaryCtaLabel="Choose property location — £14.99"
         primaryCtaHref="#choose-jurisdiction"
         secondaryCtaLabel="Compare England agreements"
-        secondaryCtaHref="/tenancy-agreements/england"
+        secondaryCtaHref="/products/ast"
         heroPreTitleLabel="Standard tenancy agreements"
         heroBadge="England, Wales, Scotland and Northern Ireland"
         heroTrustText="Current tenancy-agreement routes for England, Wales, Scotland and Northern Ireland."
@@ -210,7 +210,7 @@ export default function StandardTenancyAgreementPage() {
         showFitGuidance={false}
         showCoverageSummary={false}
         showVisualCtaPrimaryArrow={false}
-        legacyNotice="Searching for an AST replacement, basic tenancy agreement or standard tenancy agreement for England? For a new straightforward whole-property let, this is the assured periodic route. It is not the right route for Wales, Scotland, Northern Ireland, a resident landlord, a shared house or a specialist student let."
+        legacyNotice="Searching for a basic tenancy agreement template or an AST replacement? Choose the property location above first. The England Standard pack below is for a straightforward whole-property let; Wales, Scotland and Northern Ireland use their own routes. For an England student household, shared house or lodger, compare the specialist agreements."
         introTitle="England Standard Tenancy Agreement: clear, current paperwork for a straightforward let"
         introBody={[
           'Use this route when you are letting an ordinary whole property in England and want the agreement built around the landlord, occupiers, rent, deposit, guarantor and management details that actually apply to the let. It is a guided setup pack, not a static form to adapt alone.',

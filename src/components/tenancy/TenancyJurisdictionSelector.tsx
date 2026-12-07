@@ -85,7 +85,7 @@ export function TenancyJurisdictionSelector() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#6D28D9]">
-            Property jurisdiction
+            Property location
           </p>
           <h2
             id="choose-jurisdiction-heading"
@@ -94,8 +94,8 @@ export function TenancyJurisdictionSelector() {
             Where is the rental property?
           </h2>
           <p className="mt-4 text-base leading-8 text-[#56506A] md:text-lg">
-            Select the property location to start the released standard agreement for that
-            jurisdiction. Wales has separate fixed-term and periodic choices.
+            Choose where the property is, then start the guided agreement for that nation.
+            Each option shows its price before you begin. Wales has separate fixed-term and periodic choices.
           </p>
         </div>
 
@@ -178,8 +178,8 @@ export function TenancyJurisdictionSelector() {
         </div>
 
         <p className="mt-6 text-sm leading-6 text-[#655D75]">
-          The selector offers standard products only. Specialist England agreements remain
-          available from the England tenancy-agreement comparison pages.
+          These are Standard agreements. For an England student household, shared house or lodger,{' '}
+          <Link href="/products/ast" className="font-semibold text-[#6D28D9] hover:underline">compare the specialist tenancy agreements</Link>.
         </p>
       </div>
     </section>

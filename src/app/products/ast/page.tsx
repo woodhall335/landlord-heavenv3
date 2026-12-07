@@ -19,9 +19,9 @@ const canonicalUrl = getCanonicalUrl(descriptor.landingHref);
 const tenancyProducts = getPublicTenancyProducts();
 
 export const metadata: Metadata = {
-  title: 'England Tenancy Agreements | Compare 5 Landlord Options',
+  title: 'Tenancy Agreement Templates for England | Compare Packs',
   description:
-    'Compare Standard, Premium, Student, HMO/shared-house and Lodger agreements for England. Choose the right agreement, preview the documents and create online.',
+    'Create an England tenancy agreement online. Compare Standard, Premium, Student, HMO and Lodger packs, see prices and preview your documents before payment.',
   keywords: [
     'England tenancy agreement',
     'landlord tenancy agreement england',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     canonical: canonicalUrl,
   },
   openGraph: {
-    title: 'England Tenancy Agreements | Compare 5 Landlord Options',
+    title: 'Tenancy Agreement Templates for England | Compare Packs',
     description:
       'Compare five England landlord agreements, choose the one that fits the occupiers and preview the documents before payment.',
     url: canonicalUrl,
@@ -58,9 +58,9 @@ const routeCards: ProductSalesRouteCard[] = [
       tenancyProducts.find((product) => product.key === 'england_standard_tenancy_agreement')
         ?.priceLabel,
     whatItIs:
-      "The current England assured periodic tenancy agreement for a straightforward whole-property let, with Renters' Rights Act compliant setup records, key clauses, and practical landlord wording.",
+      'For a straightforward whole-property residential let in England, with a guided agreement and practical setup records.',
     problemItSolves:
-      "Gives landlords a clean starting point when the let is ordinary and does not need student, shared-house, or resident-landlord wording.",
+      'Choose Standard when you want the core agreement and setup paperwork without specialist household wording.',
     riskIfWrong:
       'If you choose a specialist option by mistake, the paperwork can become more complicated than it needs to be. If you use older wording, the core terms may be too light.',
     landlordOutcome:
@@ -76,7 +76,7 @@ const routeCards: ProductSalesRouteCard[] = [
       tenancyProducts.find((product) => product.key === 'england_premium_tenancy_agreement')
         ?.priceLabel,
     whatItIs:
-      "The fuller current England assured periodic tenancy agreement for ordinary residential lets that need stronger management wording under the Renters' Rights Act framework.",
+      'For an ordinary whole-property let where you want more detailed management and handover wording.',
     problemItSolves:
       'Helps when the landlord wants more detail around access, reporting, inspections, keys, repairs, and hand-back.',
     riskIfWrong:
@@ -148,7 +148,7 @@ const faqs: FAQItem[] = [
   {
     question: 'Why are there separate Standard, Premium, Student, HMO, and Lodger products?',
     answer:
-      'Because each option solves a different tenancy risk. The public pages now match the setup more honestly instead of pretending one agreement suits every kind of let.',
+      'The occupiers and living arrangements affect which paperwork fits. Standard and Premium suit ordinary whole-property lets; Student, HMO / Shared House and Lodger address those specific arrangements.',
   },
   {
     question: 'I searched for an AST or periodic tenancy agreement. Where should I start?',
@@ -189,18 +189,18 @@ export default function EnglandTenancyHubPage() {
       ...astHeroConfig,
       trustText:
         "Renters' Rights Act compliant | Assured periodic tenancy agreements | England landlords",
-      title: 'Create the right England',
-      highlightTitle: 'tenancy agreement for the let',
+      title: 'Create your England',
+      highlightTitle: 'tenancy agreement online',
       subtitle:
-        "Choose the current England agreement for an ordinary let, fuller management terms, student house, HMO / shared house, or lodger.",
+        "Compare five agreement packs with clear prices. Choose the way you let, answer guided questions and preview your documents before payment.",
       showTrustPositioningBar: true,
       primaryCta: {
-        label: 'Choose Standard agreement',
-        href: '/standard-tenancy-agreement',
+        label: 'Compare all five agreements',
+        href: '#tenancy-product-options',
       },
       secondaryCta: {
-        label: 'Choose Premium agreement',
-        href: '/premium-tenancy-agreement',
+        label: 'Start a standard England agreement',
+        href: `${getPublicProductDescriptor('england_standard_tenancy_agreement')!.wizardHref}&jurisdiction=england`,
       },
     },
     showProductDecisionDetails: false,
@@ -251,24 +251,13 @@ export default function EnglandTenancyHubPage() {
            </Link>
            .
          </p>
-         <p className="mt-5 max-w-4xl text-sm leading-7 text-[#4B5565]">
-          If you run a letting agency or property business with staff, keep tenancy paperwork
-          separate from employment documents. For the staffing side of the operation, HRHeaven
-          has{' '}
-          <a
-            href="https://hrheaven.co.uk/industry/real-estate"
-            className="font-semibold text-[#6D28D9] underline-offset-4 hover:underline"
-          >
-            HR documents for property businesses
-          </a>
-          .
-        </p>
+
       </div>
     ),
     whatYouGet: {
-      title: "Choose the Renters' Rights Act compliant agreement that fits the let",
+      title: 'Which tenancy agreement do you need?',
       intro:
-        'Compare the five England agreement options. Standard is the usual assured periodic tenancy agreement for ordinary lets, Premium adds fuller management wording, and the specialist options cover student, shared-house, and lodger setups.',
+        'For a straightforward whole-property let, start with Standard. Choose Premium for more management detail, or a specialist agreement for student households, shared houses or a lodger in your own home.',
       routeCards,
     },
     midPageCta: {

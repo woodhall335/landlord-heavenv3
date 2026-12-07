@@ -33,31 +33,31 @@ export const PRODUCT_OWNER_METADATA = {
   },
   standardTenancy: {
     path: '/standard-tenancy-agreement',
-    title: 'Standard Tenancy Agreements by Jurisdiction | £14.99',
+    title: 'Standard Tenancy Agreement Template | Create Online | £14.99',
     description:
-      'Choose England, Wales, Scotland or Northern Ireland, then create its Standard agreement with jurisdiction-specific questions and preview before payment.',
+      'Create a standard tenancy agreement online for England, Wales, Scotland or Northern Ireland. Choose the property location and preview documents before payment.',
   },
   premiumTenancy: {
     path: '/premium-tenancy-agreement',
-    title: 'Premium Tenancy Agreement Pack | Stronger Wording | £24.99',
+    title: 'Premium Tenancy Agreement Template | England | £24.99',
     description:
       'Create a premium England periodic tenancy agreement pack with stronger wording for access, repairs, keys, handover, and management control.',
   },
   studentTenancy: {
     path: '/student-tenancy-agreement',
-    title: 'Student Tenancy Agreement Pack | Guarantor Forms | £24.99',
+    title: 'Student Tenancy Agreement Template | England Pack | £24.99',
     description:
       'Create an England student tenancy agreement pack with guarantor wording, sharer rules, replacement controls, and end-of-term handover records.',
   },
   hmoTenancy: {
     path: '/hmo-shared-house-tenancy-agreement',
-    title: 'HMO Tenancy Agreement Pack | Shared House Rules | £34.99',
+    title: 'HMO Tenancy Agreement Template | Shared House Pack | £34.99',
     description:
       'Create an England HMO or shared-house tenancy agreement pack with house rules, communal-area wording, and shared occupation records.',
   },
   lodgerAgreement: {
     path: '/lodger-agreement',
-    title: 'Lodger Agreement Pack | Resident Landlord | £14.99',
+    title: 'Lodger Agreement Template | Resident Landlords | £14.99',
     description:
       'Create a lodger agreement for resident landlords with room-let terms, shared-home rules, notice wording, and move-in records.',
   },
