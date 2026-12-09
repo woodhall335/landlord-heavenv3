@@ -646,7 +646,6 @@ export default function EvictionNoticePaidLandingPage() {
                 >Start my notice — preview first<ArrowRight className="ml-2 h-5 w-5" aria-hidden /></CommercialSeoTrackedCta>
               </div>
             </div>
-            <p className="relative mt-6 border-t border-white/15 pt-5 text-sm leading-6 text-white/65">Important: this is procedural document preparation, not legal advice. Take legal advice before serving where the facts are disputed, the tenancy is unusual or you expect a defence.</p>
           </div>
         </section>
       </div>

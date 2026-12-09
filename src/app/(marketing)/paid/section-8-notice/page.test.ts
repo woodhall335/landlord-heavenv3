@@ -64,6 +64,5 @@ describe('paid Section 8 landing page', () => {
     expect(pageSource).not.toContain('100% legally compliant');
     expect(pageSource).not.toContain('the court throws your case out');
     expect(pageSource).not.toContain('No proof = no case');
-    expect(pageSource).toContain('procedural document preparation, not legal advice');
   });
 });
