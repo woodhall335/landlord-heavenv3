@@ -17,6 +17,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from './Button';
+import { getWizardFixTargetForIssue } from '@/lib/wizard/notice-only-issue-routing';
 
 export interface ValidationIssue {
   code: string;
@@ -85,7 +86,7 @@ export function ValidationErrors({
    * Build a properly scoped URL that preserves case context.
    * This ensures "Go to question" doesn't drop the case and start a new flow.
    */
-  const buildWizardUrl = (questionId?: string) => {
+  const buildWizardUrl = (issue?: ValidationIssue) => {
     const params = new URLSearchParams();
 
     // Required params for wizard/flow
@@ -97,22 +98,31 @@ export function ValidationErrors({
     params.set('case_id', caseId);
     params.set('mode', 'edit');
 
-    // Jump to specific question if provided
-    if (questionId) {
-      params.set('jump_to', questionId);
+    // The eviction wizards are section based. They navigate with step + field,
+    // while the legacy structured wizard navigates with jump_to.
+    const fixTarget = caseType === 'eviction'
+      ? getWizardFixTargetForIssue(issue, { product, jurisdiction })
+      : null;
+    if (fixTarget) {
+      params.set('step', fixTarget.step);
+      if (fixTarget.field) params.set('field', fixTarget.field);
+    } else if (issue?.affected_question_id) {
+      params.set('jump_to', issue.affected_question_id);
     }
 
     return `/wizard/flow?${params.toString()}`;
   };
 
-  const handleGoToQuestion = (questionId: string) => {
+  const handleGoToQuestion = (issue: ValidationIssue) => {
     // Navigate to wizard flow with the specific question, preserving case context
-    router.push(buildWizardUrl(questionId));
+    router.push(buildWizardUrl(issue));
   };
 
   const handleEditAnswers = () => {
     // Navigate to wizard for editing, preserving case context
-    router.push(buildWizardUrl());
+    // Take the user straight to the first blocker rather than the beginning of
+    // the wizard. Each issue's own button uses the same routing path.
+    router.push(buildWizardUrl(blocking_issues[0]));
   };
 
   /**
@@ -261,7 +271,7 @@ export function ValidationErrors({
 
                         {issue.affected_question_id && (
                           <Button
-                            onClick={() => handleGoToQuestion(issue.affected_question_id!)}
+                            onClick={() => handleGoToQuestion(issue)}
                             variant="primary"
                             size="small"
                           >
@@ -412,7 +422,7 @@ export function ValidationErrors({
 
                     {warning.affected_question_id && (
                       <Button
-                        onClick={() => handleGoToQuestion(warning.affected_question_id!)}
+                        onClick={() => handleGoToQuestion(warning)}
                         variant="secondary"
                         size="small"
                       >

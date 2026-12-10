@@ -1,0 +1,8 @@
+Built-in image generation and interactive mockup concept. Working name Tenant Portal; fictional data only.
+
+Homepage uses four different photographic assets: British terrace hero, kitchen correspondence, rented living room, and evidence file. Each chapter has its own full-width photographic-to-workspace reveal. No cartoons.
+Connected screens: eviction, rent increases, repairs, deposits, pricing, four-step sample assessment, case overview, source documents, timeline, guided questions, sample preparation pack, demonstration chat and free-help/privacy information.
+Proposed prices: £49.99 current-stage pack; £99.99 continuing possession-case preparation. All content is illustrative. No live uploads, legal analysis, payments, accounts, court filing or live AI.
+Photo prompt set: documentary British terrace exterior; opened envelope and letters on ordinary kitchen table; lived-in English rented flat viewed from shadowed hallway; natural hands organising A4 records and photographs beside binder. Natural light and photographic texture, no text, logos or legal stock symbols.
+
+Editorial revision: Your side, on record. Arrival-envelope hero replaces street hero; ink, paper and rust palette; typographic issue index; mirrored rent scene; layered evidence file.

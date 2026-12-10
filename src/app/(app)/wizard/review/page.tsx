@@ -655,12 +655,19 @@ function ReviewPageInner() {
   };
 
   const handleEdit = () => {
+    if (!isMoneyClaimFlow && evictionBlockingIssues.length > 0) {
+      const target = getWizardFixTargetForIssue(evictionBlockingIssues[0], { product, jurisdiction });
+      if (target) {
+        openWizardEdit(target.step, target.field);
+        return;
+      }
+    }
     openWizardEdit();
   };
 
   const handleFixIssues = () => {
     if (!isMoneyClaimFlow) {
-      const target = getWizardFixTargetForIssue(evictionBlockingIssues[0]);
+      const target = getWizardFixTargetForIssue(evictionBlockingIssues[0], { product, jurisdiction });
       if (target) {
         openWizardEdit(target.step, target.field);
         return;
@@ -671,7 +678,7 @@ function ReviewPageInner() {
   };
 
   const handleFixIssue = (issue: any) => {
-    const target = getWizardFixTargetForIssue(issue);
+    const target = getWizardFixTargetForIssue(issue, { product, jurisdiction });
     if (target) {
       openWizardEdit(target.step, target.field);
       return;

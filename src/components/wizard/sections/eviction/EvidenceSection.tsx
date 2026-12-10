@@ -113,6 +113,7 @@ const RESPONSIVENESS_OPTIONS = [
 ];
 
 interface BooleanQuestionProps {
+  fieldId?: string;
   label: string;
   help: string;
   value: boolean | undefined | null;
@@ -122,6 +123,7 @@ interface BooleanQuestionProps {
 }
 
 const BooleanQuestion: React.FC<BooleanQuestionProps> = ({
+  fieldId,
   label,
   help,
   value,
@@ -129,7 +131,11 @@ const BooleanQuestion: React.FC<BooleanQuestionProps> = ({
   yesLabel = 'Yes',
   noLabel = 'No',
 }) => (
-  <div className="space-y-2 rounded-2xl border border-[#ece4ff] bg-[#faf7ff] px-4 py-4">
+  <div
+    id={fieldId}
+    data-field-id={fieldId}
+    className="scroll-mt-28 space-y-2 rounded-2xl border border-[#ece4ff] bg-[#faf7ff] px-4 py-4"
+  >
     <p className="text-sm font-semibold text-[#27134a]">{label}</p>
     <p className="text-sm leading-6 text-[#62597c]">{help}</p>
     <div className="flex flex-wrap gap-4 pt-1">
@@ -607,6 +613,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
       >
         <div className="mt-4 grid gap-3">
           <BooleanQuestion
+            fieldId="epc_served"
             label="Was an EPC given for the tenancy?"
             help="Record whether the landlord can confirm an Energy Performance Certificate was provided for the let."
             value={epcProvided}
@@ -614,6 +621,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
           />
 
           <BooleanQuestion
+            fieldId="how_to_rent_served"
             label="Was the How to Rent guide given?"
             help="Record whether the tenant received the How to Rent guide. This is especially important context if the wider compliance history may be questioned later."
             value={howToRentProvided}
@@ -621,6 +629,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
           />
 
           <BooleanQuestion
+            fieldId="has_gas_appliances"
             label="Does the property have gas appliances that trigger gas safety requirements?"
             help="Answer this first so the pack knows whether a gas-safety confirmation is relevant to the file."
             value={hasGasAppliances}
@@ -637,6 +646,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
 
           {hasGasAppliances === true && (
             <BooleanQuestion
+              fieldId="gas_safety_cert_served"
               label="Was a valid gas safety certificate provided?"
               help="Record whether the landlord can confirm a valid gas safety certificate was given where the property has gas appliances."
               value={gasSafetyProvided}
@@ -889,6 +899,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
       >
         <div className="mt-4 grid gap-3">
           <BooleanQuestion
+            fieldId="deposit_taken"
             label="Did this tenancy involve a deposit?"
             help="We use this to decide whether deposit-protection compliance needs to be checked for the selected grounds."
             value={facts.deposit_taken}
@@ -898,24 +909,28 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
           {depositTaken && (
             <>
               <BooleanQuestion
+                fieldId="deposit_protected"
                 label="Is the deposit protected in an approved scheme?"
                 help="If the deposit issue has not been cured, some Form 3A grounds should not be treated as ready for possession proceedings."
                 value={facts.deposit_protected}
                 onChange={(value) => onUpdate({ deposit_protected: value })}
               />
               <BooleanQuestion
+                fieldId="deposit_protected_within_30_days"
                 label="Was the deposit protected within 30 days of receipt?"
                 help="This helps the pack flag whether late protection still needs to be cured before you rely on the selected grounds."
                 value={facts.deposit_protected_within_30_days}
                 onChange={(value) => onUpdate({ deposit_protected_within_30_days: value })}
               />
               <BooleanQuestion
+                fieldId="prescribed_info_served"
                 label="Was the prescribed information served?"
                 help="Confirm whether the tenant received the required deposit prescribed information."
                 value={facts.prescribed_info_served}
                 onChange={(value) => onUpdate({ prescribed_info_served: value })}
               />
               <BooleanQuestion
+                fieldId="deposit_returned"
                 label="Has the deposit already been returned or otherwise fully resolved?"
                 help="Use this if the deposit issue has already been cured outside the tenancy so the pack can explain that position clearly."
                 value={facts.deposit_returned}
@@ -925,6 +940,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
           )}
 
           <BooleanQuestion
+            fieldId="section_16e_duties_checked"
             label="Have you checked the section 16E landlord duties before serving or filing?"
             help="This confirms you have reviewed the current England landlord-duty checks that must be satisfied before the possession route is relied on."
             value={facts.section_16e_duties_checked}
@@ -934,6 +950,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
           />
 
           <BooleanQuestion
+            fieldId="breathing_space_checked"
             label="Have you checked whether the tenant is in a Debt Respite Scheme breathing space?"
             help="You should not treat the pack as ready until this check has been done."
             value={facts.breathing_space_checked}
@@ -950,6 +967,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
 
           {facts.breathing_space_checked === true && (
             <BooleanQuestion
+              fieldId="tenant_in_breathing_space"
               label="Is the tenant currently in an active breathing space?"
               help="If the answer is yes, the possession route should be paused until that restriction has been dealt with."
               value={facts.tenant_in_breathing_space}
@@ -960,6 +978,7 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({
           )}
 
           <BooleanQuestion
+            fieldId="evidence_bundle_ready"
             label="Are the supporting records ready to support the selected grounds?"
             help="This should be yes only if the records you would need outside the generated pack are identified and available."
             value={facts.evidence_bundle_ready}

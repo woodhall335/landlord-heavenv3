@@ -1,0 +1,17 @@
+TENANT PORTAL — visual concepts only. Built-in image generation used. Working name and logo, not a final brand. Illustrative form preview is not an official form or a usable legal document.
+
+Shared prompt direction: premium light tenant preparation website; warm ivory, deep teal, sage and amber; editorial headings and readable sans-serif UI; clear hierarchy; no fake reviews, outcome guarantees or human legal review claims; disclose automated preparation.
+
+01-homepage.png
+Homepage: free assessment entry, natural tenant photography, four issue routes, £49.99 preparation price.
+
+02-assessment-results.png
+Assessment results: confirmed notice details, disputed payment requiring confirmation, evidence sources and optional £49.99 response pack.
+
+03-case-dashboard.png
+Evolving case dashboard: stage tracker, new correspondence changes, next action, timeline, checklist, affected documents and contextual questions.
+
+04-document-workspace.png
+Pack workspace: document navigation, illustrative form preview, confirmation checklist, source links, downloads and version comparison.
+
+Homepage refinement: preserve composition and change eviction-card copy to “Understand your Section 8 notice and prepare your response.”

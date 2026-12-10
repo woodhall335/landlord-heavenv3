@@ -1,0 +1,47 @@
+#tenant-complete .console-collapse{display:none}
+#tenant-complete .phone-journey.is-expanded .phone-device{left:5%;top:40px;width:90%;height:730px;padding:0;border-radius:17px;background:#fff;box-shadow:0 20px 70px #20354e20,0 0 0 1px #d1dae5;z-index:12}
+#tenant-complete .phone-journey.is-expanded .phone-screen{border-radius:17px;isolation:isolate}
+#tenant-complete .phone-journey.is-expanded .phone-island,#tenant-complete .phone-journey.is-expanded .phone-status{display:none}
+#tenant-complete .phone-journey.is-expanded .phone-chat-ui{inset:0;overflow:hidden;border-radius:17px}
+#tenant-complete .phone-journey.is-expanded .phone-intro-copy,#tenant-complete .phone-journey.is-expanded .phone-side-copy,#tenant-complete .phone-journey.is-expanded .phone-skip{opacity:0;visibility:hidden;pointer-events:none}
+#tenant-complete .phone-journey.is-expanded .phone-controls>div{visibility:hidden;pointer-events:none}
+#tenant-complete .phone-journey.is-expanded .conversation-console{height:100%;min-height:100%;display:flex;flex-direction:column;padding:25px 30px 18px;max-width:none}
+#tenant-complete .phone-journey.is-expanded .ask-tool-heading{flex-shrink:0;gap:14px;margin-bottom:20px;flex-wrap:nowrap}
+#tenant-complete .phone-journey.is-expanded .ask-tool-heading h2{font-size:26px;letter-spacing:-.8px}
+#tenant-complete .phone-journey.is-expanded .ask-tool-heading p{display:block;font-size:12px;max-width:none;margin-top:7px}
+#tenant-complete .phone-journey.is-expanded .ask-tool-icon{width:43px;height:43px;min-height:43px;flex-basis:43px;font-size:25px}
+#tenant-complete .phone-journey.is-expanded .ask-free-badge{display:block;font-size:9px;padding:8px 12px}
+#tenant-complete .phone-journey.is-expanded .console-toolbar{flex-shrink:0;padding:12px 0 8px;font-size:11px;gap:16px;flex-wrap:wrap}
+#tenant-complete .phone-journey.is-expanded .console-toolbar button{font-size:11px;min-height:32px}
+#tenant-complete .phone-journey.is-expanded .console-toolbar>span{margin-right:auto}
+#tenant-complete .phone-journey.is-expanded .console-collapse{display:block}
+#tenant-complete .phone-journey.is-expanded .console-transcript{flex:1;min-height:110px;overflow:auto;padding:16px 9px 20px 0;gap:18px;scrollbar-width:thin}
+#tenant-complete .phone-journey.is-expanded .console-message{max-width:78%;gap:12px}
+#tenant-complete .phone-journey.is-expanded .console-message.user{max-width:72%}
+#tenant-complete .phone-journey.is-expanded .console-message>div{padding:15px 18px}
+#tenant-complete .phone-journey.is-expanded .console-message p{font-size:14px;line-height:1.8}
+#tenant-complete .phone-journey.is-expanded .console-message small{font-size:8px;letter-spacing:.5px;margin-bottom:8px}
+#tenant-complete .phone-journey.is-expanded .console-avatar{flex-basis:29px;width:29px;height:29px;min-height:29px;font-size:12px}
+#tenant-complete .phone-journey.is-expanded .ask-shortcuts{flex-shrink:0;padding:0 0 4px 41px;gap:8px;margin-bottom:17px}
+#tenant-complete .phone-journey.is-expanded .ask-shortcuts button{font-size:11px;min-height:37px;padding:9px 14px}
+#tenant-complete .phone-journey.is-expanded .console-next{flex-shrink:0;padding:7px 14px;margin-bottom:14px}
+#tenant-complete .phone-journey.is-expanded .console-next>span,#tenant-complete .phone-journey.is-expanded .console-next button{font-size:11px}
+#tenant-complete .phone-journey.is-expanded .console-composer{flex-shrink:0;padding:16px 18px 12px;border-radius:11px}
+#tenant-complete .phone-journey.is-expanded .console-composer label{font-size:11px;margin-bottom:8px}
+#tenant-complete .phone-journey.is-expanded .console-composer textarea{font-size:16px;line-height:1.6;min-height:66px;max-height:110px}
+#tenant-complete .phone-journey.is-expanded .console-composer-actions{gap:15px;flex-wrap:wrap;margin-top:9px}
+#tenant-complete .phone-journey.is-expanded .console-composer-actions>button{min-height:43px}
+#tenant-complete .phone-journey.is-expanded .console-composer-actions .console-attach{font-size:12px;gap:8px}
+#tenant-complete .phone-journey.is-expanded .console-composer-actions .console-mic{font-size:12px;padding:9px 15px;gap:8px}
+#tenant-complete .phone-journey.is-expanded .console-composer-actions .console-mic small{display:inline;font-size:8px}
+#tenant-complete .phone-journey.is-expanded .console-composer-actions .campaign-cta{font-size:12px;padding:10px 18px;gap:20px}
+#tenant-complete .phone-journey.is-expanded .console-composer-actions .campaign-cta span{font-size:20px}
+#tenant-complete .phone-journey.is-expanded .console-footnote{flex-shrink:0;font-size:9px;gap:6px 20px;padding-top:14px}
+#tenant-complete .phone-journey.is-expanded .console-voice{flex-shrink:0;flex-direction:row;align-items:center;gap:23px;padding:20px 24px;max-height:220px;overflow:auto;margin-bottom:16px}
+#tenant-complete .phone-journey.is-expanded .console-voice strong{font-size:15px}
+#tenant-complete .phone-journey.is-expanded .console-voice p{font-size:12px}
+#tenant-complete .phone-journey.is-expanded .console-voice button{font-size:11px;min-height:36px}
+@media(max-width:580px){#tenant-complete .phone-journey.is-expanded .phone-device{left:12px;top:20px;width:calc(100% - 24px);height:750px;border-radius:13px}#tenant-complete .phone-journey.is-expanded .phone-screen,#tenant-complete .phone-journey.is-expanded .phone-chat-ui{border-radius:13px}#tenant-complete .phone-journey.is-expanded .conversation-console{padding:19px 16px 15px}#tenant-complete .phone-journey.is-expanded .ask-tool-heading{gap:12px;flex-wrap:wrap;margin-bottom:17px}#tenant-complete .phone-journey.is-expanded .ask-tool-heading h2{font-size:23px}#tenant-complete .phone-journey.is-expanded .ask-tool-heading p{font-size:11px;max-width:230px;line-height:1.6}#tenant-complete .phone-journey.is-expanded .ask-free-badge{display:none}#tenant-complete .phone-journey.is-expanded .console-toolbar{font-size:9px;gap:8px 13px;padding:10px 0 7px}#tenant-complete .phone-journey.is-expanded .console-toolbar button{font-size:9px;min-height:30px}#tenant-complete .phone-journey.is-expanded .console-message{max-width:100%;gap:8px}#tenant-complete .phone-journey.is-expanded .console-message.user{max-width:95%}#tenant-complete .phone-journey.is-expanded .console-message>div{padding:12px}#tenant-complete .phone-journey.is-expanded .console-message p{font-size:13px;line-height:1.8}#tenant-complete .phone-journey.is-expanded .console-message small{font-size:7px;letter-spacing:.3px}#tenant-complete .phone-journey.is-expanded .console-avatar{flex-basis:25px;width:25px;height:25px;min-height:25px;font-size:10px}#tenant-complete .phone-journey.is-expanded .ask-shortcuts{padding-left:0;gap:6px;margin-bottom:15px}#tenant-complete .phone-journey.is-expanded .ask-shortcuts button{font-size:10px;padding:9px 11px}#tenant-complete .phone-journey.is-expanded .console-composer{padding:13px 12px 11px}#tenant-complete .phone-journey.is-expanded .console-composer-actions{gap:7px;flex-wrap:nowrap}#tenant-complete .phone-journey.is-expanded .console-composer-actions .console-attach{font-size:10px;gap:4px}#tenant-complete .phone-journey.is-expanded .console-composer-actions .console-mic{font-size:10px;padding:8px 10px;gap:6px}#tenant-complete .phone-journey.is-expanded .console-composer-actions .console-mic small{display:none}#tenant-complete .phone-journey.is-expanded .console-composer-actions .campaign-cta{font-size:10px;padding:9px 12px;gap:9px}#tenant-complete .phone-journey.is-expanded .console-footnote{font-size:8px;gap:3px;padding-top:11px}#tenant-complete .phone-journey.is-expanded .console-voice{flex-direction:column;align-items:flex-start;gap:16px;padding:18px 15px;max-height:230px}#tenant-complete .phone-journey.is-expanded .console-voice p{font-size:11px}#tenant-complete .phone-journey.is-expanded .console-next{margin-bottom:13px}#tenant-complete .phone-journey.is-expanded .console-next>span,#tenant-complete .phone-journey.is-expanded .console-next button{font-size:10px}}
+
+#tenant-complete .phone-journey.is-expanded .conversation-console:has(.console-voice:not([hidden])) .console-transcript{min-height:45px}
+#tenant-complete .phone-journey.is-expanded .conversation-console:has(.console-voice:not([hidden])) .ask-shortcuts,#tenant-complete .phone-journey.is-expanded .conversation-console:has(.console-voice:not([hidden])) .console-next{display:none}

@@ -16,6 +16,7 @@ interface Section8ComplianceSectionProps {
 }
 
 interface BooleanQuestionProps {
+  fieldId?: string;
   label: string;
   help: string;
   value: boolean | undefined | null;
@@ -25,6 +26,7 @@ interface BooleanQuestionProps {
 }
 
 const BooleanQuestion: React.FC<BooleanQuestionProps> = ({
+  fieldId,
   label,
   help,
   value,
@@ -32,7 +34,11 @@ const BooleanQuestion: React.FC<BooleanQuestionProps> = ({
   yesLabel = 'Yes',
   noLabel = 'No',
 }) => (
-  <div className="space-y-2 rounded-2xl border border-[#ece4ff] bg-[#faf7ff] px-4 py-4">
+  <div
+    id={fieldId}
+    data-field-id={fieldId}
+    className="scroll-mt-28 space-y-2 rounded-2xl border border-[#ece4ff] bg-[#faf7ff] px-4 py-4"
+  >
     <p className="text-sm font-semibold text-[#27134a]">{label}</p>
     <p className="text-sm leading-6 text-[#62597c]">{help}</p>
     <div className="flex flex-wrap gap-4 pt-1">
@@ -110,6 +116,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
         <h4 className="text-base font-semibold text-[#20103f]">Deposit and core landlord duties</h4>
         <div className="mt-4 grid gap-3">
           <BooleanQuestion
+            fieldId="deposit_taken"
             label="Did this tenancy involve a deposit?"
             help="We use this to decide whether deposit-compliance questions need to be recorded for the selected grounds."
             value={facts.deposit_taken}
@@ -119,24 +126,28 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
           {depositTaken && (
             <>
               <BooleanQuestion
+                fieldId="deposit_protected"
                 label="Is the deposit protected in an approved scheme?"
                 help="If deposit compliance has not been cured, some grounds should not be treated as safely ready."
                 value={facts.deposit_protected}
                 onChange={(value) => onUpdate({ deposit_protected: value })}
               />
               <BooleanQuestion
+                fieldId="deposit_protected_within_30_days"
                 label="Was the deposit protected within 30 days of receipt?"
                 help="This helps the notice route flag where late protection still needs to be cured or explained."
                 value={facts.deposit_protected_within_30_days}
                 onChange={(value) => onUpdate({ deposit_protected_within_30_days: value })}
               />
               <BooleanQuestion
+                fieldId="prescribed_info_served"
                 label="Was the prescribed information served?"
                 help="Confirm whether the tenant received the required deposit prescribed information."
                 value={facts.prescribed_info_served}
                 onChange={(value) => onUpdate({ prescribed_info_served: value })}
               />
               <BooleanQuestion
+                fieldId="deposit_returned"
                 label="Has the deposit already been returned or otherwise fully resolved?"
                 help="Use this if the deposit issue has already been cured outside the tenancy."
                 value={facts.deposit_returned}
@@ -146,6 +157,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
           )}
 
           <BooleanQuestion
+            fieldId="section_16e_duties_checked"
             label="Have you checked the section 16E landlord duties?"
             help="Record whether the current England landlord-duty checks have been reviewed before relying on this Form 3A route."
             value={facts.section_16e_duties_checked}
@@ -155,6 +167,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
           />
 
           <BooleanQuestion
+            fieldId="breathing_space_checked"
             label="Have you checked whether the tenant is in a Debt Respite Scheme breathing space?"
             help="The notice route should not be treated as safe until this check has been done."
             value={facts.breathing_space_checked}
@@ -171,6 +184,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
 
           {facts.breathing_space_checked === true && (
             <BooleanQuestion
+              fieldId="tenant_in_breathing_space"
               label="Is the tenant currently in an active breathing space?"
               help="If the answer is yes, the notice route should be paused until that issue has been dealt with."
               value={facts.tenant_in_breathing_space}
@@ -186,6 +200,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
         <h4 className="text-base font-semibold text-[#20103f]">Property compliance record</h4>
         <div className="mt-4 grid gap-3">
           <BooleanQuestion
+            fieldId="epc_served"
             label="Was an EPC given for the tenancy?"
             help="Record whether the landlord can confirm an Energy Performance Certificate was provided for the let."
             value={epcProvided}
@@ -193,6 +208,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
           />
 
           <BooleanQuestion
+            fieldId="how_to_rent_served"
             label="Was the How to Rent guide given?"
             help="Record whether the tenant received the How to Rent guide."
             value={howToRentProvided}
@@ -200,6 +216,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
           />
 
           <BooleanQuestion
+            fieldId="has_gas_appliances"
             label="Does the property have gas appliances that trigger gas safety requirements?"
             help="Answer this first so the notice file knows whether a gas-safety confirmation is relevant."
             value={hasGasAppliances}
@@ -216,6 +233,7 @@ export const Section8ComplianceSection: React.FC<Section8ComplianceSectionProps>
 
           {hasGasAppliances === true && (
             <BooleanQuestion
+              fieldId="gas_safety_cert_served"
               label="Was a valid gas safety certificate provided?"
               help="Record whether the landlord can confirm a valid gas safety certificate was given where the property has gas appliances."
               value={gasSafetyProvided}

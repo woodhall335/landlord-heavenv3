@@ -1145,9 +1145,17 @@ export const NoticeOnlySectionFlow: React.FC<NoticeOnlySectionFlowProps> = ({
     if (!initialFocusField || loading) return;
     const timer = window.setTimeout(() => {
       const escapedField = CSS.escape(initialFocusField);
-      const target = document.querySelector<HTMLElement>(`[data-field-id="${escapedField}"], #${escapedField}`);
-      target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      target?.focus?.({ preventScroll: true });
+      const target = document.querySelector<HTMLElement>(
+        `[data-field-id="${escapedField}"], #${escapedField}, [name="${escapedField}"]`
+      );
+      const collapsedGroup = target?.closest('details');
+      if (collapsedGroup instanceof HTMLDetailsElement) collapsedGroup.open = true;
+      const scrollTarget = target || document.querySelector<HTMLElement>('[data-current-wizard-section]');
+      scrollTarget?.scrollIntoView({ behavior: 'smooth', block: target ? 'center' : 'start' });
+      const focusTarget = target?.matches('input, select, textarea, button')
+        ? target
+        : target?.querySelector<HTMLElement>('input, select, textarea, button');
+      focusTarget?.focus?.({ preventScroll: true });
     }, 250);
 
     return () => window.clearTimeout(timer);
@@ -1840,7 +1848,9 @@ export const NoticeOnlySectionFlow: React.FC<NoticeOnlySectionFlowProps> = ({
         </div>
       )}
 
-      {renderSection()}
+      <div data-current-wizard-section className="scroll-mt-28">
+        {renderSection()}
+      </div>
     </ShellComponent>
   );
 };

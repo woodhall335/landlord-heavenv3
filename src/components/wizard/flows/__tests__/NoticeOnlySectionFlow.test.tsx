@@ -320,6 +320,35 @@ describe('NoticeOnlySectionFlow - England Jurisdiction', () => {
     expect(screen.queryByText(/Occupation Contract/)).toBeNull();
   });
 
+  it('opens the blocker section and scrolls to the exact breathing-space answer', async () => {
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: scrollIntoView,
+    });
+
+    render(
+      <NoticeOnlySectionFlow
+        {...englandProps}
+        initialStep="section8_compliance"
+        initialFocusField="tenant_in_breathing_space"
+        initialFacts={{
+          __meta: { product: 'notice_only', jurisdiction: 'england' },
+          eviction_route: 'section_8',
+          breathing_space_checked: true,
+          tenant_in_breathing_space: true,
+        }}
+      />
+    );
+
+    await screen.findByText(/Is the tenant currently in an active breathing space/i);
+    const target = document.getElementById('tenant_in_breathing_space');
+    expect(target).not.toBeNull();
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
+    expect(scrollIntoView.mock.instances).toContain(target);
+    expect(screen.getByRole('radio', { name: 'Yes, active' })).toHaveFocus();
+  });
+
   it('shows planned service details on the final review instead of inside the notice step', async () => {
     render(
       <NoticeOnlySectionFlow

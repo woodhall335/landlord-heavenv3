@@ -3,7 +3,7 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getCaseFacts } from '@/lib/wizard/facts-client';
@@ -287,6 +287,34 @@ describe('EvictionSectionFlow - England complete pack', () => {
     expect(screen.queryByText(/Notice details - Step/i)).toBeNull();
     expect(screen.queryByText(/Notice Service Details/i)).toBeNull();
     expect(screen.queryByText(/Notice Will Be Generated/i)).toBeNull();
+  });
+
+  it('opens court evidence and scrolls to an exact complete-pack blocker field', async () => {
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: scrollIntoView,
+    });
+
+    render(
+      <EvictionSectionFlow
+        {...englandCompletePackProps}
+        initialStep="evidence"
+        initialFocusField="tenant_in_breathing_space"
+        initialFacts={{
+          ...englandCompletePackProps.initialFacts,
+          breathing_space_checked: true,
+          tenant_in_breathing_space: true,
+        }}
+      />
+    );
+
+    await screen.findByText(/Is the tenant currently in an active breathing space/i);
+    const target = document.getElementById('tenant_in_breathing_space');
+    expect(target).not.toBeNull();
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
+    expect(scrollIntoView.mock.instances).toContain(target);
+    expect(screen.getByRole('radio', { name: 'Yes, active' })).toHaveFocus();
   });
 
   it('upgrades a Stage 1 case into the first incomplete court-only step instead of restarting the flow', async () => {

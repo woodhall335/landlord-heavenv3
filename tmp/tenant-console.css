@@ -1,0 +1,58 @@
+#tenant-complete .conversation-console{padding:26px 30px 17px}
+#tenant-complete .conversation-console .ask-tool-heading{margin-bottom:23px}
+#tenant-complete .console-toolbar{border-top:1px solid #e4e8ef;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0 6px;font-size:10px;color:#727c8b}
+#tenant-complete .console-toolbar>span{display:flex;align-items:center;gap:7px}
+#tenant-complete .console-toolbar b{display:block;width:6px;height:6px;background:#8ba76f;border-radius:50%}
+#tenant-complete .console-toolbar button{background:none;border:0;color:#52627b;font-size:10px;min-height:32px;padding:0}
+#tenant-complete .console-transcript{padding:14px 0 18px;min-height:155px;display:flex;flex-direction:column;gap:18px}
+#tenant-complete .console-message{display:flex;gap:12px;align-items:flex-start;max-width:80%}
+#tenant-complete .console-message>div{background:#f0f3f8;padding:16px 18px;border-radius:3px 15px 15px 15px;min-width:0}
+#tenant-complete .console-message small{display:block;font-size:8px;letter-spacing:.6px;font-weight:600;color:#637187;margin-bottom:9px}
+#tenant-complete .console-message p{font-size:14px;line-height:1.75;margin:0;overflow-wrap:anywhere;color:#2b394e;white-space:pre-wrap}
+#tenant-complete .console-avatar{flex:0 0 29px;width:29px;height:29px;min-height:29px;display:grid;place-items:center;border-radius:50%;background:#2f4be8;color:#fff;font-size:12px;font-weight:600;margin-top:5px}
+#tenant-complete .console-message.user{align-self:flex-end;flex-direction:row-reverse;max-width:72%}
+#tenant-complete .console-message.user>div{background:#2f4be8;color:#fff;border-radius:15px 3px 15px 15px}
+#tenant-complete .console-message.user small{color:#dfe5ff}
+#tenant-complete .console-message.user p{color:#fff}
+#tenant-complete .console-message.user .console-avatar{background:#e6ebf4;color:#52627a}
+#tenant-complete .conversation-console .ask-shortcuts{margin:0 0 20px;padding-left:41px}
+#tenant-complete .ask-shortcuts[hidden]{display:none}
+#tenant-complete .console-next{display:flex;flex-wrap:wrap;gap:8px 17px;align-items:center;background:#eff5e8;border:1px solid #e1eacc;border-radius:7px;padding:8px 15px;margin:0 0 18px}
+#tenant-complete .console-next[hidden]{display:none}
+#tenant-complete .console-next>span{font-size:10px;color:#586d3e}
+#tenant-complete .console-next button{font-size:11px;padding:6px 0;min-height:32px}
+#tenant-complete .console-composer{padding:17px 17px 12px;border:1px solid #c8d1e0;border-radius:12px;background:#fff}
+#tenant-complete .conversation-console .console-composer label{font-size:10px;color:#687689;font-weight:400;letter-spacing:.3px;margin-bottom:8px}
+#tenant-complete .conversation-console .console-composer textarea{border:0;padding:0;min-height:63px;background:#fff;font:14px/1.7 Arial,sans-serif;resize:vertical;border-radius:0;max-height:210px}
+#tenant-complete .console-composer-actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+#tenant-complete .console-composer-actions>button{min-height:42px}
+#tenant-complete .console-composer-actions .console-attach,#tenant-complete .console-composer-actions .console-mic{display:inline-flex;gap:8px;align-items:center;border:0;background:none;color:#53617a;font-size:12px;padding:7px 5px}
+#tenant-complete .console-composer-actions .console-attach span{font-size:21px;font-weight:400}
+#tenant-complete .console-composer-actions .console-mic{border:1px solid #d9e0eb;border-radius:25px;padding:8px 14px;color:#293b66}
+#tenant-complete .console-mic small{font-size:8px;color:#737f91}
+#tenant-complete .console-composer-actions .campaign-cta{margin-left:auto;background:#2f4be8;color:#fff;min-height:42px;font-size:12px;gap:20px;padding:9px 18px}
+#tenant-complete .mic-bars{height:17px;display:flex;align-items:center;gap:2px}
+#tenant-complete .mic-bars i{display:block;background:#3a51a4;width:2px;height:9px;border-radius:2px}
+#tenant-complete .mic-bars i:nth-child(2){height:16px}
+#tenant-complete .console-footnote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding-top:15px;color:#7b8696;font-size:9px;line-height:1.6}
+#tenant-complete .console-voice{display:flex;align-items:center;gap:23px;background:#edf1fd;border:1px solid #dce4fb;border-radius:9px;padding:23px;margin-bottom:20px}
+#tenant-complete .console-voice[hidden]{display:none}
+#tenant-complete .console-voice strong{font-size:15px;font-weight:500;color:#283e72}
+#tenant-complete .console-voice p{font-size:12px;line-height:1.7;color:#5b6b87;max-width:560px;margin:10px 0}
+#tenant-complete .console-voice button{border:0;background:none;text-align:left;font-size:11px;line-height:1.6;color:#304cbb;min-height:36px;padding:6px 10px 6px 0;margin-right:13px}
+#tenant-complete .voice-preview-orb{flex:0 0 64px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:50%;background:#2f4be8;box-shadow:0 0 0 8px #2f4be80d}
+#tenant-complete .voice-preview-orb span{width:3px;height:15px;border-radius:2px;background:#fff;animation:tc-voice-preview 1.4s ease-in-out 3}
+#tenant-complete .voice-preview-orb span:nth-child(2),#tenant-complete .voice-preview-orb span:nth-child(4){height:24px;animation-delay:.15s}
+#tenant-complete .voice-preview-orb span:nth-child(3){height:34px;animation-delay:.3s}
+#tenant-complete .ask-first h1{font-size:60px;line-height:1;letter-spacing:-2.8px}
+#tenant-complete .ask-first>p.ask-reassurance{font-size:28px;margin-bottom:13px}
+#tenant-complete .ask-first>p:not(.campaign-kicker):not(.ask-reassurance){font-size:13px;max-width:560px;margin-bottom:20px}
+#tenant-complete .campaign-hero{padding-top:40px}
+@keyframes tc-voice-preview{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+@media(max-width:580px){#tenant-complete .conversation-console{padding:20px 17px 15px}#tenant-complete .conversation-console .ask-tool-heading{gap:13px;margin-bottom:17px}#tenant-complete .conversation-console .ask-tool-heading p{max-width:195px;font-size:11px}#tenant-complete .console-transcript{min-height:145px;padding:15px 0;gap:17px}#tenant-complete .console-message{max-width:100%;gap:8px}#tenant-complete .console-message.user{max-width:95%}#tenant-complete .console-avatar{flex-basis:24px;width:24px;height:24px;min-height:24px;font-size:10px}#tenant-complete .console-message>div{padding:13px}#tenant-complete .console-message p{font-size:12px;line-height:1.75}#tenant-complete .console-message small{font-size:7px;letter-spacing:.3px;margin-bottom:7px}#tenant-complete .conversation-console .ask-shortcuts{padding-left:0;gap:7px;margin-bottom:17px}#tenant-complete .conversation-console .ask-shortcuts button{font-size:10px;padding:9px 11px;min-height:37px;text-align:left}#tenant-complete .console-toolbar{font-size:9px}#tenant-complete .console-toolbar button{font-size:9px}#tenant-complete .console-composer{padding:14px 12px 11px}#tenant-complete .conversation-console .console-composer textarea{font-size:16px;line-height:1.5;min-height:85px}#tenant-complete .console-composer-actions{gap:5px;flex-wrap:nowrap}#tenant-complete .console-composer-actions .console-attach{font-size:10px;gap:3px;padding:7px 0}#tenant-complete .console-composer-actions .console-mic{font-size:10px;padding:7px 9px;gap:5px}#tenant-complete .console-composer-actions .console-mic small{display:none}#tenant-complete .console-composer-actions .campaign-cta{font-size:10px;gap:7px;padding:9px 12px}#tenant-complete .console-composer-actions .campaign-cta span{font-size:16px}#tenant-complete .console-footnote{font-size:8px;padding-top:12px;gap:5px}#tenant-complete .console-voice{flex-direction:column;align-items:flex-start;gap:20px;padding:21px 17px}#tenant-complete .voice-preview-orb{flex-basis:55px;width:55px;height:55px}#tenant-complete .console-voice p{font-size:11px}#tenant-complete .console-voice strong{font-size:14px}#tenant-complete .console-next{padding:7px 12px;gap:0 14px}#tenant-complete .ask-first h1{font-size:43px;letter-spacing:-2px}#tenant-complete .ask-first>p.ask-reassurance{font-size:24px}#tenant-complete .ask-first>p:not(.campaign-kicker):not(.ask-reassurance){font-size:12px}}
+@media(max-width:350px){#tenant-complete .console-composer-actions .console-attach{font-size:9px}#tenant-complete .console-composer-actions .console-mic{font-size:9px;padding:7px}#tenant-complete .console-composer-actions .campaign-cta{font-size:9px;padding:9px 10px;gap:5px}}
+@media(prefers-reduced-motion:reduce){#tenant-complete .voice-preview-orb span{animation:none}}
+#tenant-complete.motion-off .voice-preview-orb span{animation:none}
+#tenant-complete .conversation-console{width:100%;max-width:620px;margin-left:0;margin-right:auto}
+#tenant-complete .ask-first h1{max-width:620px}
+@media(max-width:580px){#tenant-complete .conversation-console{max-width:none}}

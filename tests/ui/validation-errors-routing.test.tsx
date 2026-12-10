@@ -81,7 +81,9 @@ describe('ValidationErrors component - Go to question routing', () => {
     expect(url).toContain('jurisdiction=england');
     expect(url).toContain('product=notice_only');
     expect(url).toContain('mode=edit');
-    expect(url).toContain('jump_to=deposit_and_compliance');
+    expect(url).toContain('step=section8_compliance');
+    expect(url).toContain('field=deposit_protected');
+    expect(url).not.toContain('jump_to=deposit_and_compliance');
   });
 
   it('includes mode=edit in the URL', () => {
@@ -278,5 +280,34 @@ describe('ValidationErrors component - Phase 13 enhanced fields', () => {
 
     // Help URL should be rendered
     expect(screen.getByText('Learn more →')).toBeDefined();
+  });
+
+  it('routes the breathing-space blocker and Fix all issues to its exact field', () => {
+    render(
+      <ValidationErrors
+        blocking_issues={[
+          {
+            code: 'TENANT_IN_BREATHING_SPACE',
+            fields: ['tenant_in_breathing_space'],
+            affected_question_id: 'tenant_in_breathing_space',
+            user_fix_hint: 'Resolve the active breathing space before proceeding.',
+          },
+        ]}
+        caseId="breathing-space-case"
+        caseType="eviction"
+        jurisdiction="england"
+        product="notice_only"
+      />
+    );
+
+    fireEvent.click(screen.getByText(/Go to: Tenant In Breathing Space/));
+    expect(mockPush.mock.calls.at(-1)?.[0]).toContain(
+      'step=section8_compliance&field=tenant_in_breathing_space'
+    );
+
+    fireEvent.click(screen.getByText('Fix all issues'));
+    expect(mockPush.mock.calls.at(-1)?.[0]).toContain(
+      'step=section8_compliance&field=tenant_in_breathing_space'
+    );
   });
 });
