@@ -283,36 +283,40 @@
   {{#if arrears_position_note}}
   <p>{{arrears_position_note}}</p>
   {{/if}}
-  <div class="summary-grid">
-    <div class="summary-item">
+  <dl class="lh-ledger-metrics">
+    <div class="lh-ledger-balance">
+      <dt>Total arrears claimed</dt>
+      <dd>{{currency arrears_total}}</dd>
+    </div>
+    <div>
       <dt>Rent Amount</dt>
       <dd>{{currency rent_amount}} {{rent_frequency}}</dd>
     </div>
-    <div class="summary-item">
+    <div>
       <dt>Due Day</dt>
       <dd>{{#if payment_day}}{{payment_day}}{{ordinal_suffix payment_day}} of each {{#if (eq rent_frequency "monthly")}}month{{else}}{{rent_frequency}} period{{/if}}{{#if usual_payment_weekday}} ({{usual_payment_weekday}}){{/if}}{{else}}Per tenancy agreement{{/if}}</dd>
     </div>
-    <div class="summary-item">
-      <dt>Tenancy Start Date</dt>
-      <dd>{{tenancy_start_date}}</dd>
-    </div>
-    <div class="summary-item">
-      <dt>Total Arrears Claimed</dt>
-      <dd><strong>{{currency arrears_total}}</strong></dd>
-    </div>
+  </dl>
+  <dl class="lh-ledger-details">
+    {{#if tenancy_start_date}}<div><dt>Tenancy start</dt><dd>{{tenancy_start_date}}</dd></div>{{/if}}
+    {{#unless arrears_schedule_is_summary}}
+    {{#each arrears_schedule}}{{#if @last}}{{#if due_date}}
+    <div><dt>Last entry due</dt><dd>{{due_date}}</dd></div>
+    {{/if}}{{/if}}{{/each}}
+    {{/unless}}
     {{#if arrears_schedule_is_summary}}
-    <div class="summary-item">
-      <dt>Schedule Type</dt>
+    <div>
+      <dt>Schedule type</dt>
       <dd><strong>Summary total</strong></dd>
     </div>
     {{/if}}
     {{#if periods_missed}}
-    <div class="summary-item">
-      <dt>Periods Missed</dt>
+    <div>
+      <dt>Periods with a shortfall</dt>
       <dd><strong>{{periods_missed}}</strong></dd>
     </div>
     {{/if}}
-  </div>
+  </dl>
 </div>
 
 {{#if arrears_schedule_summary_note}}

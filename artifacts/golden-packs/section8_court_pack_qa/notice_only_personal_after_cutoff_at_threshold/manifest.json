@@ -16,7 +16,7 @@
         "html": "notice_only_personal_after_cutoff_at_threshold/case_summary.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -52,7 +52,7 @@
         "html": "notice_only_personal_after_cutoff_at_threshold/service_instructions_s8.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -70,7 +70,7 @@
         "html": "notice_only_personal_after_cutoff_at_threshold/validity_checklist_s8.html"
       },
       "extraction": {
-        "pageCount": 3,
+        "pageCount": 2,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -88,7 +88,7 @@
         "html": "notice_only_personal_after_cutoff_at_threshold/compliance_declaration.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -124,7 +124,7 @@
         "html": "notice_only_personal_after_cutoff_at_threshold/rent_schedule_arrears_statement.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

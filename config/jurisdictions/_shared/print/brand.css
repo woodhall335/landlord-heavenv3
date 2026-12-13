@@ -1,0 +1,684 @@
+/* Landlord Heaven documents. Prescribed forms use their existing page rules. */
+@page lh-branded {
+  size: A4;
+  margin: 16mm 17mm 19mm;
+
+  @bottom-left {
+    content: "Landlord Heaven";
+    color: #615a76;
+    font: 8pt Arial, Helvetica, sans-serif;
+    border-top: .5pt solid #ebdfff;
+    vertical-align: top;
+    padding-top: 3mm;
+  }
+
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    color: #615a76;
+    font: 8pt Arial, Helvetica, sans-serif;
+    border-top: .5pt solid #ebdfff;
+    vertical-align: top;
+    padding-top: 3mm;
+  }
+}
+
+body.lh-support-doc.lh-branded-document {
+  --lh-font: Arial, Helvetica, sans-serif;
+  --lh-type-body: 10.5pt;
+  --lh-display-font: Georgia, "Times New Roman", serif;
+  --lh-type-title: 27pt;
+  --lh-type-section: 12pt;
+  --lh-type-label: 9pt;
+  --lh-surface: #f6f2fa;
+  --lh-surface-strong: #eee6f7;
+  --lh-panel: #faf8fc;
+  --lh-border: #e2d8eb;
+  --lh-border-strong: #cbb6de;
+  --lh-brand: #5b21b6;
+  --lh-accent: #7c3aed;
+  --lh-deep: #26113f;
+  --lh-text: #20172f;
+  --lh-text-strong: #26113f;
+  --lh-muted: #615a76;
+  --lh-warning: #fff1d4;
+  --lh-warning-border: #c87010;
+  --lh-ready: #dff8ee;
+  --lh-ready-border: #0a7a5b;
+  display: block;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  font-family: var(--lh-font);
+  font-size: var(--lh-type-body);
+  line-height: 1.46;
+  color: var(--lh-text);
+  page: lh-branded;
+}
+
+body.lh-support-doc.lh-branded-document :is(h1, h2, h3, h4, table, dl) {
+  font-family: inherit !important;
+}
+
+body.lh-support-doc.lh-branded-document :is(h1, .doc-header > .doc-title) {
+  margin: 0 0 8pt !important;
+  padding: 0 !important;
+  border: 0;
+  font-size: var(--lh-type-title) !important;
+  font-family: var(--lh-display-font) !important;
+  line-height: 1.10;
+  font-weight: 700;
+  color: var(--lh-deep) !important;
+  text-align: left !important;
+  text-transform: none !important;
+  letter-spacing: -.38pt;
+  background: none !important;
+  overflow-wrap: anywhere;
+  break-after: avoid;
+}
+
+body.lh-support-doc.lh-branded-document :is(h2, h3) {
+  font-weight: 700;
+  line-height: 1.24;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  break-after: avoid;
+}
+
+body.lh-support-doc.lh-branded-document h2 {
+  font-size: var(--lh-type-section);
+}
+
+body.lh-support-doc.lh-branded-document h3 {
+  font-size: var(--lh-type-body);
+}
+
+body.lh-support-doc.lh-branded-document :is(.doc-header, .header, .bundle-header, .document-header, .cover,
+  .hero, .schedule-header, .s8-document-intro, .lh-case-cover, .lh-record-header):has(h1, > .doc-title) {
+  padding: 0;
+  margin: 0 0 14pt;
+  border: 0;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+  text-align: left;
+}
+
+body.lh-support-doc.lh-branded-document .cover:has(> .legal-source) {
+  display: block;
+  min-height: 0;
+}
+
+body.lh-support-doc.lh-branded-document .cover:has(> .legal-source) > .brand {
+  display: none;
+}
+
+body.lh-support-doc.lh-branded-document .cover:has(> .legal-source) > .legal-source {
+  max-width: none;
+  margin: 6pt 0 8pt;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+body.lh-support-doc.lh-branded-document :is(.cover:has(> .legal-source), .document-container > .legal-notice) + .page-break {
+  break-before: auto;
+}
+
+body.lh-support-doc.lh-branded-document :is(.cover-subtitle, .document-subtitle, .header > h2, .cover > .subtitle) {
+  margin: 0 0 6pt;
+  font-size: var(--lh-type-body);
+  font-weight: 400;
+  color: var(--lh-muted);
+  text-align: left;
+  text-transform: none;
+}
+
+body.lh-support-doc.lh-branded-document :is(.section-title, h2.section-header, h3.section-header, .room-title),
+body.lh-support-doc.lh-branded-document :is(.section, .statement-section) > :is(h2, h3),
+body.lh-support-doc.lh-branded-document .lh-fragment-support-doc > h2 {
+  padding: 0 0 4pt;
+  border: 0;
+  border-bottom: .6pt solid var(--lh-border) !important;
+  background: none !important;
+  color: var(--lh-deep);
+  text-align: left;
+  break-after: avoid;
+}
+
+body.lh-support-doc.lh-branded-document :is(.bundle-kicker, .cover-topline, .schedule-kicker) {
+  font-weight: 700;
+  font-size: 8pt;
+  color: var(--lh-brand);
+  letter-spacing: .07em;
+}
+
+body.lh-support-doc.lh-branded-document .lh-fragment-support-doc > h2 {
+  margin: 13pt 0 6pt;
+}
+
+body.lh-support-doc.lh-branded-document .lh-fragment-support-doc > h3 {
+  margin: 9pt 0 4pt;
+}
+
+body.lh-support-doc.lh-branded-document .lh-fragment-support-doc > :is(p, ul, ol) {
+  margin-block: 0 6pt;
+}
+
+body.lh-support-doc.lh-branded-document .lh-fragment-support-doc > :is(ul, ol) {
+  padding-inline-start: 17pt;
+}
+
+body.lh-support-doc.lh-branded-document a {
+  color: var(--lh-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+body.lh-support-doc.lh-branded-document .lh-fragment-support-doc > blockquote {
+  margin: 8pt 0;
+  padding: 8pt 10pt;
+  background: var(--lh-panel);
+  border-inline-start: 2pt solid var(--lh-border-strong);
+}
+
+.lh-branded-document .lh-filing-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4pt 17pt;
+  margin: 8pt 0 10pt;
+  padding: 7pt 9pt;
+  border-inline-start: 2pt solid var(--lh-brand);
+  background: var(--lh-panel);
+  font-size: 9pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+
+.lh-branded-document .lh-possession-priority {
+  background: var(--lh-panel);
+  border-inline-start: 2pt solid var(--lh-brand);
+  margin: 0 0 10pt;
+  padding: 8pt 10pt;
+  break-inside: avoid;
+}
+
+.lh-branded-document :is(.lh-possession-priority--critical, .lh-possession-priority--risk) {
+  background: var(--lh-warning);
+  border-inline-start-color: var(--lh-warning-border);
+}
+
+.lh-branded-document :is(.lh-possession-priority, .lh-possession-dates) h2 {
+  margin: 0 0 4pt;
+  padding: 0;
+  border: 0;
+  font-size: 11.25pt;
+  color: var(--lh-deep);
+}
+
+.lh-branded-document :is(.lh-possession-priority, .lh-possession-dates) p {
+  margin: 3pt 0 0;
+}
+
+.lh-branded-document .lh-possession-note {
+  color: var(--lh-muted);
+  font-size: 9pt;
+}
+
+.lh-branded-document .lh-possession-dates {
+  margin: 0 0 10pt;
+  padding: 7pt 0 8pt;
+  border-bottom: .6pt solid var(--lh-border);
+  break-inside: avoid;
+}
+
+.lh-branded-document .lh-possession-dates dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4pt 16pt;
+  margin: 0;
+}
+
+.lh-branded-document .lh-possession-dates dt {
+  font-size: 8.5pt;
+  color: var(--lh-muted);
+}
+
+.lh-branded-document .lh-possession-dates dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--lh-deep);
+}
+
+.lh-branded-document .lh-letter-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7pt 18pt;
+  padding: 8pt 11pt;
+  margin: 0 0 13pt;
+  background: var(--lh-panel);
+  border-bottom: .6pt solid var(--lh-border);
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+
+.lh-branded-document .lh-letter-details p {
+  margin: 0;
+}
+
+.lh-branded-document :is(.lh-letter-date, .lh-letter-via) {
+  grid-column: 1 / -1;
+}
+
+.lh-branded-document :is(.lh-letter-date, .lh-letter-label) {
+  font-size: 9pt;
+  color: var(--lh-muted);
+}
+
+body.lh-support-doc.lh-branded-document .room-title {
+  padding: 5pt 8pt;
+  background: var(--lh-surface) !important;
+  border-inline-start: 2pt solid var(--lh-border-strong);
+}
+
+body.lh-support-doc.lh-branded-document :is(.state-banner, .explanatory) {
+  background: var(--lh-panel);
+  border-color: var(--lh-border-strong);
+}
+
+body.lh-support-doc.lh-branded-document .state-banner.template {
+  background: var(--lh-warning);
+  border-color: var(--lh-warning-border);
+}
+
+body.lh-support-doc.lh-branded-document .cover-intro,
+body.lh-support-doc.lh-branded-document .lh-document-intro {
+  margin: 0 0 10pt;
+  padding: 0;
+  border: 0;
+  background: none !important;
+  text-align: left;
+}
+
+body.lh-support-doc.lh-branded-document .lh-document-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6pt 16pt;
+  margin: 0;
+  padding: 8pt 10pt;
+  border-inline-start: 2pt solid var(--lh-border-strong);
+  background: var(--lh-panel);
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+
+body.lh-support-doc.lh-branded-document .lh-document-facts .lh-fact-wide {
+  grid-column: 1 / -1;
+  padding-bottom: 5pt;
+  border-bottom: .5pt solid var(--lh-border);
+}
+
+body.lh-support-doc.lh-branded-document .lh-document-facts dt {
+  color: var(--lh-muted);
+  font-size: 8pt;
+  font-weight: 700;
+}
+
+body.lh-support-doc.lh-branded-document .lh-document-facts dd {
+  margin: 2pt 0 0;
+}
+
+body.lh-support-doc.lh-branded-document .lh-document-facts .lh-fact-wide dd {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--lh-deep);
+}
+
+body.lh-support-doc.lh-branded-document :is(.cover-meta, .parties-table, .detail-table) :is(td, th) {
+  border-width: 0 0 .6pt;
+  border-style: solid;
+  border-color: var(--lh-border);
+  overflow-wrap: anywhere;
+}
+
+body.lh-support-doc.lh-branded-document :is(.cover-meta, .parties-table, .detail-table) :is(td.label, td.role, th) {
+  background: var(--lh-panel) !important;
+  color: var(--lh-muted);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+body.lh-support-doc.lh-branded-document table {
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+body.lh-support-doc.lh-branded-document table :is(td, th) {
+  overflow-wrap: anywhere;
+}
+
+body.lh-support-doc.lh-branded-document :is(.lh-fragment-support-doc > table, .index-table) :is(td, th) {
+  border: 0;
+  border-bottom: .6pt solid var(--lh-border);
+  padding: 5pt 7pt;
+  vertical-align: top;
+}
+
+body.lh-support-doc.lh-branded-document :is(.lh-fragment-support-doc > table, .index-table) th {
+  font-size: var(--lh-type-label);
+  text-align: left;
+}
+
+body.lh-support-doc.lh-branded-document table thead {
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-branded-document :is(.index-table, .lh-fragment-support-doc > table) tr {
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-record :is(.clause p, .execution-copy) {
+  text-align: left;
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-record .clause h2 {
+  margin: 12pt 0 5pt;
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-record .column-table {
+  table-layout: fixed;
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-record .column-table th {
+  width: auto;
+  text-align: left;
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-record .column-table td:empty::before {
+  content: '\00a0';
+  display: block;
+  border-bottom: .6pt solid var(--lh-border-strong);
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-summary .clause h2 {
+  margin: 8pt 0 4pt;
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-summary .clause p {
+  margin-bottom: 4pt;
+}
+
+body.lh-support-doc.lh-branded-document.lh-compact-support-record .signature-card {
+  padding: 7pt 10pt 5pt;
+  border: 0;
+  border-top: 2pt solid var(--lh-border-strong);
+  background: var(--lh-panel);
+}
+
+body.lh-support-doc.lh-branded-document thead {
+  display: table-header-group;
+}
+
+body.lh-support-doc.lh-branded-document :is(p, li) {
+  widows: 2;
+  orphans: 2;
+}
+
+body.lh-support-doc.lh-branded-document .lh-pack-masthead {
+  align-items: center;
+  gap: 8pt 14pt;
+  min-height: 32pt;
+  padding: 0 0 7pt;
+  margin: 0 0 12pt;
+  border-bottom: .6pt solid var(--lh-border-strong);
+  position: relative;
+}
+
+body.lh-support-doc.lh-branded-document .lh-pack-masthead:has(.lh-brand-lockup)::after {
+  content: "";
+  position: absolute;
+  height: 2pt;
+  width: 32pt;
+  bottom: -1pt;
+  left: 0;
+  background: var(--lh-brand);
+}
+
+body.lh-support-doc.lh-branded-document--evidence .lh-pack-masthead::after {
+  display: none;
+}
+
+body.lh-support-doc.lh-branded-document .lh-brand-mark {
+  width: 132pt;
+  max-width: 100%;
+}
+
+body.lh-support-doc.lh-branded-document .lh-brand-logo {
+  display: block;
+  width: 100%;
+  height: 25pt;
+  object-fit: contain;
+  object-position: left center;
+}
+
+body.lh-support-doc.lh-branded-document .lh-pack-meta {
+  gap: 6pt 12pt;
+}
+
+body.lh-support-doc.lh-branded-document .lh-pack-meta-item {
+  min-width: 0;
+  max-width: 133pt;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+}
+
+body.lh-support-doc.lh-branded-document .lh-pack-meta-item span {
+  font-size: 6.8pt;
+  color: var(--lh-muted);
+}
+
+body.lh-support-doc.lh-branded-document .lh-pack-meta-item strong {
+  color: var(--lh-text);
+  font-size: 8pt;
+}
+
+body.lh-support-doc.lh-branded-document :is(.s8-artwork, .lh-family-artwork, .s8-page-watermark,
+  .s8-closing-illustration, .hearing-page-watermark, .lh-fragment-end-illustration) {
+  display: none !important;
+}
+
+body.lh-support-doc.lh-branded-document.lh-s8-premium .s8-document-intro {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+body.lh-support-doc.lh-branded-document .lh-case-cover p {
+  color: var(--lh-muted);
+}
+
+.lh-branded-document .lh-case-cover-parties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6pt 16pt;
+  margin: 8pt 0 0;
+  overflow-wrap: anywhere;
+}
+
+.lh-branded-document .lh-case-cover-parties dt {
+  color: var(--lh-muted);
+  font-size: 7.5pt;
+  font-weight: 700;
+}
+
+.lh-branded-document .lh-case-cover-parties dd {
+  margin: 2pt 0 0;
+}
+
+body.lh-support-doc.lh-branded-document.lh-case-summary h2 {
+  text-align: left;
+  margin: 12pt 0 5pt;
+}
+
+body.lh-support-doc.lh-branded-document.lh-case-summary .status {
+  background: var(--lh-warning);
+  border: 0;
+  border-left: 2pt solid var(--lh-warning-border);
+  border-radius: 0 5pt 5pt 0;
+  padding: 10pt 12pt;
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-branded-document.lh-case-summary .status > strong {
+  color: var(--lh-deep);
+  font-size: 11pt;
+}
+
+body.lh-support-doc.lh-branded-document.lh-case-summary table td:first-child {
+  background: var(--lh-panel);
+  color: var(--lh-deep);
+}
+
+body.lh-support-doc.lh-branded-document--evidence {
+  --lh-surface: #f6f5f7;
+  --lh-surface-strong: #eeedf0;
+  --lh-border: #d9d5df;
+  --lh-border-strong: #afa8b8;
+  --lh-brand: #342b40;
+  --lh-text: #20172f;
+  --lh-text-strong: #20172f;
+  line-height: 1.52;
+}
+
+body.lh-support-doc.lh-branded-document--evidence .lh-brand-lockup {
+  display: none;
+}
+
+body.lh-support-doc.lh-branded-document.lh-branded-document--evidence :is(.court-header, .parties-block, .doc-title) {
+  background: transparent !important;
+  padding: 0 0 8pt;
+  margin: 0 0 12pt;
+  border: 0;
+  border-bottom: .6pt solid var(--lh-border);
+}
+
+body.lh-support-doc.lh-branded-document--evidence .doc-title h1,
+body.lh-support-doc.lh-branded-document--evidence :is(p, .statement-content) {
+  text-align: left;
+}
+
+body.lh-support-doc.lh-branded-document--evidence .statement-section {
+  margin: 12pt 0;
+}
+
+body.lh-support-doc.lh-branded-document--evidence .statement-section h2 {
+  margin: 0 0 5pt;
+  padding-bottom: 4pt;
+}
+
+body.lh-support-doc.lh-branded-document--evidence .statement-content {
+  line-height: 1.55;
+}
+
+body.lh-support-doc.lh-branded-document--evidence :is(.signature-block, .signature-area, .notes-section) {
+  margin-top: 12pt;
+}
+
+body.lh-support-doc.lh-branded-document--evidence .statement-of-truth {
+  margin-bottom: 12pt;
+}
+
+@media print {
+  body.lh-support-doc.lh-branded-document--evidence .doc-footer {
+    display: none;
+  }
+}
+
+body.lh-support-doc.lh-branded-document--evidence :is(.signature-block, .statement-of-truth) {
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-branded-document--ledger table {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+  break-before: auto !important;
+  page-break-before: auto !important;
+  font-variant-numeric: tabular-nums;
+}
+
+body.lh-support-doc.lh-branded-document--ledger thead {
+  display: table-header-group;
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-branded-document--ledger tr {
+  break-inside: avoid;
+}
+
+.lh-support-doc.lh-branded-document.lh-branded-document--ledger table th {
+  background: var(--lh-surface-strong) !important;
+  color: var(--lh-deep) !important;
+  border-color: var(--lh-border-strong) !important;
+}
+
+body.lh-support-doc.lh-branded-document--ledger tbody tr:nth-child(even):not(.total-row) td {
+  background: var(--lh-panel) !important;
+}
+
+body.lh-support-doc.lh-branded-document--ledger :is(.total-row td, tbody td.balance-col) {
+  color: var(--lh-brand) !important;
+  font-weight: 700;
+}
+
+.lh-support-doc.lh-branded-document.lh-branded-document--ledger table .total-row td {
+  background: var(--lh-surface) !important;
+}
+
+.lh-branded-document--ledger .lh-ledger-metrics,
+.lh-branded-document--ledger .lh-ledger-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8pt;
+  margin: 6pt 0 0;
+  break-inside: avoid;
+}
+
+.lh-branded-document--ledger .lh-ledger-metrics {
+  align-items: center;
+  padding: 9pt 10pt;
+  border-radius: 5pt;
+  background: var(--lh-surface);
+  border-inline-start: 2pt solid var(--lh-brand);
+}
+
+.lh-branded-document--ledger .lh-ledger-metrics > div + div {
+  padding-left: 8pt;
+  border-left: .6pt solid var(--lh-border-strong);
+}
+
+.lh-branded-document--ledger :is(.lh-ledger-metrics, .lh-ledger-details) dt {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--lh-muted);
+}
+
+.lh-branded-document--ledger :is(.lh-ledger-metrics, .lh-ledger-details) dd {
+  margin: 2pt 0 0;
+  font-weight: 600;
+  color: var(--lh-text);
+}
+
+.lh-branded-document--ledger .lh-ledger-balance dd {
+  color: var(--lh-brand);
+  font-size: 22pt;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.lh-branded-document--ledger .lh-ledger-metrics--total {
+  grid-template-columns: 1fr;
+  margin: 9pt 0;
+}

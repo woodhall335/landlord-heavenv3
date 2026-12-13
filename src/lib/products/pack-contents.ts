@@ -154,6 +154,8 @@ export interface GetPackContentsArgs {
   has_arrears?: boolean;
   /** Whether arrears schedule is included */
   include_arrears_schedule?: boolean;
+  /** A landlord-reported Section 8 notice is supplied from their original records. */
+  noticeAlreadyServed?: boolean;
   /** Whether inventory data was completed via wizard (for tenancy agreements) */
   hasInventoryData?: boolean;
   /** England tenancy purpose for the modern 2026 agreement flows */
@@ -687,8 +689,8 @@ function getEnglandCompletePackContents(args: GetPackContentsArgs): PackItem[] {
     },
     {
       key: 'service_instructions',
-      title: 'Service Instructions',
-      description: `Service playbook to keep the ${ENGLAND_SECTION8_NOTICE_NAME}, Form N215, and court file aligned on method, date, and evidence.`,
+      title: 'Notice and service evidence check',
+      description: 'Check the notice the tenant received and the proof of service against the court papers.',
       category: 'Guidance',
       required: true,
     },
@@ -704,7 +706,9 @@ function getEnglandCompletePackContents(args: GetPackContentsArgs): PackItem[] {
     });
   }
 
-  return items;
+  return args.noticeAlreadyServed
+    ? items.filter((item) => !['section8_notice', 'proof_of_service', 'arrears_engagement_letter'].includes(item.key))
+    : items;
 }
 
 function getEnglandMoneyClaimContents(): PackItem[] {
@@ -733,7 +737,7 @@ function getEnglandMoneyClaimContents(): PackItem[] {
     {
       key: 'interest_calculation',
       title: 'Interest Calculation',
-      description: 'Statutory interest workings',
+      description: 'Included when the claimant has opted to claim statutory interest.',
       category: 'Evidence',
       required: false,
     },

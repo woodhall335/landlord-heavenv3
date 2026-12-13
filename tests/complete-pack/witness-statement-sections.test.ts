@@ -29,6 +29,20 @@ const fixturePath = path.join(
 const goldenFixture = JSON.parse(fs.readFileSync(fixturePath, "utf-8"));
 
 describe("Witness Statement Sections Builder", () => {
+  it("keeps reported pre-reform service separate from witness evidence", () => {
+    const input = extractWitnessStatementSectionsInput({ ...goldenFixture, notice_already_served: true });
+    input.notice.served_date = "2026-04-29";
+    input.notice.expiry_date = "2026-08-29";
+    const statement = buildWitnessStatementSections(input);
+
+    expect(statement.timeline).toContain("Service of a Section 8 notice was reported");
+    expect(statement.timeline).not.toContain("August 2026");
+    expect(statement.evidence_references).toContain("The exact notice and any attachments delivered to the tenant");
+    expect(statement.evidence_references).not.toContain("Completed Form N215");
+    expect(statement.grounds_summary).toContain("the rules that applied to it");
+    expect(statement.grounds_summary).not.toContain("3 months' rent");
+  });
+
   describe("extractWitnessStatementSectionsInput", () => {
     it("correctly extracts landlord information from fixture", () => {
       const input = extractWitnessStatementSectionsInput(goldenFixture);

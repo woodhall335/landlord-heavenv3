@@ -281,7 +281,10 @@
 
 <!-- Document Title -->
 <div class="doc-title">
-  <h1>Witness Statement of {{landlord_name}}</h1>
+  <h1>{{#if reported_served_notice}}Draft {{/if}}Witness Statement of {{landlord_name}}</h1>
+  {{#if reported_served_notice}}
+  <p><strong>Verify before signing.</strong> Check the original notice, delivery evidence and any court filing deadline. Amend the statement to reflect the documents and facts the witness can confirm.</p>
+  {{/if}}
 </div>
 
 <!-- Opening Statement -->

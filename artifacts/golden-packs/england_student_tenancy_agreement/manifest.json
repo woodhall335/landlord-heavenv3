@@ -16,7 +16,7 @@
         "html": "england_student_tenancy_agreement/england-student-tenancy-agreement.html"
       },
       "extraction": {
-        "pageCount": 10,
+        "pageCount": 9,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -113,8 +113,8 @@
       }
     },
     {
-      "title": "Deposit Protection Certificate",
-      "description": "Standalone certificate confirming the deposit protection scheme details for England.",
+      "title": "Deposit Protection Record",
+      "description": "Landlord record of supplied deposit details, to check against the scheme-issued confirmation.",
       "category": "guidance",
       "documentType": "deposit_protection_certificate",
       "fileName": "deposit_protection_certificate.pdf",
@@ -142,7 +142,7 @@
         "html": "england_student_tenancy_agreement/prescribed_information_pack.html"
       },
       "extraction": {
-        "pageCount": 7,
+        "pageCount": 8,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -160,7 +160,7 @@
         "html": "england_student_tenancy_agreement/guarantor-agreement.html"
       },
       "extraction": {
-        "pageCount": 6,
+        "pageCount": 5,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

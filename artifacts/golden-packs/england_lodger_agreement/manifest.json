@@ -16,7 +16,7 @@
         "html": "england_lodger_agreement/england-room-let-summary.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -34,7 +34,7 @@
         "html": "england_lodger_agreement/england-lodger-agreement.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 4,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

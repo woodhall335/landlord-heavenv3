@@ -20,7 +20,7 @@ import { generateProofOfServicePDF } from '@/lib/documents/proof-of-service-gene
 import { toWinAnsiSafeText } from '@/lib/documents/pdf-safe-text';
 import { getReliableComparableDistanceMiles } from '@/lib/section13/comparable-distance';
 import { buildSection13Findings, getSection13LandlordContext } from '@/lib/section13/findings';
-import { SUPPORT_ARTWORK_POLICY } from './support-artwork';
+import { addPdfSectionBookmarks, drawPdfBrandFooter, drawPdfBrandMasthead, pdfBrand, pdfBrandLayout } from './pdf-brand';
 import { normalizeSection13JustificationFactors, SECTION13_SELECTABLE_JUSTIFICATION_FACTORS } from '@/lib/section13/rent-justification';
 import {
   SECTION13_CHALLENGE_EXPLAINER,
@@ -42,8 +42,8 @@ const BRAND_LOGO_PATH = path.join(process.cwd(), 'public', 'images', 'logo.png')
 export const SECTION13_FORM_4A_VERSION = 'england_form_4a_2026-05_may_official_v2' as const;
 const PAGE_WIDTH = 595.28;
 const PAGE_HEIGHT = 841.89;
-const MARGIN_X = 48;
-const MARGIN_Y = 52;
+const MARGIN_X = pdfBrandLayout.margin;
+const MARGIN_Y = pdfBrandLayout.bottom;
 const CONTENT_WIDTH = PAGE_WIDTH - MARGIN_X * 2;
 const DEFAULT_FONT_SIZE = 11;
 const LINE_HEIGHT = 14;
@@ -346,8 +346,11 @@ export function isSection13PreviewableDocumentType(
 type SectionBlock = {
   heading?: string;
   lines: string[];
-  variant?: 'default' | 'intro' | 'callout' | 'comparable_cards';
-  comparableCards?: Section13Comparable[];
+  keepTogether?: boolean;
+  variant?: 'default' | 'intro' | 'callout';
+  metrics?: { label: string; value: string; unit?: string; emphasis?: boolean }[];
+  listingRows?: { address: string; recordedRent: string; adjustedRent: string }[];
+  marketRange?: { lower: number; median: number; upper: number; proposed: number };
 };
 
 type BundleArtifact = {
@@ -884,158 +887,45 @@ async function pageCount(bytes: Uint8Array): Promise<number> {
   return pdf.getPageCount();
 }
 
-function getComparableThumbnailSource(comparable: Section13Comparable): string | null {
-  const metadata = comparable.metadata || {};
-  const candidates = [
-    metadata.imageUrl,
-    metadata.thumbnailUrl,
-    metadata.image_url,
-    metadata.thumbnail_url,
-  ];
-  const source = candidates.find((value) => typeof value === 'string' && value.trim());
-  return typeof source === 'string' ? source.trim() : null;
-}
-
 async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?: string): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const bold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const display = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
   const logoBytes = await getBrandLogoBytes();
   const logoImage = logoBytes ? await pdfDoc.embedPng(logoBytes) : null;
-  const imageCache = new Map<string, PDFImage | null>();
-  let backgroundArtwork: PDFImage | null = null;
-  try {
-    backgroundArtwork = await pdfDoc.embedJpg(await fs.readFile(path.join(
-      process.cwd(), 'config/jurisdictions/_shared/print/illustrations/rent-increase-watercolour-print.jpg'
-    )));
-  } catch {
-    // The report remains usable if an optional illustration asset is unavailable.
-  }
-  let headerArtwork: PDFImage | null = null;
-  try {
-    headerArtwork = await pdfDoc.embedJpg(await fs.readFile(path.join(process.cwd(),
-      'config/jurisdictions/_shared/print/illustrations/rent-increase-watercolour-header.jpg')));
-  } catch {
-    // Decorative artwork is optional; the report content remains available.
-  }
   let page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let cursorY = PAGE_HEIGHT - MARGIN_Y;
-  const compactFrontPage = title === 'Rent Increase Summary';
-  const titleFontSize = 18;
-  const headingFontSize = 11.5;
-  const bodyFontSize = 9.7;
-  const bodyLineHeight = 13.4;
-  const contentBottom = compactFrontPage ? 43 : MARGIN_Y;
-  const brandText = rgb(0.204, 0.141, 0.373);
-  const brandTextStrong = rgb(0.141, 0.09, 0.247);
-  const brandMuted = rgb(0.424, 0.365, 0.561);
-  const brandSurface = rgb(0.965, 0.945, 1);
-  const brandSurfaceStrong = rgb(0.929, 0.894, 1);
-  const brandPanel = rgb(0.984, 0.98, 1);
-  const brandBorder = rgb(0.847, 0.8, 0.965);
-  const brandBorderStrong = rgb(0.776, 0.714, 0.937);
-
-  const drawRentIncreaseHeaderArtwork = () => {
-    if (!headerArtwork) return;
-    const size = headerArtwork.scaleToFit(94, 44);
-    page.drawImage(headerArtwork, {
-      x: PAGE_WIDTH - MARGIN_X - size.width,
-      y: PAGE_HEIGHT - MARGIN_Y - 29,
-      width: size.width, height: size.height,
-    });
-  };
-
-  const getComparableImage = async (source: string | null): Promise<PDFImage | null> => {
-    if (!source) return null;
-    if (imageCache.has(source)) return imageCache.get(source) ?? null;
-
-    try {
-      const bytes = source.startsWith('/')
-        ? await fs.readFile(path.join(process.cwd(), 'public', source.replace(/^\/+/, '')))
-        : /^https?:\/\//i.test(source)
-          ? new Uint8Array(await (await fetch(source)).arrayBuffer())
-          : await fs.readFile(path.resolve(process.cwd(), source));
-      const lower = source.toLowerCase();
-      const image = lower.endsWith('.jpg') || lower.endsWith('.jpeg')
-        ? await pdfDoc.embedJpg(bytes)
-        : await pdfDoc.embedPng(bytes);
-      imageCache.set(source, image);
-      return image;
-    } catch {
-      imageCache.set(source, null);
-      return null;
-    }
-  };
-
+  const compactFrontPage = [
+    'Rent Increase Summary',
+    'Landlord Response Template',
+    'Tenant Argument and Landlord Response Guide',
+  ].includes(title);
+  const { sectionSize: headingFontSize, bodySize: bodyFontSize, bodyLeading: bodyLineHeight } = pdfBrandLayout;
+  const contentBottom = MARGIN_Y;
+  const { ink: brandText, deep: brandTextStrong, soft: brandSurface,
+    paper: brandPanel, border: brandBorder, borderStrong: brandBorderStrong } = pdfBrand;
+  const bookmarks: { title: string; page: PDFPage; y: number }[] = [];
   const drawHeader = () => {
-    if (backgroundArtwork) {
-      const height = SUPPORT_ARTWORK_POLICY.heightMm * 72 / 25.4;
-      const scale = Math.max(PAGE_WIDTH / backgroundArtwork.width, height / backgroundArtwork.height);
-      const imageWidth = backgroundArtwork.width * scale;
-      const imageHeight = backgroundArtwork.height * scale;
-      page.drawImage(backgroundArtwork, { x: (PAGE_WIDTH - imageWidth) / 2, y: 0,
-        width: imageWidth, height: imageHeight, opacity: SUPPORT_ARTWORK_POLICY.opacity });
-      if (imageHeight > height) {
-        page.drawRectangle({ x: 0, y: height, width: PAGE_WIDTH, height: imageHeight - height,
-          color: rgb(1, 1, 1) });
-      }
-      const fadeHeight = height * SUPPORT_ARTWORK_POLICY.fadeEndPercent / 100;
-      const steps = 48;
-      for (let index = 0; index < steps; index += 1) {
-        page.drawRectangle({ x: 0, y: height - fadeHeight * (index + 1) / steps,
-          width: PAGE_WIDTH, height: fadeHeight / steps + 0.1,
-          color: rgb(1, 1, 1), opacity: 1 - index / (steps - 1) });
-      }
-    }
-    let headerY = PAGE_HEIGHT - MARGIN_Y;
-
-    drawRentIncreaseHeaderArtwork();
-
-    if (logoImage) {
-      const scaled = logoImage.scaleToFit(148, 30);
-      page.drawImage(logoImage, {
-        x: MARGIN_X,
-        y: headerY - scaled.height + 2,
-        width: scaled.width,
-        height: scaled.height,
-      });
-      headerY -= scaled.height + (compactFrontPage ? 24 : 26);
-    } else {
-      page.drawText(safeText(SECTION13_BRAND_LABEL), {
-        x: MARGIN_X,
-        y: headerY,
-        font: bold,
-        size: 10,
-        color: brandText,
-      });
-      headerY -= 16;
-    }
-
-    for (const titleLine of wrapText(title, bold, titleFontSize, CONTENT_WIDTH - 70)) {
+    const size = pdfBrandLayout.titleSize;
+    let headerY = drawPdfBrandMasthead(page, bold, logoImage) - size * .84;
+    const titleLines = wrapText(title, display, size, CONTENT_WIDTH);
+    for (const titleLine of titleLines) {
       page.drawText(safeText(titleLine), {
         x: MARGIN_X,
         y: headerY,
-        font: bold,
-        size: titleFontSize,
+        font: display,
+        size,
         color: brandTextStrong,
       });
-      headerY -= titleFontSize + 5;
+      headerY -= size + 5;
     }
-    headerY -= 4;
-
-    page.drawLine({
-      start: { x: MARGIN_X, y: headerY },
-      end: { x: PAGE_WIDTH - MARGIN_X, y: headerY },
-      thickness: 1,
-      color: brandBorder,
-    });
-
-    cursorY = headerY - (compactFrontPage ? 14 : 20);
+    cursorY = headerY - (compactFrontPage ? 1 : 6);
   };
 
   const addPage = () => {
     page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-    drawHeader();
+    cursorY = PAGE_HEIGHT - pdfBrandLayout.top;
   };
 
   const ensureSpace = (needed: number) => {
@@ -1044,201 +934,169 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
     }
   };
 
-  const drawComparablePlaceholderThumbnail = (
-    index: number,
-    thumbX: number,
-    thumbY: number,
-    thumbWidth: number,
-    thumbHeight: number
-  ) => {
-    const variants = [
-      { sky: rgb(0.86, 0.91, 0.98), wall: rgb(0.72, 0.62, 0.9), roof: rgb(0.35, 0.24, 0.58) },
-      { sky: rgb(0.9, 0.95, 0.93), wall: rgb(0.82, 0.72, 0.55), roof: rgb(0.42, 0.29, 0.22) },
-      { sky: rgb(0.91, 0.92, 0.97), wall: rgb(0.69, 0.74, 0.82), roof: rgb(0.25, 0.31, 0.42) },
-      { sky: rgb(0.95, 0.91, 0.86), wall: rgb(0.79, 0.61, 0.51), roof: rgb(0.47, 0.24, 0.2) },
-    ][index % 4];
-
-    page.drawRectangle({
-      x: thumbX + 1,
-      y: thumbY + 1,
-      width: thumbWidth - 2,
-      height: thumbHeight - 2,
-      color: variants.sky,
-    });
-    page.drawRectangle({
-      x: thumbX + 1,
-      y: thumbY + 1,
-      width: thumbWidth - 2,
-      height: 19,
-      color: rgb(0.68, 0.77, 0.67),
-    });
-    page.drawRectangle({
-      x: thumbX + 22,
-      y: thumbY + 22,
-      width: 62,
-      height: 34,
-      color: variants.wall,
-    });
-    page.drawRectangle({
-      x: thumbX + 16,
-      y: thumbY + 56,
-      width: 74,
-      height: 8,
-      color: variants.roof,
-    });
-    page.drawRectangle({
-      x: thumbX + 32,
-      y: thumbY + 35,
-      width: 12,
-      height: 12,
-      color: rgb(0.96, 0.94, 1),
-      borderColor: brandBorder,
-      borderWidth: 0.5,
-    });
-    page.drawRectangle({
-      x: thumbX + 62,
-      y: thumbY + 35,
-      width: 12,
-      height: 12,
-      color: rgb(0.96, 0.94, 1),
-      borderColor: brandBorder,
-      borderWidth: 0.5,
-    });
-    page.drawRectangle({
-      x: thumbX + 48,
-      y: thumbY + 22,
-      width: 12,
-      height: 20,
-      color: variants.roof,
-    });
-    page.drawText('Listing', {
-      x: thumbX + 31,
-      y: thumbY + 7,
-      font: bold,
-      size: 8,
-      color: brandText,
-    });
+  const drawParagraph = (paragraph: string) => {
+    const lines = wrapText(paragraph, font, bodyFontSize, CONTENT_WIDTH);
+    ensureSpace(Math.min(lines.length, 2) * bodyLineHeight);
+    for (const line of lines) {
+      ensureSpace(bodyLineHeight);
+      page.drawText(safeText(line), { x: MARGIN_X, y: cursorY, font, size: bodyFontSize, color: brandText });
+      cursorY -= bodyLineHeight;
+    }
   };
 
-  const drawComparableCards = async (items: Section13Comparable[]) => {
-    const cardHeight = 116;
-    const thumbWidth = 106;
-    const thumbHeight = 76;
-    const gap = 14;
-
-    for (const [index, comparable] of items.entries()) {
-      ensureSpace(cardHeight + 10);
-      const cardTop = cursorY;
-      const cardBottom = cardTop - cardHeight;
-
-      page.drawRectangle({
-        x: MARGIN_X,
-        y: cardBottom,
-        width: CONTENT_WIDTH,
-        height: cardHeight,
-        color: brandPanel,
-        borderColor: brandBorder,
-        borderWidth: 0.8,
-      });
-
-      const thumbX = MARGIN_X + 12;
-      const thumbY = cardTop - thumbHeight - 16;
-      page.drawRectangle({
-        x: thumbX,
-        y: thumbY,
-        width: thumbWidth,
-        height: thumbHeight,
-        color: rgb(0.93, 0.91, 0.98),
-        borderColor: brandBorder,
-        borderWidth: 0.6,
-      });
-
-      const image = await getComparableImage(getComparableThumbnailSource(comparable));
-      if (image) {
-        const scaled = image.scaleToFit(thumbWidth, thumbHeight);
-        page.drawImage(image, {
-          x: thumbX + (thumbWidth - scaled.width) / 2,
-          y: thumbY + (thumbHeight - scaled.height) / 2,
-          width: scaled.width,
-          height: scaled.height,
+  const drawMetrics = (metrics: NonNullable<SectionBlock['metrics']>) => {
+    const width = CONTENT_WIDTH / metrics.length;
+    const values = metrics.map((metric) => wrapText(metric.value, bold, 18, width - 26));
+    const height = 54 + (Math.max(...values.map((lines) => lines.length)) - 1) * 20
+      + (metrics.some((metric) => metric.unit) ? 13 : 0);
+    ensureSpace(height + 12);
+    page.drawRectangle({
+      x: MARGIN_X, y: cursorY - height + 4, width: CONTENT_WIDTH, height,
+      color: brandSurface, borderColor: brandBorder, borderWidth: .6,
+    });
+    for (const [index, metric] of metrics.entries()) {
+      const x = MARGIN_X + index * width + 13;
+      if (metric.emphasis) {
+        page.drawRectangle({
+          x: x - 13, y: cursorY - height + 4, width, height,
+          color: pdfBrand.paper, borderColor: brandBorderStrong, borderWidth: .6,
         });
-      } else {
-        drawComparablePlaceholderThumbnail(index, thumbX, thumbY, thumbWidth, thumbHeight);
-      }
-
-      const textX = thumbX + thumbWidth + gap;
-      const textWidth = CONTENT_WIDTH - thumbWidth - gap - 26;
-      let textY = cardTop - 20;
-      const titleText = `Comparable ${index + 1}: ${comparable.addressSnippet || 'Address not recorded'}`;
-      for (const line of wrapText(titleText, bold, 10.8, textWidth)) {
-        page.drawText(safeText(line), {
-          x: textX,
-          y: textY,
-          font: bold,
-          size: 10.8,
-          color: brandTextStrong,
+        page.drawLine({
+          start: { x: x - 13, y: cursorY + 4 }, end: { x: x - 13 + width, y: cursorY + 4 },
+          thickness: 1.6, color: pdfBrand.purple,
         });
-        textY -= 14;
       }
-
-      const detailLines = [
-        `Raw rent ${formatCurrency(comparable.monthlyEquivalent)} pcm | adjusted ${formatCurrency(comparable.adjustedMonthlyEquivalent)} pcm`,
-        [
-          comparable.propertyType || `${comparable.bedrooms ?? 'Unknown'} bedrooms`,
-          getReliableComparableDistanceMiles(comparable) != null
-            ? `${getReliableComparableDistanceMiles(comparable)!.toFixed(2)} miles away`
-            : null,
-          comparable.sourceDateValue ? `source date ${formatDateUk(comparable.sourceDateValue)}` : null,
-          comparable.metadata?.listingStatus === 'let_agreed' ? 'Let agreed; achieved rent unconfirmed' : null,
-        ].filter(Boolean).join(' | '),
-        `Source: ${comparable.source}${comparable.sourceUrl ? ' | listing link saved in case file' : ''}`,
-      ].filter(Boolean);
-
-      for (const detail of detailLines) {
-        for (const line of wrapText(detail, font, 9.2, textWidth)) {
-          if (textY < cardBottom + 14) break;
-          page.drawText(safeText(line), {
-            x: textX,
-            y: textY,
-            font,
-            size: 9.2,
-            color: brandText,
-          });
-          textY -= 12;
-        }
+      if (index > 0) {
+        page.drawLine({
+          start: { x: x - 13, y: cursorY - 5 },
+          end: { x: x - 13, y: cursorY - height + 13 },
+          thickness: .6, color: brandBorder,
+        });
       }
-
-      cursorY = cardBottom - 10;
+      page.drawText(metric.label, { x, y: cursorY - 14, size: 9, font: bold, color: pdfBrand.muted });
+      let y = cursorY - 37;
+      for (const line of values[index]) {
+        page.drawText(line, { x, y, size: 18, font: bold, color: metric.emphasis ? pdfBrand.purple : brandTextStrong });
+        y -= 20;
+      }
+      if (metric.unit) {
+        page.drawText(metric.unit, { x, y: y + 5, font, size: 9, color: pdfBrand.muted });
+      }
     }
+    cursorY -= height + 11;
+  };
+
+  const drawMarketRange = ({ lower, median, upper, proposed }: NonNullable<SectionBlock['marketRange']>) => {
+    const left = MARGIN_X + 10;
+    const right = PAGE_WIDTH - MARGIN_X - 10;
+    const low = Math.min(lower, proposed);
+    const high = Math.max(upper, proposed);
+    const position = (value: number) => left + (value - low) / (high - low) * (right - left);
+    const trackY = cursorY - 27;
+    page.drawLine({ start: { x: left, y: trackY }, end: { x: right, y: trackY }, thickness: .7, color: brandBorderStrong });
+    page.drawRectangle({ x: position(lower), y: trackY - 3, width: position(upper) - position(lower), height: 6, color: brandBorderStrong });
+    const medianX = position(median);
+    page.drawLine({ start: { x: medianX, y: trackY - 5 }, end: { x: medianX, y: trackY + 5 }, thickness: 1.3, color: brandTextStrong });
+    const proposedX = position(proposed);
+    const label = 'Proposed';
+    const labelWidth = bold.widthOfTextAtSize(label, 9);
+    const labelX = Math.min(right - labelWidth, Math.max(left, proposedX - labelWidth / 2));
+    page.drawText(label, { x: labelX, y: trackY + 15, font: bold, size: 9, color: pdfBrand.purple });
+    page.drawLine({ start: { x: proposedX, y: trackY }, end: { x: proposedX, y: trackY + 9 }, thickness: 1, color: pdfBrand.purple });
+    page.drawCircle({ x: proposedX, y: trackY + 8, size: 2.5, color: pdfBrand.purple });
+    page.drawText('Shaded range: middle half of adjusted rents. Dark tick: adjusted median.', {
+      x: MARGIN_X, y: trackY - 17, font, size: 8.5, color: pdfBrand.muted,
+    });
+    cursorY -= 60;
+  };
+
+  const drawListingRegister = (rows: NonNullable<SectionBlock['listingRows']>) => {
+    const labelX = MARGIN_X + 10;
+    const recordedX = MARGIN_X + CONTENT_WIDTH * .79;
+    const adjustedX = PAGE_WIDTH - MARGIN_X - 10;
+    const drawNumber = (value: string, x: number, typeface: PDFFont) => {
+      page.drawText(value, {
+        x: x - typeface.widthOfTextAtSize(value, 9), y: cursorY - 14,
+        size: 9, font: typeface, color: brandText,
+      });
+    };
+    const drawColumnHeadings = () => {
+      page.drawRectangle({ x: MARGIN_X, y: cursorY - 22, width: CONTENT_WIDTH, height: 22, color: brandSurface });
+      page.drawText('Listing', { x: labelX, y: cursorY - 14, size: 9, font: bold, color: brandText });
+      drawNumber('Recorded / month', recordedX, bold);
+      drawNumber('Adjusted / month', adjustedX, bold);
+      cursorY -= 22;
+    };
+    const labelWidth = CONTENT_WIDTH * .55;
+    const rowLabels = rows.map((row) => wrapText(row.address, font, 10, labelWidth));
+    const rowHeights = rowLabels.map((lines) => Math.max(24, lines.length * 13 + 10));
+    ensureSpace(22 + (rowHeights[0] || 0));
+    drawColumnHeadings();
+    for (const [index, row] of rows.entries()) {
+      const height = rowHeights[index];
+      if (cursorY - height < contentBottom) {
+        addPage();
+        drawColumnHeadings();
+      }
+      if (index % 2 === 1) {
+        page.drawRectangle({ x: MARGIN_X, y: cursorY - height, width: CONTENT_WIDTH, height, color: brandPanel });
+      }
+      for (const [lineIndex, line] of rowLabels[index].entries()) {
+        page.drawText(line, { x: labelX, y: cursorY - 14 - lineIndex * 13, size: 10, font, color: brandText });
+      }
+      drawNumber(row.recordedRent, recordedX, font);
+      drawNumber(row.adjustedRent, adjustedX, bold);
+      cursorY -= height;
+      page.drawLine({
+        start: { x: MARGIN_X, y: cursorY }, end: { x: PAGE_WIDTH - MARGIN_X, y: cursorY },
+        thickness: .5, color: brandBorder,
+      });
+    }
+    cursorY -= 14;
   };
 
   drawHeader();
 
   for (const [blockIndex, block] of blocks.entries()) {
-    const blockFontSize = block.variant === 'intro' ? bodyFontSize : bodyFontSize;
-    const blockLineHeight = block.variant === 'intro' ? bodyLineHeight : bodyLineHeight;
+    const blockFontSize = bodyFontSize;
+    const blockLineHeight = bodyLineHeight;
+    const panel = block.variant === 'intro' || block.variant === 'callout';
+    const panelPaddingX = 12;
+    const panelPaddingY = block.variant === 'callout' ? 18 : compactFrontPage ? 9 : 12;
+    const headingHeight = block.variant === 'callout' && block.heading ? 26 : 0;
     const paragraphHeights = block.lines.map((paragraph) => {
       const wrapped = wrapText(
         paragraph,
         font,
         blockFontSize,
-        CONTENT_WIDTH - (block.variant === 'intro' || block.variant === 'callout' ? 28 : 0)
+        CONTENT_WIDTH - (panel ? panelPaddingX * 2 : 0)
       );
       return wrapped.length * blockLineHeight + 6;
     });
     const totalParagraphHeight = paragraphHeights.reduce((sum, value) => sum + value, 0);
+    const panelHeight = totalParagraphHeight + panelPaddingY * 2 + headingHeight;
+    const keepPanelTogether = panel && panelHeight <= PAGE_HEIGHT - MARGIN_Y - contentBottom - 120;
 
-    if (block.heading && block.variant !== 'callout') {
+    if (block.heading && (block.variant !== 'callout' || !keepPanelTogether)) {
       // Keep a heading with its first paragraph, and short closing sections together.
-      const keepHeight = totalParagraphHeight < 140 ? totalParagraphHeight : (paragraphHeights[0] || 0);
-      ensureSpace(32 + keepHeight);
-      page.drawText(safeText(block.heading), {
-        x: MARGIN_X,
-        y: cursorY,
-        font: bold,
-        size: headingFontSize,
-        color: brandTextStrong,
-      });
+      const headingLines = wrapText(block.heading, bold, headingFontSize, CONTENT_WIDTH);
+      const extraHeadingHeight = (headingLines.length - 1) * bodyLineHeight;
+      const fitsOnPage = totalParagraphHeight + extraHeadingHeight + 32
+        <= PAGE_HEIGHT - pdfBrandLayout.top - contentBottom;
+      const keepHeight = totalParagraphHeight < 140 || (block.keepTogether && fitsOnPage)
+        ? totalParagraphHeight : Math.min(paragraphHeights[0] || 0, 3 * blockLineHeight);
+      ensureSpace(32 + extraHeadingHeight + keepHeight + (block.listingRows ? 55 : 0) + (block.marketRange ? 60 : 0));
+      bookmarks.push({ title: block.heading, page, y: cursorY });
+      for (const [index, line] of headingLines.entries()) {
+        page.drawText(safeText(line), {
+          x: MARGIN_X,
+          y: cursorY - index * bodyLineHeight,
+          font: bold,
+          size: headingFontSize,
+          color: brandTextStrong,
+        });
+      }
+      cursorY -= extraHeadingHeight;
       cursorY -= compactFrontPage ? 7 : 10;
       page.drawLine({
         start: { x: MARGIN_X, y: cursorY },
@@ -1249,31 +1107,23 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
       cursorY -= compactFrontPage ? 11 : 16;
     }
 
-    if (block.variant === 'comparable_cards') {
+    if (block.metrics?.length) {
+      drawMetrics(block.metrics);
+    }
+    if (block.marketRange) {
+      drawMarketRange(block.marketRange);
+    }
+
+    if (block.listingRows?.length) {
       for (const paragraph of block.lines) {
-        const wrapped = wrapText(paragraph, font, blockFontSize, CONTENT_WIDTH);
-        ensureSpace(wrapped.length * blockLineHeight + 8);
-        for (const line of wrapped) {
-          page.drawText(safeText(line), {
-            x: MARGIN_X,
-            y: cursorY,
-            font,
-            size: blockFontSize,
-            color: brandText,
-          });
-          cursorY -= blockLineHeight;
-        }
+        drawParagraph(paragraph);
         cursorY -= 6;
       }
-      await drawComparableCards(block.comparableCards || []);
+      drawListingRegister(block.listingRows);
       continue;
     }
 
-    if (block.variant === 'intro' || block.variant === 'callout') {
-      const panelPaddingX = 12;
-      const panelPaddingY = block.variant === 'callout' ? 18 : compactFrontPage ? 9 : 12;
-      const headingHeight = block.variant === 'callout' && block.heading ? 26 : 0;
-      const panelHeight = totalParagraphHeight + panelPaddingY * 2 + headingHeight;
+    if (keepPanelTogether) {
       ensureSpace(panelHeight + 8);
       const panelBottom = cursorY - panelHeight + 6;
       page.drawRectangle({
@@ -1281,12 +1131,13 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
         y: panelBottom,
         width: CONTENT_WIDTH,
         height: panelHeight,
-        color: block.variant === 'intro' ? brandSurface : brandSurfaceStrong,
+        color: block.variant === 'intro' ? brandPanel : brandSurface,
         borderColor: block.variant === 'intro' ? brandBorder : brandBorderStrong,
         borderWidth: 1,
       });
       cursorY -= panelPaddingY;
       if (block.variant === 'callout' && block.heading) {
+        bookmarks.push({ title: block.heading, page, y: cursorY });
         page.drawText(safeText(block.heading), {
           x: MARGIN_X + panelPaddingX,
           y: cursorY,
@@ -1298,7 +1149,6 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
       }
       for (const paragraph of block.lines) {
         const wrapped = wrapText(paragraph, font, blockFontSize, CONTENT_WIDTH - panelPaddingX * 2);
-        ensureSpace(wrapped.length * blockLineHeight + 6);
         for (const line of wrapped) {
           page.drawText(safeText(line), {
             x: MARGIN_X + panelPaddingX,
@@ -1316,18 +1166,7 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
     }
 
     for (const paragraph of block.lines) {
-      const wrapped = wrapText(paragraph, font, blockFontSize, CONTENT_WIDTH);
-      ensureSpace(wrapped.length * blockLineHeight + 6);
-      for (const line of wrapped) {
-        page.drawText(safeText(line), {
-          x: MARGIN_X,
-          y: cursorY,
-          font,
-          size: blockFontSize,
-          color: brandText,
-        });
-        cursorY -= blockLineHeight;
-      }
+      drawParagraph(paragraph);
       cursorY -= compactFrontPage ? 2.5 : 4;
     }
 
@@ -1339,29 +1178,10 @@ async function createNarrativePdf(title: string, blocks: SectionBlock[], footer?
   if (footer) {
     const pages = pdfDoc.getPages();
     for (const [index, item] of pages.entries()) {
-      item.drawLine({
-        start: { x: MARGIN_X, y: 36 },
-        end: { x: PAGE_WIDTH - MARGIN_X, y: 36 },
-        thickness: 0.5,
-        color: brandBorder,
-      });
-      item.drawText(safeText(footer), {
-        x: MARGIN_X,
-        y: 20,
-        font,
-        size: 8,
-        color: brandMuted,
-      });
-      const pageNumber = `Page ${index + 1} of ${pages.length}`;
-      item.drawText(pageNumber, {
-        x: PAGE_WIDTH - MARGIN_X - font.widthOfTextAtSize(pageNumber, 8),
-        y: 20,
-        font,
-        size: 8,
-        color: brandMuted,
-      });
+      drawPdfBrandFooter(item, font, index + 1, pages.length, safeText(footer));
     }
   }
+  if (pdfDoc.getPageCount() > 1) addPdfSectionBookmarks(pdfDoc, bookmarks);
 
   return pdfDoc.save();
 }
@@ -1379,29 +1199,9 @@ async function createCoverLetterPdf(params: {
   const logoBytes = await getBrandLogoBytes();
   const logoImage = logoBytes ? await pdfDoc.embedPng(logoBytes) : null;
   const page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  const text = rgb(0.12, 0.1, 0.18);
-  const muted = rgb(0.38, 0.34, 0.49);
-  const border = rgb(0.84, 0.8, 0.94);
+  const { ink: text, muted } = pdfBrand;
   const lineHeight = 16;
-  let cursorY = PAGE_HEIGHT - MARGIN_Y;
-
-  if (logoImage) {
-    const scaled = logoImage.scaleToFit(148, 30);
-    page.drawImage(logoImage, {
-      x: MARGIN_X,
-      y: cursorY - scaled.height,
-      width: scaled.width,
-      height: scaled.height,
-    });
-  } else {
-    page.drawText(SECTION13_BRAND_LABEL, {
-      x: MARGIN_X,
-      y: cursorY - 14,
-      font: bold,
-      size: 12,
-      color: text,
-    });
-  }
+  let cursorY = drawPdfBrandMasthead(page, bold, logoImage) - 9;
 
   const senderLines = [
     state.landlord.agentName || state.landlord.landlordName || 'Landlord',
@@ -1422,14 +1222,7 @@ async function createCoverLetterPdf(params: {
     senderY -= 12;
   }
 
-  cursorY -= 56;
-  page.drawLine({
-    start: { x: MARGIN_X, y: cursorY },
-    end: { x: PAGE_WIDTH - MARGIN_X, y: cursorY },
-    thickness: 0.7,
-    color: border,
-  });
-  cursorY -= 38;
+  cursorY = senderY - 10;
 
   const tenantLines = [
     state.tenancy.tenantNames.join(', '),
@@ -1501,7 +1294,7 @@ async function createCoverLetterPdf(params: {
     start: { x: MARGIN_X, y: cursorY },
     end: { x: MARGIN_X + 180, y: cursorY },
     thickness: 0.7,
-    color: border,
+    color: pdfBrand.border,
   });
   cursorY -= 16;
   page.drawText(safeText(state.landlord.agentName || state.landlord.landlordName || 'Landlord'), {
@@ -1513,19 +1306,7 @@ async function createCoverLetterPdf(params: {
   });
 
   if (footer) {
-    page.drawLine({
-      start: { x: MARGIN_X, y: 36 },
-      end: { x: PAGE_WIDTH - MARGIN_X, y: 36 },
-      thickness: 0.5,
-      color: border,
-    });
-    page.drawText(safeText(footer), {
-      x: MARGIN_X,
-      y: 20,
-      font,
-      size: 8,
-      color: muted,
-    });
+    drawPdfBrandFooter(page, font, 1, 1, safeText(footer));
   }
 
   return pdfDoc.save();
@@ -1982,21 +1763,15 @@ function buildConsistencyLines(
 
 function buildChallengeScriptLines(
   state: Section13State,
-  comparables: Section13Comparable[],
   snapshot?: Section13OutputSnapshot | null
 ): string[] {
   const preview = getResolvedPreview(state, snapshot);
-  const grounding = buildComparableGrounding(state, comparables, snapshot);
 
   return [
-    '1. Anchor to evidence',
-    'Say: The proposed rent is based on comparable local properties and the recorded adjustments, not on a percentage increase alone.',
-    '2. Position in the range',
-    `Say: The figure sits ${getMedianPositionFragment(state, snapshot)} and should be judged against the adjusted comparable range recorded in the report.`,
-    '3. Strength of evidence',
-    `Say: The proposal is supported by ${preview?.sourceBackedCount ?? 0} source-backed comparables, with ${preview?.freshComparableCount ?? 0} listings inside the 90-day freshness window.`,
-    '4. Bundle integrity',
-    'Say: The full bundle includes the notice, service record, justification report, Tribunal Argument Summary, and the supporting documents I rely on.',
+    '1. Anchor to evidence. Explain which local properties are comparable and why.',
+    `2. Position in the range. The proposed rent sits ${getMedianPositionFragment(state, snapshot)}.`,
+    `3. Strength of evidence. Identify the ${preview?.sourceBackedCount ?? 0} listings with a source.`,
+    '4. Bundle integrity. Point to the served notice, delivery evidence and relied-on exhibits.',
   ];
 }
 
@@ -2157,12 +1932,15 @@ function buildSection13NextStepText(state: Section13State, snapshot?: Section13O
   return 'Serve Form 4A using the recorded method, keep the market evidence and service record with it, and answer any tenant query from the same figures and comparables.';
 }
 
-function buildPropertyConditionComparisonLines(comparables: Section13Comparable[]): string[] {
+function buildPropertyConditionComparisonBlocks(comparables: Section13Comparable[]): SectionBlock[] {
   if (comparables.length === 0) {
-    return ['No comparable properties have been added yet. Add recent comparables before relying on this sheet.'];
+    return [{
+      heading: 'Comparable evidence',
+      lines: ['No comparable properties have been added yet. Add recent comparables before relying on this sheet.'],
+    }];
   }
 
-  return comparables.flatMap((comparable, index) => {
+  return comparables.map((comparable, index) => {
     const readMeta = (key: string): string => {
       const value = comparable.metadata?.[key];
       return typeof value === 'string' && value.trim().length > 0 ? value.trim() : '';
@@ -2171,35 +1949,62 @@ function buildPropertyConditionComparisonLines(comparables: Section13Comparable[
       ? comparable.adjustments.map((adjustment) => `${adjustment.category}: ${adjustment.reason}`).join('; ')
       : 'No recorded adjustment beyond the saved comparable figure.';
 
-    return [
-      `${index + 1}. Comparable: ${comparable.addressSnippet || 'Address not recorded'} | ${formatCurrency(comparable.adjustedMonthlyEquivalent)} pcm adjusted | ${comparable.distanceMiles ?? 0} miles`,
-      `   Subject property condition: ${readMeta('subjectPropertyCondition') || 'No separate condition note recorded'}.`,
-      `   Comparable condition: ${readMeta('comparableCondition') || 'No separate condition note recorded'}.`,
-      `   Features and furnishings: ${readMeta('featureComparison') || readMeta('furnishingComparison') || 'No separate feature comparison recorded'}.`,
-      `   Size / bedrooms: ${comparable.bedrooms ?? 'Unknown'} bedroom(s).`,
-      `   Adjustment and reason: ${adjustments}`,
-      `   Photos / evidence reference: ${readMeta('photoReference') || comparable.sourceUrl || 'Use the saved comparable source and any supporting photos.'}`,
-    ];
+    return {
+      heading: `${index + 1}. ${comparable.addressSnippet || 'Comparable address not recorded'}`,
+      keepTogether: true,
+      lines: [
+        `Adjusted monthly rent: ${formatCurrency(comparable.adjustedMonthlyEquivalent)}`,
+        `Distance: ${comparable.distanceMiles == null ? 'Not recorded' : `${comparable.distanceMiles} miles`} | Bedrooms: ${comparable.bedrooms ?? 'Not recorded'}`,
+        `Subject property condition: ${readMeta('subjectPropertyCondition') || 'No separate condition note recorded'}.`,
+        `Comparable condition: ${readMeta('comparableCondition') || 'No separate condition note recorded'}.`,
+        `Features and furnishings: ${readMeta('featureComparison') || readMeta('furnishingComparison') || 'No separate feature comparison recorded'}.`,
+        `Adjustment and reason: ${adjustments}`,
+        `Photos / evidence reference: ${readMeta('photoReference') || comparable.sourceUrl || 'Use the saved comparable source and any supporting photos.'}`,
+      ],
+    };
   });
 }
 
-function buildTenantArgumentResponseLines(
+function buildTenantArgumentResponseBlocks(
   state: Section13State,
   comparables: Section13Comparable[],
   snapshot?: Section13OutputSnapshot | null
-): string[] {
+): SectionBlock[] {
   const resolvedState = getSnapshotState(state, snapshot);
   const preview = getResolvedPreview(resolvedState, snapshot);
   const firstComparable = comparables[0];
 
-  return [
-    `1. Tenant argument: Rent increase is too high | Response: Keep the reply anchored to the comparable evidence and the proposed market position. | Evidence to check: justification report, adjusted range, challenge band (${preview?.challengeBandLabel || 'Not available'}). | Document to refer to: Rent Increase Summary and Justification Report.`,
-    `2. Tenant argument: Property condition is worse than comparables | Response: Deal with condition directly and explain any adjustment or why none was required on the saved evidence. | Evidence to check: property condition comparison sheet, photographs, inspection notes. | Document to refer to: Property Condition Comparison Sheet.`,
-    `3. Tenant argument: Comparable properties are not similar | Response: Point to locality, bedroom count, and the nearest source-backed examples${firstComparable?.addressSnippet ? ` such as ${firstComparable.addressSnippet}` : ''}. | Evidence to check: comparable table, distance, source dates. | Document to refer to: Justification Report and Tribunal Argument Summary.`,
-    `4. Tenant argument: Notice served incorrectly | Response: Keep the reply tied to the recorded method, service date, and the same Form 4A that appears in the file. | Evidence to check: proof of service record and service chronology. | Document to refer to: Proof of Service Record and Cover Letter.`,
-    `5. Tenant argument: Start date is invalid | Response: Check the two-month notice rule, tenancy-period alignment, and 52/53-week timing before taking a fixed position. | Evidence to check: preview warnings and date calculations. | Document to refer to: Rent Increase Summary and Justification Report.`,
-    `6. Tenant argument: Tenant cannot afford it | Response: Keep the reply respectful but focused on the tribunal test, which is open-market rent rather than affordability alone. | Evidence to check: open-market comparable evidence and any written proposal for a revised figure or later date. | Document to refer to: Cover Letter and Landlord Response Template.`,
+  const argumentsAndResponses = [
+    ['Rent increase is too high',
+      'Keep the reply anchored to the comparable evidence and the proposed market position.',
+      `Justification report, adjusted range and challenge band (${preview?.challengeBandLabel || 'Not available'}).`,
+      'Rent Increase Summary and Justification Report.'],
+    ['Property condition is worse than comparables',
+      'Deal with condition directly and explain any adjustment or why none was required on the saved evidence.',
+      'Property condition comparison sheet, photographs and inspection notes.',
+      'Property Condition Comparison Sheet.'],
+    ['Comparable properties are not similar',
+      `Point to locality, bedroom count, and the nearest source-backed examples${firstComparable?.addressSnippet ? ` such as ${firstComparable.addressSnippet}` : ''}.`,
+      'Comparable table, distance and source dates.',
+      'Justification Report and Tribunal Argument Summary.'],
+    ['Notice served incorrectly',
+      'Keep the reply tied to the recorded method, service date, and the same Form 4A that appears in the file.',
+      'Proof of service record and service chronology.',
+      'Proof of Service Record and Cover Letter.'],
+    ['Start date is invalid',
+      'Check the two-month notice rule, tenancy-period alignment, and 52/53-week timing before taking a fixed position.',
+      'Preview warnings and date calculations.',
+      'Rent Increase Summary and Justification Report.'],
+    ['Tenant cannot afford it',
+      'Keep the reply respectful but focused on the tribunal test, which is open-market rent rather than affordability alone.',
+      'Open-market comparable evidence and any written proposal for a revised figure or later date.',
+      'Cover Letter and Landlord Response Template.'],
   ];
+  return argumentsAndResponses.map(([argument, response, evidence, documents], index) => ({
+    heading: `${index + 1}. ${argument}`,
+    keepTogether: true,
+    lines: [`Response: ${response}`, `Evidence to check: ${evidence}`, `Documents: ${documents}`],
+  }));
 }
 
 async function buildRentIncreaseSummaryPdf(
@@ -2211,57 +2016,54 @@ async function buildRentIncreaseSummaryPdf(
   const preview = getResolvedPreview(resolvedState, snapshot);
   const findings = buildSection13Findings(resolvedState, getSnapshotComparables(comparables, snapshot), preview || undefined);
 
+  const nextSteps = findings.actions.length
+    ? findings.actions.map(({ label }) => label + '.')
+    : [buildSection13NextStepText(resolvedState, snapshot)];
+  const rentPeriod = frequencyLabel(resolvedState.tenancy.currentRentFrequency);
+  const proposedRent = resolvedState.proposal.proposedRentAmount;
+  const [lower, median, upper, proposed] = [
+    preview?.lowerQuartile,
+    preview?.median,
+    preview?.upperQuartile,
+    preview?.proposedRentMonthly,
+  ];
+  const marketRange = findings.rentCheck.hasMarket && lower != null && median != null && upper != null
+    && proposed != null && lower < upper && median >= lower && median <= upper
+    && [lower, median, upper, proposed].every(Number.isFinite)
+      ? { lower, median, upper, proposed }
+      : undefined;
+
   return createNarrativePdf(
     'Rent Increase Summary',
     [
       {
         variant: 'intro',
         lines: [
-          'This summary keeps the proposed rent increase, service record, and market evidence aligned on one front page.',
           `Property: ${buildPropertyAddress(resolvedState)}`,
           `Tenant(s): ${resolvedState.tenancy.tenantNames.join(', ')}`,
         ],
       },
       {
-        heading: 'Core facts',
+        heading: 'Rent and notice dates',
+        metrics: [
+          { label: 'Current rent', value: formatCurrency(resolvedState.tenancy.currentRentAmount), unit: rentPeriod },
+          { label: 'Proposed rent', value: proposedRent == null ? 'Not entered' : formatCurrency(proposedRent), unit: proposedRent == null ? undefined : rentPeriod, emphasis: true },
+        ],
         lines: [
-          `Current rent: ${formatCurrency(resolvedState.tenancy.currentRentAmount)} ${frequencyLabel(resolvedState.tenancy.currentRentFrequency)}`,
-          `Proposed rent: ${formatCurrency(resolvedState.proposal.proposedRentAmount)} ${frequencyLabel(resolvedState.tenancy.currentRentFrequency)}`,
           `Proposed start date: ${formatDateUk(resolvedState.proposal.proposedStartDate) || 'Not entered'}`,
-          `Service date: ${formatDateUk(resolvedState.proposal.serviceDate) || 'Not recorded'}`,
-          `Evidence strength: ${preview?.evidenceBandLabel || 'Not available'}`,
-          `Challenge band: ${preview?.challengeBandLabel || 'Not available'}`,
-          `Comparable count: ${preview?.marketCalculation?.usedComparableCount ?? preview?.comparableCount ?? comparables.length} used in calculation`,
+          `Service date entered: ${formatDateUk(resolvedState.proposal.serviceDate) || 'Not recorded'}`,
         ],
       },
       {
-        heading: 'Evidence footing',
+        heading: 'Market evidence',
+        marketRange,
         lines: [
           findings.market,
           findings.evidence,
         ],
       },
-      {
-        heading: 'What this file does',
-        lines: [
-          'It keeps Form 4A, the market evidence, and the proof-of-service record together so the proposed increase can be explained consistently.',
-          'If referred to the tribunal, the question is the open-market rent for the property on comparable terms, not simply whether the increase feels large or small.',
-        ],
-      },
-      {
-        heading: 'Service and validity checks',
-        lines: [
-          findings.timing,
-          'Final check before service: use the correct Form 4A, give at least two months\' notice, keep the service method recorded, and make sure the current and proposed rent figures match across the notice and supporting papers.',
-          'If the tenant queries the increase, reply from the same comparable evidence and consider a written agreement if a revised figure or later start date is accepted.',
-        ],
-      },
-      {
-        heading: 'Next step',
-        lines: [
-          buildSection13NextStepText(resolvedState, snapshot),
-        ],
-      },
+      { heading: 'Notice timing', lines: [findings.timing] },
+      { variant: 'callout', heading: findings.headline, lines: nextSteps },
     ],
     'Landlord Heaven | Section 13 rent increase summary'
   );
@@ -2284,10 +2086,7 @@ async function buildPropertyConditionComparisonSheetPdf(
           `Property: ${buildPropertyAddress(resolvedState)}`,
         ],
       },
-      {
-        heading: 'Comparison sheet',
-        lines: buildPropertyConditionComparisonLines(comparables),
-      },
+      ...buildPropertyConditionComparisonBlocks(comparables),
       {
         heading: 'How to use this sheet',
         lines: [
@@ -2317,10 +2116,7 @@ async function buildTenantArgumentResponseGuidePdf(
           `Property: ${buildPropertyAddress(resolvedState)}`,
         ],
       },
-      {
-        heading: 'Argument and response table',
-        lines: buildTenantArgumentResponseLines(resolvedState, comparables, snapshot),
-      },
+      ...buildTenantArgumentResponseBlocks(resolvedState, comparables, snapshot),
       {
         heading: 'Negotiation strategy',
         lines: [
@@ -2367,6 +2163,22 @@ async function buildJustificationReportPdf(
   const resolvedState = getSnapshotState(state, snapshot);
   const preview = getResolvedPreview(resolvedState, snapshot);
   const resolvedComparables = getSnapshotComparables(comparables, snapshot);
+  if (resolvedComparables.length === 0) {
+    return createNarrativePdf(
+      'Rent Increase Justification Report',
+      [
+        { variant: 'intro', lines: ['Market evidence missing', 'Property: ' + buildPropertyAddress(resolvedState)] },
+        {
+          heading: 'Evidence to collect',
+          lines: [
+            'No comparable listings are recorded. There is no market range or median to rely on.',
+            'Keep dated listings for similar properties on comparable terms. Record the source, the asking rent, the location and any differences in size, condition or included charges.',
+          ],
+        },
+      ],
+      'Landlord Heaven | Comparable analysis and justification',
+    );
+  }
   const casePosition = getCasePositionVariants({
     state: resolvedState,
     comparables: resolvedComparables,
@@ -2390,10 +2202,8 @@ async function buildJustificationReportPdf(
     {
       variant: 'intro',
       lines: [
-        'This report assesses the proposed rent against the recorded local comparable evidence, including any weaknesses.',
-        buildConclusionSentence(resolvedState, snapshot),
-        casePosition.justification,
         `Property: ${buildPropertyAddress(resolvedState)}`,
+        casePosition.justification,
       ],
     },
     {
@@ -2403,9 +2213,13 @@ async function buildJustificationReportPdf(
     },
     {
       heading: 'Market position',
+      metrics: preview?.median == null ? undefined : [
+        { label: 'Lower quartile', value: formatCurrency(preview.lowerQuartile), unit: 'per month' },
+        { label: 'Adjusted median', value: formatCurrency(preview.median), unit: 'per month' },
+        { label: 'Upper quartile', value: formatCurrency(preview.upperQuartile), unit: 'per month' },
+      ],
       lines: [
         `Rules version: ${resolvedState.rulesVersion}`,
-        `Adjusted market range: lower quartile ${formatCurrency(preview?.lowerQuartile)} pcm | median ${formatCurrency(preview?.median)} pcm | upper quartile ${formatCurrency(preview?.upperQuartile)} pcm`,
         `Proposed rent: ${formatCurrency(resolvedState.proposal.proposedRentAmount)} ${frequencyLabel(resolvedState.tenancy.currentRentFrequency)} (${formatCurrency(preview?.proposedRentMonthly)} pcm equivalent)`,
         buildMarketPositionSentence(resolvedState, snapshot),
         getDefensibilitySummaryText(resolvedState, snapshot),
@@ -2454,19 +2268,21 @@ async function buildJustificationReportPdf(
       lines: buildComparableOverviewLines(resolvedState, resolvedComparables, snapshot),
     },
     {
-      heading: 'Recorded listing cards',
-      variant: 'comparable_cards',
+      heading: 'Comparable rent register',
       lines: [
-        'These thumbnail cards give the landlord and tenant a quick visual reference for the recorded local listings. Some listings may be context-only or excluded; the comparable schedule below controls which figures are used in the market calculation.',
+        'See the calculation schedule for sources, individual adjustments and listings excluded from the market figures.',
       ],
-      comparableCards: resolvedComparables.slice(0, 8),
+      listingRows: resolvedComparables.slice(0, 8).map((listing) => ({
+        address: (listing.addressSnippet || 'Address not recorded').slice(0, 240),
+        recordedRent: formatCurrency(listing.monthlyEquivalent),
+        adjustedRent: formatCurrency(listing.adjustedMonthlyEquivalent),
+      })),
     },
     {
-      heading: 'Market evidence picture',
+      heading: 'How the market figure was calculated',
       lines: [
         preview?.previewSummary || 'No comparable summary available.',
         ...(preview?.marketCalculation?.explanationText || []),
-        ...buildComparableHighlights(resolvedState, resolvedComparables, snapshot, 6),
       ],
     },
     {
@@ -2530,16 +2346,13 @@ async function buildDefenceGuidePdf(state: Section13State): Promise<Uint8Array> 
       {
         heading: 'Negotiation and settlement',
         lines: [
-          'Stand firm where the comparable evidence is current, consistent, and clearly supports the proposed figure.',
-          'Consider a small concession or later start date where the evidence is mixed or a condition point is fairly raised, but record any agreement in writing so it stays aligned with the notice file.',
+          'If the tenant proposes a different rent or start date, compare it with the evidence and record any settlement in writing.',
         ],
       },
       {
         heading: 'Keep your position consistent',
         lines: [
-          ...buildConsistencyLines(state, [], null),
-          'Be ready to explain property condition, tenancy-period alignment, and how the earliest valid start date was calculated under the post-1 May 2026 rules.',
-          'If service is not valid or cannot be proved, the tribunal may reject or discount the notice file before considering market rent.',
+          'Check the dates on Form 4A against the delivery evidence and rent periods. Gather the records needed to explain any discrepancy.',
         ],
       },
     ],
@@ -2549,6 +2362,22 @@ async function buildDefenceGuidePdf(state: Section13State): Promise<Uint8Array> 
 
 async function buildLandlordResponseTemplatePdf(state: Section13State): Promise<Uint8Array> {
   const preview = state.preview;
+  if (preview?.median == null) {
+    return createNarrativePdf(
+      'Landlord Response Template',
+      [
+        { variant: 'intro', lines: ['Draft preparation only', 'Property: ' + buildPropertyAddress(state)] },
+        {
+          heading: 'Before writing a response',
+          lines: [
+            'Check the tenant’s application for the points they dispute and any deadline for your reply.',
+            'Check the notice and evidence of actual service. Gather the comparable listings and identify the documents that answer each disputed point before making any statement about the market rent.',
+          ],
+        },
+      ],
+      'Tribunal-Ready Rent Increase Pack | Landlord response template',
+    );
+  }
   const casePosition = getCasePositionVariants({ state });
   return createNarrativePdf(
     'Landlord Response Template',
@@ -2659,6 +2488,17 @@ async function buildTribunalArgumentSummaryPdf(
   const preview = getResolvedPreview(resolvedState, snapshot);
   const resolvedComparables = getSnapshotComparables(comparables, snapshot);
   const findings = buildSection13Findings(resolvedState, resolvedComparables, preview || undefined);
+  if (!findings.rentCheck.hasMarket) {
+    return createNarrativePdf(
+      'Tribunal Argument Summary',
+      [
+        { variant: 'intro', lines: ['Property: ' + buildPropertyAddress(resolvedState)] },
+        { heading: 'Market evidence required', lines: [findings.market] },
+        { heading: 'Notice timing', lines: [findings.timing] },
+      ],
+      'Tribunal-Ready Rent Increase Pack | Tribunal argument summary',
+    );
+  }
   const casePosition = getCasePositionVariants({
     state: resolvedState,
     comparables: resolvedComparables,
@@ -2671,14 +2511,14 @@ async function buildTribunalArgumentSummaryPdf(
       {
         variant: 'intro',
         lines: [
-          'This is the landlord’s concise argument brief for the hearing file.',
+          'Private hearing notes for ' + buildPropertyAddress(resolvedState),
           casePosition.argument,
           `Adjusted median market rent: ${formatCurrency(preview?.median)} pcm`,
         ],
       },
       {
-        heading: 'Argument in brief',
-        lines: [casePosition.defensive, ...findings.responseParagraphs],
+        heading: 'Case to explain',
+        lines: [findings.market, findings.timing, ...getSection13LandlordContext(resolvedState)],
       },
       {
         heading: 'Strength of the evidence',
@@ -2688,21 +2528,15 @@ async function buildTribunalArgumentSummaryPdf(
         ],
       },
       {
-        heading: 'Comparable calculation basis',
+        heading: 'Where to find the calculations',
         lines: [
           resolvedState.preview?.marketCalculation?.medianExplanation || 'Comparable basis is not yet available.',
-          ...buildComparableLines(resolvedState, snapshot),
+          'Use the justification report for the source links, individual adjustments and reasons for excluding listings.',
         ],
       },
       {
-        heading: 'If challenged, say this',
-        lines: buildChallengeScriptLines(resolvedState, resolvedComparables, snapshot),
-      },
-      {
-        heading: 'Important limit',
-        lines: [
-          'This summary is a concise argument brief drawn from the saved case facts and comparable analysis. It supports presentation of the case, but it does not guarantee a tribunal outcome.',
-        ],
+        heading: 'Points to cover if challenged',
+        lines: buildChallengeScriptLines(resolvedState, snapshot),
       },
     ],
     'Tribunal-Ready Rent Increase Pack | Tribunal argument summary'
@@ -2724,9 +2558,8 @@ async function buildEvidenceChecklistPdf(state: Section13State, evidenceUploads:
           '[ ] Proof of service record',
           '[ ] Rent increase justification report',
           '[ ] Comparable evidence printout / saved links',
-          '[ ] EPC certificate',
-          '[ ] Gas safety / electrical certificates (if applicable)',
-          '[ ] Local Housing Allowance screenshot',
+          '[ ] Photos or records of property condition where it affects the valuation',
+          '[ ] Correspondence directly relevant to the points disputed',
         ],
       },
       {
@@ -2789,7 +2622,7 @@ async function createBundleCoverPdf(state: Section13State, productType: Section1
           'Prepared for any tenant challenge to the proposed rent under section 13 of the Housing Act 1988.',
           `Recorded service method and date: ${buildServiceMethodLabel(state)} on ${formatDateUk(state.proposal.serviceDate) || 'Not recorded'}.`,
           `Recorded proposed new rent and start date: ${formatCurrency(state.proposal.proposedRentAmount)} ${frequencyLabel(state.tenancy.currentRentFrequency)} from ${formatDateUk(state.proposal.proposedStartDate) || 'Not entered'}.`,
-          'Core exhibits are the signed Form 4A notice, the market-rent justification report, the argument summary, the service record, and the supporting response materials relied on by the landlord.',
+          'Check the notice and service record against the signed notice actually served. The index lists the rent analysis and any exhibits included in this PDF.',
         ],
       },
     ],
@@ -2822,6 +2655,7 @@ async function mergePdfArtifacts(
   const warnings: string[] = [];
   const bundlePdf = await PDFDocument.create();
   const artifacts: BundleArtifact[] = [];
+  const bookmarks: { title: string; page: PDFPage }[] = [];
 
   const addPdf = async (
     title: string,
@@ -2835,6 +2669,10 @@ async function mergePdfArtifacts(
     const source = await PDFDocument.load(bytes);
     const copiedPages = await bundlePdf.copyPages(source, source.getPageIndices());
     copiedPages.forEach((page) => bundlePdf.addPage(page));
+    if (copiedPages.length > 0) bookmarks.push({
+      title: extra?.exhibitLabel ? `${extra.exhibitLabel} – ${title}` : title,
+      page: copiedPages[0],
+    });
     artifacts.push({
       title,
       logicalSection,
@@ -2945,6 +2783,7 @@ async function mergePdfArtifacts(
     }
   }
 
+  addPdfSectionBookmarks(bundlePdf, bookmarks);
   return {
     bundleBytes: await bundlePdf.save(),
     bundleArtifacts: artifacts,
@@ -3215,10 +3054,17 @@ async function buildSection13BundleDocuments(params: {
     const rightIndex = SECTION13_BUNDLE_SOURCE_DOCUMENT_TYPES.indexOf(right.document_type as any);
     return (leftIndex === -1 ? Number.MAX_SAFE_INTEGER : leftIndex) - (rightIndex === -1 ? Number.MAX_SAFE_INTEGER : rightIndex);
   });
+  const tribunalDocumentTypes = new Set([
+    'section13_form_4a',
+    'section13_justification_report',
+    'section13_proof_of_service_record',
+  ]);
+  const tribunalDocuments = sortedSourceDocuments.filter((doc) => tribunalDocumentTypes.has(doc.document_type));
+  const landlordDocuments = sortedSourceDocuments.filter((doc) => !tribunalDocumentTypes.has(doc.document_type));
 
   const coverPdf = await createBundleCoverPdf(resolvedState, productType);
   const docArtifacts = await Promise.all(
-    sortedSourceDocuments.map(async (doc): Promise<BundleArtifact> => ({
+    tribunalDocuments.map(async (doc): Promise<BundleArtifact> => ({
       title: doc.title,
       logicalSection:
         doc.document_type === 'section13_form_4a'
@@ -3269,7 +3115,7 @@ async function buildSection13BundleDocuments(params: {
   const { bundleBytes, bundleArtifacts, warnings } = await mergePdfArtifacts(
     coverPdf,
     indexPdf,
-    sortedSourceDocuments,
+    tribunalDocuments,
     evidenceFiles
   );
 
@@ -3284,10 +3130,14 @@ async function buildSection13BundleDocuments(params: {
     pdf: Buffer.from(bundleBytes),
   };
 
-  const zipBytes = await createZipBundle([...sortedSourceDocuments, bundlePdfDocument], evidenceFiles);
+  const zipBytes = await createZipBundle([
+    ...tribunalDocuments,
+    bundlePdfDocument,
+    ...landlordDocuments.map((doc) => ({ ...doc, file_name: 'landlord-working-papers/' + doc.file_name })),
+  ], evidenceFiles);
   const zipDocument: Section13PersistableDocument = {
     title: 'Tribunal bundle ZIP',
-    description: 'ZIP export containing the merged bundle and all supporting files.',
+    description: 'The indexed bundle, evidence and a separate folder for the landlord’s working papers.',
     category: 'evidence',
     document_type: 'section13_tribunal_bundle_zip',
     file_name: `section13-tribunal-bundle-${caseId}.zip`,

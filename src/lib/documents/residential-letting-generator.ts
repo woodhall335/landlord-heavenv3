@@ -3735,12 +3735,7 @@ function buildEnglandRoomLetSummarySections(
       bullets: buildEnglandSetupChecks('england_lodger_agreement', shared, decision, status),
     }),
     createSection({
-      heading: 'What This Pack Does',
-      bullets: [
-        'Protects the shared-home arrangement with clear room-let, key, and house-rule records.',
-        'Helps avoid avoidable disputes over guests, cleaning, shared-space use, and hand-back.',
-        'Keeps the room-let file complete if conduct, notice, or move-out issues arise later.',
-      ],
+      heading: 'Before signing',
       paragraphs: [
         `Supporting documents included: ${buildTenancySummarySupportList('england_lodger_agreement').join('; ')}.`,
         status.label === 'READY TO SIGN'
@@ -3762,17 +3757,14 @@ function buildEnglandKeysHandoverSections(
       heading: 'Handover Summary',
       rows: [
         { label: 'Start date', value: shared.tenancy_start_date },
-        { label: 'Keys and access devices', value: firstNonEmpty(facts.key_holders_summary, facts.key_return_expectations, 'Record keys, fobs, alarms, and any concierge access devices here.') },
-      ],
-      paragraphs: [
-        'Use this record to keep the handover clear from the start and to avoid later disputes over keys, access devices, and what was provided at move-in.',
+        { label: 'Keys and access arrangements recorded', value: firstNonEmpty(facts.key_holders_summary, facts.key_return_expectations, 'Complete at handover.') },
       ],
     }),
     createSection({
       heading: 'Practical Checks',
       bullets: [
-        'Record the number of keys, fobs, gate controls, or alarm codes handed over.',
-        'Confirm meter readings, appliance instructions, and any property-specific access rules on the handover date.',
+        'List each key, fob and remote issued. Record the quantity, recipient and anything still to be supplied.',
+        'Record whether access instructions were supplied. Pass codes separately and leave them out of this record.',
         'Keep the signed or acknowledged handover record with the main agreement and any inventory or move-in photos.',
       ],
     }),
@@ -3795,10 +3787,16 @@ function buildEnglandUtilitiesHandoverSections(shared: SharedResidentialData): T
     }),
     createSection({
       heading: 'Opening Readings and Account Handover',
+      table: {
+        columns: ['Meter', 'Opening reading', 'Reading date', 'Supplier'],
+        rows: [
+          ['Electricity', firstNonEmpty(facts.meter_reading_electric) || '', '', ''],
+          ['Gas', firstNonEmpty(facts.meter_reading_gas) || '', '', ''],
+          ['Water', firstNonEmpty(facts.meter_reading_water) || '', '', ''],
+        ],
+      },
       bullets: [
-        'Record opening meter readings and photographs where relevant at the start of the occupation.',
-        'Note current suppliers, council tax reference details, and any service account numbers that need transferring.',
-        'Keep this sheet with the agreement, handover record, and any check-in paperwork.',
+        'Mark any meter that does not apply. Keep dated photos and confirm which accounts need to transfer.',
       ],
     }),
   ]);
@@ -3811,35 +3809,30 @@ function buildEnglandPetRequestAddendumSections(shared: SharedResidentialData): 
     createSection({
       heading: 'Pet Request Record',
       rows: [
-        { label: 'Property', value: shared.property_address },
-        { label: 'Tenant(s)', value: shared.tenant_names },
         { label: 'Pets authorised at the start', value: yesNoText(facts.pets_allowed) },
-        { label: 'Current smoking policy', value: buildEnglandSmokingPolicyText(facts.smoking_allowed) },
+        { label: 'Pet and date requested', value: '________________________________________' },
+        { label: 'Decision and date communicated', value: '________________________________________' },
+        { label: 'Conditions of consent or reasons given', value: '________________________________________' },
       ],
       paragraphs: [
-        'Use this addendum to record the tenant request, the landlord decision, any conditions attached to consent, and the date the request was decided.',
-        'If a pet is approved, keep the signed addendum with the tenancy agreement, inventory, and any cleaning or damage notes that may matter later so the tenancy file stays complete.',
+        'Keep the request and written decision with the tenancy agreement.',
       ],
     }),
   ]);
 }
 
-function buildEnglandVariationRecordSections(
-  product: EnglandAssuredResidentialProduct,
-  shared: SharedResidentialData
-): TemplateSection[] {
+function buildEnglandVariationRecordSections(product: EnglandAssuredResidentialProduct): TemplateSection[] {
   return cleanTemplateSections([
     createSection({
-      heading: 'Variation Record Purpose',
+      heading: 'Agreed variation',
       rows: [
         { label: 'Underlying product', value: formatEnglandProductLabel(product) },
-        { label: 'Property', value: shared.property_address },
-        { label: 'Landlord', value: shared.landlord_name },
-        { label: 'Tenant(s)', value: shared.tenant_names },
+        { label: 'Agreement or clause affected', value: '________________________________________' },
+        { label: 'Agreed change', value: '________________________________________' },
+        { label: 'Effective date', value: '________________________________________' },
       ],
       paragraphs: [
-        'Use this record to note agreed changes after the tenancy starts without losing the original signed paperwork.',
-        'Any important change should be dated, signed where appropriate, and stored with the main tenancy file so later enforcement or possession work does not depend on conflicting informal notes.',
+        'Keep the signed variation with the original agreement and give both parties a copy.',
       ],
     }),
   ]);
@@ -4355,7 +4348,7 @@ async function generateModernEnglandPack(
             fileName: 'england-tenancy-setup-summary.pdf',
             category: 'guidance',
             natureOfDocument: 'Tenancy setup summary',
-            intro: 'Use this summary as the front sheet for the tenancy file so the readiness position, key checks, and next step are easy to understand at a glance.',
+            intro: 'Check the outstanding items before signing or handing over the property.',
             sections: buildEnglandTenancySetupSummarySections(
               product as 'england_standard_tenancy_agreement' | 'england_premium_tenancy_agreement',
               shared,
@@ -4374,7 +4367,7 @@ async function generateModernEnglandPack(
             fileName: 'england-hmo-setup-summary.pdf',
             category: 'guidance',
             natureOfDocument: 'HMO setup summary',
-            intro: 'Use this summary as the front sheet for the HMO or shared-house file so the sharer position, operational risks, and next step stay clear.',
+            intro: 'Check the named occupiers, the records for the shared areas and the items still open before move-in.',
             sections: buildEnglandHmoSetupSummarySections(shared, draftingDecision),
           })
         );
@@ -4389,7 +4382,7 @@ async function generateModernEnglandPack(
             fileName: 'england-room-let-summary.pdf',
             category: 'guidance',
             natureOfDocument: 'Room let summary',
-            intro: 'Use this summary as the front sheet for the shared-home file so the room-let position, key controls, and next step are easy to follow.',
+            intro: 'Check the room, shared areas and outstanding actions before the lodger moves in.',
             sections: buildEnglandRoomLetSummarySections(shared, draftingDecision),
           })
         );
@@ -4552,7 +4545,7 @@ async function generateModernEnglandPack(
             fileName: 'england-keys-handover-record.pdf',
             category: 'checklist',
             natureOfDocument: 'Handover record',
-            intro: 'Use this handover record alongside the agreement to note keys, fobs, alarm codes, and the points confirmed at move-in.',
+            intro: 'Record the keys and fobs actually issued, who received them and on which date. Pass any access codes separately.',
             sections: buildEnglandKeysHandoverSections(product, shared),
             executionStatement: 'Keep this handover record with the agreement, inventory, and any move-in photographs or check-in notes.',
           })
@@ -4568,7 +4561,7 @@ async function generateModernEnglandPack(
             fileName: 'england-utilities-handover-sheet.pdf',
             category: 'checklist',
             natureOfDocument: 'Utilities handover sheet',
-            intro: 'Use this sheet to record utility responsibility, supplier details, opening meter readings, and anything handed over to the tenant.',
+            intro: 'Read the meters together at handover where possible. Record the date, readings, supplier and who pays each bill.',
             sections: buildEnglandUtilitiesHandoverSections(shared),
             executionStatement: 'Keep this sheet with the handover record, supplier correspondence, and any meter-reading photos.',
           })
@@ -4600,12 +4593,11 @@ async function generateModernEnglandPack(
             fileName: 'england-tenancy-variation-record.pdf',
             category: 'schedule',
             natureOfDocument: 'Variation record',
-            intro: 'Use this record to log agreed changes after the main agreement is signed, so the tenancy file stays clear and up to date.',
+            intro: 'Record the clause or arrangement being changed, the agreed wording and the date it starts. Keep a copy signed by the parties.',
             sections: buildEnglandVariationRecordSections(
               (product === 'england_lodger_agreement'
                 ? 'england_standard_tenancy_agreement'
                 : product) as EnglandAssuredResidentialProduct,
-              shared
             ),
             executionStatement: 'Any material change should be dated and retained with the tenancy file.',
           })
@@ -4621,7 +4613,7 @@ async function generateModernEnglandPack(
             fileName: 'england-premium-management-schedule.pdf',
             category: 'schedule',
             natureOfDocument: 'Management schedule',
-            intro: 'This Premium schedule records the operational and management detail that sits behind the main agreement.',
+            intro: 'Record who receives repair reports, who arranges access and where inspection and key records are kept.',
             sections: buildEnglandPremiumManagementScheduleSections(shared),
             executionStatement: 'Keep this schedule with the Premium agreement and handover file.',
           })
@@ -4637,7 +4629,7 @@ async function generateModernEnglandPack(
             fileName: 'england-student-move-out-schedule.pdf',
             category: 'schedule',
             natureOfDocument: 'Student move-out schedule',
-            intro: 'This schedule records the practical end-of-term, guarantor, and replacement details for the tenancy.',
+            intro: 'Use this schedule for a proposed replacement occupier, any guarantor arrangements and the practical handover when the tenancy ends.',
             sections: buildEnglandStudentMoveOutScheduleSections(shared),
             executionStatement: 'Keep this schedule with the student agreement, any guarantor deed, and the check-out file.',
           })
@@ -4653,7 +4645,7 @@ async function generateModernEnglandPack(
             fileName: 'england-hmo-house-rules-appendix.pdf',
             category: 'schedule',
             natureOfDocument: 'House rules appendix',
-            intro: 'This appendix records the practical communal-area and shared-house rules for the tenancy.',
+            intro: 'Give the agreed shared-area rules to each occupier and record any property-specific instructions here.',
             sections: buildEnglandHmoHouseRulesSections(shared),
             executionStatement: 'Keep this appendix with the HMO / shared-house agreement and any property-management notes.',
           })
@@ -4669,7 +4661,7 @@ async function generateModernEnglandPack(
             fileName: 'england-lodger-house-rules-appendix.pdf',
             category: 'schedule',
             natureOfDocument: 'House rules appendix',
-            intro: 'This appendix records the practical shared-home rules and room-let expectations for the room let.',
+            intro: 'Agree the arrangements for guests, quiet hours, cleaning and use of shared spaces before handing over the room.',
             sections: buildEnglandLodgerHouseRulesAppendixSections(shared),
             executionStatement: 'Store the appendix alongside the lodger agreement, checklist, and key handover record.',
           })

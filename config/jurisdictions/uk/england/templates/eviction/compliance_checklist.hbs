@@ -30,10 +30,14 @@ body.lh-support-doc.lh-compliance-review .s8-artwork {width:72px;height:64px;} b
       <path class="accent" d="M82 95l5 5 10-12" fill="none"/>
     </svg>
 </div>
+{{#if possession_overview}}
+{{> possession_overview checks_on_this_page=true}}
+{{else}}
 <p>
 <strong>{{status_label}}</strong>
 </p>
 <p>{{next_step_text}}</p>
+{{/if}}
 <table class="facts">
 <tr>
 <td>Property</td>
@@ -45,14 +49,32 @@ body.lh-support-doc.lh-compliance-review .s8-artwork {width:72px;height:64px;} b
 </tr>
 <tr>
 <td>Notice</td>
-<td>{{notice_name}}</td>
+<td>{{#if reported_served_notice}}Check the notice the tenant received{{else}}{{notice_name}}{{/if}}</td>
 </tr>
 </table>
-{{#if court_pack_validation_summary}}<div class="action-box">
+{{#if possession_overview}}
+{{#if unresolved_checks.length}}
+<h2>Checks to resolve before relying on the pack</h2>
+<div class="items">{{#each unresolved_checks}}<div class="item {{severity}}">
+<strong>{{#if (eq severity "critical")}}Issue blocker{{else}}Check required{{/if}}</strong>
+<h3>{{title}}</h3>
+<p>{{detail}}</p>
+{{#unless @first}}{{#if action}}<p><strong>Action:</strong> {{action}}</p>{{/if}}{{/unless}}
+</div>{{/each}}</div>
+{{/if}}
+{{#if recorded_compliance_items.length}}
+<h2>Recorded in the case answers</h2>
+<div class="items">{{#each recorded_compliance_items}}<div class="item">
+<h3>{{title}}</h3>
+<p>{{detail}}</p>
+</div>{{/each}}</div>
+{{/if}}
+{{else}}
+{{#unless reported_served_notice}}{{#if court_pack_validation_summary}}<div class="action-box">
 <h3>Dates used in this pack</h3>
 <p>Deemed service: {{format_date court_pack_validation_summary.deemed_service_date "long"}}. Earliest proceedings: {{format_date court_pack_validation_summary.earliest_proceedings_date "long"}}.</p>
 <p>Automatic date and consistency checks do not verify your evidence or establish that the notice has been served.</p>
-</div>{{/if}}
+</div>{{/if}}{{/unless}}
 <p>{{#if key_risk_titles.length}}Check the flagged risks below before use.{{else}}Confirm the recorded evidence before use.{{/if}}</p>
 <h2>Readiness check</h2>
 <div class="items">{{#each compliance_status_items}}<div class="item {{severity}}">
@@ -61,5 +83,6 @@ body.lh-support-doc.lh-compliance-review .s8-artwork {width:72px;height:64px;} b
 <p>{{detail}}</p>
 {{#unless (eq severity "ok")}}<p><strong>Action:</strong> {{action}}</p>{{/unless}}
 </div>{{/each}}</div>
+{{/if}}
 </body>
 </html>

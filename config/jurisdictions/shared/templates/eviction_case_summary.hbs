@@ -5,10 +5,28 @@
 <title>{{pack_summary_title}}</title>
 <style>{{{print_css}}}
 @page {size:A4;margin:16mm;} body {font:9.7pt/1.4 Arial,sans-serif;color:#261b38;} h1 {text-align:left;font-size:20pt;line-height:1.2;margin:12px 0;} h2 {font-size:11pt;text-align:left;break-after:avoid;margin:14px 0 6px;} .status {background:#f3effa;padding:10px;border-left:3px solid #60389b;} table {width:100%;border-collapse:collapse;} td {padding:4px;border-bottom:1px solid #e7e1ee;vertical-align:top;} td:first-child {width:32%;font-weight:bold;} .risk {break-inside:avoid;margin:7px 0;padding:7px;background:#fff9eb;} .check {break-inside:avoid;} .check p {margin:4px 0;} .muted {color:#655b72;} .summary-footer {break-inside:avoid;} body.lh-support-doc.lh-case-summary p {margin:.3em 0;} body.lh-support-doc.lh-case-summary h2 {margin:10px 0 5px;}
+.lh-case-summary-kicker {
+  margin: 0 0 4pt;
+  font-size: 8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--lh-brand);
+}
 </style>
 </head>
 <body class="lh-case-summary">
-<h1>{{pack_summary_title}}</h1>
+<header class="lh-case-cover">
+  <div class="lh-case-cover-title">
+    {{#if pack_stage_label}}<div class="lh-case-summary-kicker">Case summary · {{pack_stage_label}}</div>{{/if}}
+    <h1>{{#if (eq pack_stage "stage1")}}Notice &amp; service{{else if (eq pack_stage "stage2")}}Court &amp; possession{{else}}{{pack_summary_title}}{{/if}}</h1>
+    {{#if property_address}}<p>{{property_address}}</p>{{/if}}
+  </div>
+  <dl class="lh-case-cover-parties">
+    <div><dt>Landlord</dt><dd>{{landlord_full_name}}{{#if landlord_2_name}}, {{landlord_2_name}}{{/if}}</dd></div>
+    <div><dt>Tenant(s)</dt><dd>{{tenant_full_name}}{{#if tenant_2_name}}, {{tenant_2_name}}{{/if}}</dd></div>
+  </dl>
+</header>
 <div class="status">
 <strong>{{status_label}}</strong>
 <p>{{next_step_text}}</p>
@@ -17,27 +35,15 @@
 <h2>Case at a glance</h2>
 <table>
 <tr>
-<td>Property</td>
-<td>{{property_address}}</td>
-</tr>
-<tr>
-<td>Landlord</td>
-<td>{{landlord_full_name}}{{#if landlord_2_name}}, {{landlord_2_name}}{{/if}}</td>
-</tr>
-<tr>
-<td>Tenant(s)</td>
-<td>{{tenant_full_name}}{{#if tenant_2_name}}, {{tenant_2_name}}{{/if}}</td>
-</tr>
-<tr>
 <td>Grounds</td>
 <td>{{grounds_summary_text}}</td>
 </tr>{{#if has_arrears_grounds}}<tr>
-<td>Current arrears</td>
-<td>{{currency current_arrears_total}} - keep the rent account current</td>
+<td>Arrears recorded in the pack</td>
+<td>{{currency current_arrears_total}}. Reconcile the rent account before relying on this figure.</td>
 </tr>{{/if}}{{#if (hasValue notice_served_date)}}<tr>
-<td>Notice service date recorded</td>
+<td>{{#if reported_served_notice}}Service date reported by the landlord{{else}}Notice service date recorded{{/if}}</td>
 <td>{{format_date notice_served_date "long"}}</td>
-</tr>{{/if}}{{#if (hasValue court_pack_validation_summary.deemed_service_date)}}<tr>
+</tr>{{/if}}{{#unless reported_served_notice}}{{#if (hasValue court_pack_validation_summary.deemed_service_date)}}<tr>
 <td>Deemed service date used</td>
 <td>{{format_date court_pack_validation_summary.deemed_service_date "long"}}</td>
 </tr>{{/if}}{{#if (hasValue notice_expiry_date)}}<tr>
@@ -46,20 +52,21 @@
 </tr>{{/if}}{{#if (hasValue earliest_proceedings_date)}}<tr>
 <td>Earliest proceedings date</td>
 <td>{{format_date earliest_proceedings_date "long"}}</td>
-</tr>{{/if}}{{#if court_name}}<tr>
+</tr>{{/if}}{{/unless}}{{#if court_name}}<tr>
 <td>Court recorded</td>
 <td>{{court_name}}</td>
 </tr>{{/if}}</table>
 <h2>Points to resolve or keep under review</h2>{{#if key_risk_titles.length}}{{#each compliance_status_items}}{{#unless (eq severity "ok")}}<div class="risk">
 <strong>{{title}}</strong>
 <p>{{detail}}</p>
-<p>
-<strong>Action:</strong> {{action}}</p>
+{{#unless (eq action ../next_step_text)}}<p><strong>Action:</strong> {{action}}</p>{{/unless}}
 </div>{{/unless}}{{/each}}{{else}}<p>No blocker was identified by the automatic checks from the answers supplied. Confirm the underlying evidence before service or issue.</p>{{/if}}
-<h2>Recorded compliance checks</h2>{{#each compliance_status_items}}{{#if (eq severity "ok")}}{{#unless (eq title "Notice timeline recorded")}}<div class="check">
+{{#if recorded_compliance_items.length}}
+<h2>Recorded compliance checks</h2>{{#each recorded_compliance_items}}<div class="check">
 <p>
 <strong>{{title}}:</strong> {{detail}}</p>
-</div>{{/unless}}{{/if}}{{/each}}
+</div>{{/each}}
+{{/if}}
 
 </body>
 </html>

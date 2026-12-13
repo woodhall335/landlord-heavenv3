@@ -27,7 +27,13 @@
 
 import { NextResponse } from 'next/server';
 import { createAdminClient, tryGetServerUser } from '@/lib/supabase/server';
-import { htmlToPdf, pdfBytesToPreviewThumbnail, compileTemplate, loadTemplate } from '@/lib/documents/generator';
+import {
+  applyPremiumSupportDocumentTheme,
+  compileTemplate,
+  htmlToPdf,
+  loadTemplate,
+  pdfBytesToPreviewThumbnail,
+} from '@/lib/documents/generator';
 import { deriveCanonicalJurisdiction, type CanonicalJurisdiction } from '@/lib/types/jurisdiction';
 import {
   buildMoneyClaimGenerationInput,
@@ -385,17 +391,15 @@ export async function GET(
       claimant_reference: moneyClaimCase.claimant_reference || caseId.slice(0, 8).toUpperCase(),
     };
 
-    // Generate HTML content
     let html: string;
     try {
       const content = loadTemplate(templatePath);
-      html = compileTemplate(content, templateData);
+      html = applyPremiumSupportDocumentTheme(compileTemplate(content, templateData), templatePath, templateData);
     } catch (templateError: any) {
       console.error('[Money-Claim-Thumbnail] Template error:', templateError);
       return errorResponse('TEMPLATE_ERROR', `Failed to compile template: ${templateError.message}`, 500);
     }
 
-    // Render the same HTML source to a real PDF first, then thumbnail the PDF.
     const pdfBytes = await htmlToPdf(html);
     const thumbnail = await pdfBytesToPreviewThumbnail(pdfBytes, {
       quality: 75,

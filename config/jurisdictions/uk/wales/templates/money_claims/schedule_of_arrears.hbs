@@ -2,14 +2,18 @@
 <p><em>Wales - Renting Homes (Wales) Act 2016</em></p>
 <p>Claim reference: {{claimant_reference}}</p>
 
-<table border="1" cellpadding="6" cellspacing="0" width="100%">
+<dl class="lh-ledger-metrics lh-ledger-metrics--total">
+  <div class="lh-ledger-balance"><dt>Total arrears</dt><dd>{{currency arrears_total}}</dd></div>
+</dl>
+
+<table class="arrears-table">
   <thead>
     <tr>
       <th>Period</th>
       <th>Due date</th>
-      <th>Amount due</th>
-      <th>Amount paid</th>
-      <th>Arrears</th>
+      <th class="amount">Amount due</th>
+      <th class="amount">Amount paid</th>
+      <th class="amount">Arrears</th>
     </tr>
   </thead>
   <tbody>
@@ -17,15 +21,13 @@
     <tr>
       <td>{{period}}</td>
       <td>{{due_date}}</td>
-      <td>{{currency amount_due}}</td>
-      <td>{{currency amount_paid}}</td>
-      <td>{{currency arrears}}</td>
+      <td class="amount">{{currency amount_due}}</td>
+      <td class="amount">{{currency amount_paid}}</td>
+      <td class="amount">{{currency arrears}}</td>
     </tr>
     {{/each}}
   </tbody>
 </table>
-
-<p><strong>Total arrears:</strong> {{currency arrears_total}}</p>
 
 {{#if schedule_calculation_notes.length}}
 <div>

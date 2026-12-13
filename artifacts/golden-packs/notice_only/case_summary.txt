@@ -1,42 +1,38 @@
-CASE ID
-golden-notice-only-001
-JURISDICTION
-england
-GENERATED
-7 December 2026
-Case Summary — Stage 1 Notice & Service
-REVIEW RISKS BEFORE SERVICE
-Serve the notice correctly using the service instructions in this pack.
-Check the supporting records, dates and service evidence before relying on this pack. Automatic checks do
-not verify the underlying evidence.
-Case at a glance
-Property
+Page 1 of 1 Landlord Heaven
+CASE SUMMARY · STAGE 1
+Notice & service
 16 Willow Mews York YO24 3HX
 Landlord
 Daniel Mercer
 Tenant(s)
 Ivy Carleton
-Grounds
-Ground 8 (mandatory), Ground 10 (discretionary)
-Current arrears
-£3600.00 - keep the rent account current
-Notice service date recorded
-7 December 2026
-Deemed service date used
-9 December 2026
-Notice expiry date
-6 January 2027
-Earliest proceedings date
-6 January 2027
-Court recorded
-Central London County Court
+REVIEW RISKS BEFORE SERVICE
+Serve the notice correctly using the service instructions in this pack.
+Check the supporting records, dates and service evidence before relying on this pack. Automatic
+checks do not verify the underlying evidence.
+Case at a glance
+Grounds Ground 8 (mandatory), Ground 10 (discretionary)
+Arrears recorded in the pack £3600.00. Reconcile the rent account before relying on this figure.
+Notice service date recorded 13 December 2026
+Deemed service date used 16 December 2026
+Notice expiry date 13 January 2027
+Earliest proceedings date 13 January 2027
+Court recorded Central London County Court
 Points to resolve or keep under review
 Ground 8 threshold exactly met
 Any further payment may take the balance below the mandatory threshold.
 Action: Update the rent account before service, issue and the hearing; review the other grounds.
 Recorded compliance checks
-Deposit compliance recorded: Deposit protection and prescribed information are recorded with TDS on 15
-January 2024.
+Deposit compliance recorded: Deposit protection and prescribed information are recorded with TDS on
+15 January 2024.
 Gas safety evidence recorded: Gas safety evidence is recorded on 10 January 2024.
 EPC record recorded: EPC evidence is recorded.
 How to Rent record recorded: How to Rent service is recorded on 15 January 2024.
+CASE ID
+golden-notice-only-001
+JURISDICTION
+england
+GENERATED
+13 December 2026
+
+-- 1 of 1 --

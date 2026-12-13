@@ -1,66 +1,56 @@
+Page 1 of 2 Landlord Heaven
+HMO Setup Summary
+Check the named occupiers, the records for the shared areas and the items still open before move-in.
+Property
+12 Example Street, London, SW1A 1AA
+Landlord
+Jane Landlord
+Tenant(s)
+Nina Sharer, Owen Sharer, Priya Sharer, Reece
+Sharer
+HMO Setup Summary
+This summary keeps the shared-house file focused on the operational points that most often cause dispute,
+inconsistency, or licensing trouble later.
+Property 12 Example Street, London, SW1A 1AA
+Tenant group Nina Sharer, Owen Sharer, Priya Sharer, Reece Sharer
+Tenancy start date 2 May 2026
+HMO / licensing status Currently licensed
+Number of sharers / rooms 5
+Communal areas Kitchen, lounge, bathroom, and garden
+Bills included Gas, Electricity, Internet / broadband
+Cleaning arrangement Professional cleaner
+Fire safety notes Do not tamper with detectors and keep escape routes clear.
+Status READY TO SIGN
+This agreement forms the core of the tenancy record and the HMO / shared-house rules appendix should
+be kept with it as the practical house-management record.
+Status meaning: the sharer, licensing, and communal-management facts currently recorded are aligned
+enough for signature.
+If the tenancy is not set up clearly and consistently, it can affect how issues are handled later, including
+possession.
+Key Risks
+Core party, property, payment, and start-date details are recorded clearly.
+Deposit support documents are included so the protection record can stay with the file.
+The shared-house rules appendix is included so communal living expectations stay with the main
+tenancy file.
+Right to rent checks are recorded for 25 April 2026.
 CASE ID
 golden-hmo-tenancy-001
 JURISDICTION
 England
 GENERATED
-7 December 2026
-HMO Setup Summary
-Use this summary as the front sheet for the HMO or shared-house file so the sharer position,
-operational risks, and next step stay clear.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane
-Landlord
-TENANT(S)
-Nina Sharer, Owen Sharer, Priya
-Sharer, Reece Sharer
-Record details
-1. HMO Setup Summary
-This summary keeps the shared-house file focused on the operational points that most often cause dispute,
-inconsistency, or licensing trouble later.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-TENANT GROUP
-Nina Sharer, Owen Sharer, Priya Sharer, Reece Sharer
-TENANCY START DATE
-2 May 2026
-HMO / LICENSING
-STATUS
-Currently licensed
-NUMBER OF SHARERS /
-ROOMS
-5
-COMMUNAL AREAS
-Kitchen, lounge, bathroom, and garden
-BILLS INCLUDED
-Gas, Electricity, Internet / broadband
-CLEANING
-ARRANGEMENT
-Professional cleaner
-FIRE SAFETY NOTES
-Do not tamper with detectors and keep escape routes clear.
-STATUS
-READY TO SIGN
-This agreement forms the core of the tenancy record and the HMO / shared-house rules appendix should be kept
-with it as the practical house-management record.
+13 December 2026
 
-Status meaning: the sharer, licensing, and communal-management facts currently recorded are aligned enough
-for signature.
-If the tenancy is not set up clearly and consistently, it can affect how issues are handled later, including
-possession.
-2. Key Risks
-Core party, property, payment, and start-date details are recorded clearly.
-Deposit support documents are included so the protection record can stay with the file.
-The shared-house rules appendix is included so communal living expectations stay with the main tenancy
-file.
-Right to rent checks are recorded for 25 April 2026.
-3. What This Pack Does
-Supporting documents included: Main tenancy agreement; Pre-tenancy checklist; Keys and handover record;
-Utilities and meter handover sheet; Pet request / consent addendum; Tenancy variation record; HMO / shared-
-house rules appendix.
-Next step: sign the agreement, confirm house rules with the tenant group, and keep the appendix with the signed
-file.
+-- 1 of 2 --
+
+Page 2 of 2 Landlord Heaven
+What This Pack Does
+Supporting documents included: Main tenancy agreement; Pre-tenancy checklist; Keys and handover
+record; Utilities and meter handover sheet; Pet request / consent addendum; Tenancy variation record;
+HMO / shared-house rules appendix.
+Next step: sign the agreement, confirm house rules with the tenant group, and keep the appendix with the
+signed file.
 Sets up the shared-house tenancy clearly and keeps communal expectations in one place.
 Helps avoid avoidable disputes over cleaning, guests, waste, safety, and shared-space use.
 Supports later enforcement or possession if the tenancy file has to be relied on.
+
+-- 2 of 2 --

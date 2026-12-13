@@ -2,7 +2,7 @@
   ============================================================================
   HEARING CHECKLIST
   ============================================================================
-  Court-facing hearing preparation checklist for England Section 8 cases.
+  Landlord's hearing preparation checklist for England Section 8 cases.
 --}}
 
 <!DOCTYPE html>
@@ -47,7 +47,6 @@
 
     .summary-box,
     .timeline-box,
-    .section,
     .warning-box {
       page-break-inside: avoid;
       break-inside: avoid;
@@ -56,8 +55,8 @@
     .summary-box,
     .timeline-box,
     .warning-box {
-      margin-bottom: 1.25em;
-      padding: 1em;
+      margin-bottom: 0.9em;
+      padding: 0.75em;
       border: 1px solid #d8d8d8;
       background: #fafafa;
     }
@@ -77,7 +76,7 @@
     }
 
     .section {
-      margin-bottom: 1.4em;
+      margin-bottom: 0.9em;
     }
 
     .section h3 {
@@ -96,17 +95,18 @@
 
     .checklist li {
       position: relative;
-      padding: 0.6em 0 0.6em 1.8em;
+      padding: 0.35em 0 0.35em 1.8em;
       border-bottom: 1px solid #ececec;
+      break-inside: avoid;
     }
 
     .checklist li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 0.72em;
-      width: 12px;
-      height: 12px;
+      top: 0.5em;
+      width: 9px;
+      height: 9px;
       border: 1.5px solid #1a1a1a;
       border-radius: 3px;
       background: white;
@@ -135,8 +135,10 @@
 <body class="lh-possession-hearing-guide">
   <div class="header">
     <h1>Hearing Preparation Guide</h1>
-    <h2>Prepare the hearing file, {{#if has_arrears_grounds}}updated arrears position{{else}}evidence for each ground{{/if}}, and speaking points for the possession hearing{{#if (contains groundsReliedUpon "Ground 8")}} - with Ground 8 kept under review at both notice and hearing stage{{/if}}</h2>
+    <p>Prepare the hearing file, {{#if has_arrears_grounds}}update the rent account{{else}}check the evidence for each ground{{/if}}, and organise the documents you will refer to.</p>
   </div>
+
+  {{#if possession_overview}}{{> possession_overview}}{{/if}}
 
   <div class="summary-box">
     <dl class="summary-grid">
@@ -155,6 +157,13 @@
     </dl>
   </div>
 
+  {{#unless possession_overview}}
+  {{#if reported_served_notice}}
+  <div class="timeline-box">
+    <h3>Check the notice and service dates</h3>
+    <p>Use the notice actually delivered and the proof of service to prepare the chronology. Resolve any mismatch with the claim papers before relying on those dates at the hearing.</p>
+  </div>
+  {{else}}
   {{#if (or (hasValue notice_service_date) (hasValue notice_expiry_date) (hasValue earliest_proceedings_date))}}
   <div class="timeline-box">
     <h3>Notice timeline</h3>
@@ -197,32 +206,36 @@
       {{#if has_arrears_grounds}}
       <dt>Total arrears</dt>
       <dd>{{currency court_pack_validation_summary.total_arrears}}</dd>
+      {{#unless reported_served_notice}}
       {{#if (contains groundsReliedUpon "Ground 8")}}
       <dt>Ground 8 threshold</dt>
       <dd>{{currency court_pack_validation_summary.ground_8_threshold}}</dd>
       <dt>Ground 8 status</dt>
       <dd>{{court_pack_validation_summary.ground_8_status}}</dd>
       {{/if}}
+      {{/unless}}
       {{/if}}
     </dl>
   </div>
   {{/if}}
 
-  <div class="section">
-    <h3>What the court will consider</h3>
-    <ul class="checklist">
-      <li>Is the notice valid?</li>
-      <li>Was it served correctly?</li>
-      <li>Do the grounds apply?</li>
-      <li>Is the {{#if has_arrears_grounds}}arrears evidence{{else}}evidence for each ground{{/if}} proven?</li>
-      {{#if (contains groundsReliedUpon "Ground 8")}}
-      <li>Does Ground 8 still meet the threshold at the hearing as well as at service stage?</li>
-      {{/if}}
-    </ul>
-  </div>
+  {{/if}}
+  {{else}}
+  <nav class="lh-filing-navigation" aria-label="Hearing guide sections">
+    <a href="#hearing-preparation">Before the hearing</a>
+    <a href="#hearing-documents">Bring to court</a>
+    <a href="#at-hearing">At the hearing</a>
+  </nav>
+  {{/unless}}
 
   <div class="section">
-    <h3>Before the hearing</h3>
+    <h2 id="hearing-preparation">Before the hearing</h2>
+    {{#if possession_overview}}
+    <p>If the claim has already been issued, work from the court notice and directions. Check the hearing date, evidence deadlines and the bundle the court expects.</p>
+    {{#if has_arrears_grounds}}{{#if (hasValue current_arrears_total)}}
+    <p><strong>Arrears recorded in the case:</strong> {{currency current_arrears_total}}. Check the ledger against payments received before the hearing.</p>
+    {{/if}}{{/if}}
+    {{/if}}
     <ul class="checklist">
       {{#if drafting_model.hearingChecklist.beforeItems.length}}
         {{#each drafting_model.hearingChecklist.beforeItems}}
@@ -249,7 +262,7 @@
         <div class="notes">Be ready to respond briefly and factually.</div>
       </li>
       <li>
-        Review the {{notice_name}}, proof of service, witness statement, and bundle index together.
+        Review the {{#if reported_served_notice}}notice the tenant received{{else}}{{notice_name}}{{/if}}, proof of service, witness statement, and bundle index together.
         <div class="notes">The court name, dates, and {{#if has_arrears_grounds}}arrears figure{{else}}evidence for each ground{{/if}} should match across the pack.</div>
       </li>
       {{/if}}
@@ -257,23 +270,21 @@
   </div>
 
   <div class="section">
-    <h3>Suggested court bundle order</h3>
+    <h3>What the court will consider</h3>
     <ul class="checklist">
-      <li>N5 claim form</li>
-      <li>N119 particulars of claim</li>
-      <li>Witness statement</li>
-      <li>Tenancy agreement</li>
-      <li>Form 3A notice</li>
-      <li>N215 or other service evidence</li>
-      {{#if has_arrears_grounds}}
-      <li>Arrears schedule</li>
-      <li>Rent ledger or bank statements</li>
-      {{else}}
-      <li>Ground-specific evidence for each selected ground</li>
+      <li>Is the notice valid?</li>
+      <li>Was it served correctly?</li>
+      <li>Do the grounds apply?</li>
+      <li>Is the {{#if has_arrears_grounds}}arrears evidence{{else}}evidence for each ground{{/if}} proven?</li>
+      {{#if (contains groundsReliedUpon "Ground 8")}}
+      <li>Does Ground 8 still meet the threshold at the hearing as well as at service stage?</li>
       {{/if}}
-      <li>Compliance evidence</li>
-      <li>Correspondence, photos, and other exhibits</li>
     </ul>
+  </div>
+
+  <div class="section">
+    <h3>Suggested court bundle order</h3>
+    <p>Follow any direction from the court. Use the Court Bundle Index in the pack to order and number the documents you rely on.</p>
   </div>
 
   <div class="section">
@@ -291,7 +302,7 @@
       {{/if}}
       <li>
         Wrong service or wrong date challenge.
-        <div class="notes">Check Form 3A, the service record, and every date used in the claim papers.</div>
+        <div class="notes">{{#if reported_served_notice}}Compare the exact notice delivered to the tenant and any delivery evidence with the dates in the claim papers.{{else}}Check Form 3A, the service record, and every date used in the claim papers.{{/if}}</div>
       </li>
       <li>
         Deposit or compliance challenge.
@@ -309,9 +320,15 @@
   </div>
 
   <div class="section">
-    <h3>Bring to court</h3>
+    <h2 id="hearing-documents">Bring to court</h2>
     <ul class="checklist">
-      {{#if drafting_model.hearingChecklist.documentItems.length}}
+      {{#if reported_served_notice}}
+      <li>The exact notice and attachments delivered to the tenant, plus the original delivery record.</li>
+      <li>The indexed bundle, signed tenancy agreement, and the documents proving each ground relied on.</li>
+      {{#if has_arrears_grounds}}
+      <li>The updated arrears schedule and supporting payment records.</li>
+      {{/if}}
+      {{else if drafting_model.hearingChecklist.documentItems.length}}
         {{#each drafting_model.hearingChecklist.documentItems}}
       <li>{{this}}</li>
         {{/each}}
@@ -333,7 +350,7 @@
   <div class="section">
     <h3>Common failure points</h3>
     <ul class="checklist">
-      <li>Inconsistent dates between the notice, N215, witness statement, and claim papers.</li>
+      <li>Inconsistent dates between the notice, {{#if reported_served_notice}}original delivery evidence{{else}}N215{{/if}}, witness statement, and claim papers.</li>
       <li>Missing or unclear service evidence.</li>
       <li>{{#if has_arrears_grounds}}Arrears figures that do not match the latest schedule or payment history.{{else}}Ground-specific evidence that does not match the pleaded facts.{{/if}}</li>
       <li>Issuing before the notice period has expired or before the earliest proceedings date.</li>
@@ -343,7 +360,7 @@
   </div>
 
   <div class="section">
-    <h3>At the hearing</h3>
+    <h2 id="at-hearing">At the hearing</h2>
     <ul class="checklist">
       {{#if drafting_model.hearingChecklist.atHearingItems.length}}
         {{#each drafting_model.hearingChecklist.atHearingItems}}
@@ -366,7 +383,13 @@
     </ul>
   </div>
 
-  {{#if (or drafting_model.hearingChecklist.warningParagraphs.length (contains groundsReliedUpon "Ground 8"))}}
+  {{#if reported_served_notice}}
+    {{#if (contains groundsReliedUpon "Ground 8")}}
+    <div class="warning-box">
+      <p>Verify the Ground 8 threshold that applies to the notice actually delivered. Check the ledger at service and update the balance for the hearing.</p>
+    </div>
+    {{/if}}
+  {{else if (or drafting_model.hearingChecklist.warningParagraphs.length (contains groundsReliedUpon "Ground 8"))}}
   <div class="warning-box">
     {{#if drafting_model.hearingChecklist.warningParagraphs.length}}
       {{#each drafting_model.hearingChecklist.warningParagraphs}}
@@ -383,17 +406,8 @@
 
   <div class="section">
     <h3>Procedural warnings</h3>
-    <ul class="checklist">
-      <li>Do not issue before expiry or before the earliest proceedings date.</li>
-      <li>Verify the court, the claimant names, and the defendant name and address before issue.</li>
-      {{#if has_arrears_grounds}}
-      <li>Update the arrears figure before the hearing if payments are made.</li>
-      {{else}}
-      <li>Update the evidence for each ground if anything material changes before the hearing.</li>
-      {{/if}}
-      <li>Ensure the N5, N119, notice, and witness statement dates match.</li>
-      <li>Do not sign the statement of truth unless the current file is accurate.</li>
-    </ul>
+    <p>Do not issue before expiry or before the earliest proceedings date. Verify the court, the claimant names, and the defendant name and address before issue. Ensure the N5, N119, notice, and witness statement dates match.</p>
+    <p>{{#if has_arrears_grounds}}Update the arrears figure before the hearing if payments are made.{{else}}Update the evidence for each ground if anything material changes before the hearing.{{/if}} Do not sign the statement of truth unless the current file is accurate.</p>
   </div>
 
   <div class="section">
@@ -425,13 +439,6 @@
       </li>
       {{/if}}
     </ul>
-  </div>
-
-  <div class="footer">
-    <p><strong>Date:</strong> {{format_date generated_date "long"}}</p>
-    {{#unless clean_output}}
-    <p><strong>Landlord Heaven</strong> | Hearing preparation support document</p>
-    {{/unless}}
   </div>
 
   <div class="hearing-page-watermark" aria-hidden="true">

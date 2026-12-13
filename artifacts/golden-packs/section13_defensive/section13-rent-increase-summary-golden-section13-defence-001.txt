@@ -1,36 +1,29 @@
 Rent Increase Summary
-This summary keeps the proposed rent increase, service record, and market evidence aligned on one front
-page.
 Property: 10 Sample Road, Leeds, LS1 1AA
 Tenant(s): Alex Tenant, Jordan Tenant
-Core facts
-Current rent: £1200.00 per month
-Proposed rent: £1285.00 per month
+Rent and notice dates
+Current rent
+£1200.00
+per month
+Proposed rent
+£1285.00
+per month
 Proposed start date: 01 June 2026
-Service date: 25 March 2026
-Evidence strength: Strong evidence
-Challenge band: Moderate likelihood of challenge
-Comparable count: 8 used in calculation
-Evidence footing
-The proposed rent is £1,285.00 per month equivalent. The comparable median is £1,297.50 per month, with a
-middle range of £1,272.50 to £1,318.75. This is a guide from the recorded listings, not a valuation or a tribunal
-decision.
-8 listings used; 8 source-backed; 8 dated within 90 days. Strong evidence. A source link does not independently
-verify a listing or an achieved rent.
-What this file does
-It keeps Form 4A, the market evidence, and the proof-of-service record together so the proposed increase can be
-explained consistently.
-If referred to the tribunal, the question is the open-market rent for the property on comparable terms, not simply
-whether the increase feels large or small.
-Service and validity checks
-The entered start date (1 June 2026) passes the timing checks using the service date supplied. Confirm actual
-service before relying on it.
-Final check before service: use the correct Form 4A, give at least two months' notice, keep the service method
-recorded, and make sure the current and proposed rent figures match across the notice and supporting papers.
-If the tenant queries the increase, reply from the same comparable evidence and consider a written agreement if a
-revised figure or later start date is accepted.
-Next step
-Serve Form 4A using the recorded method, keep the market evidence and service record with it, and answer any
-tenant query from the same figures and comparables.
-Landlord Heaven | Section 13 rent increase summary
-Page 1 of 1
+Service date entered: 25 March 2026
+Market evidence
+Proposed
+Shaded range: middle half of adjusted rents. Dark tick: adjusted median.
+The proposed rent is £1,285.00 per month equivalent. The comparable median is £1,297.50 per month,
+with a middle range of £1,272.50 to £1,318.75. This is a guide from the recorded listings, not a valuation or
+a tribunal decision.
+8 listings used; 8 source-backed; 8 dated within 90 days. Strong evidence. A source link does not
+independently verify a listing or an achieved rent.
+Notice timing
+The entered start date (1 June 2026) passes the timing checks using the service date supplied. Confirm
+actual service before relying on it.
+Ready for your final checks
+Serve Form 4A using the recorded method, keep the market evidence and service record with it, and
+answer any tenant query from the same figures and comparables.
+Landlord Heaven | Section 13 rent increase summary Page 1 of 1
+
+-- 1 of 1 --

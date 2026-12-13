@@ -16,10 +16,7 @@
  */
 
 import type { WitnessStatementJSON } from '@/lib/ai/witness-statement-generator';
-import {
-  buildEnglandPossessionDraftingModel,
-  buildN119DefendantCircumstancesText,
-} from '@/lib/england-possession/pack-drafting';
+import { buildEnglandPossessionDraftingModel } from '@/lib/england-possession/pack-drafting';
 import {
   describeGround8ThresholdComparison,
   formatArrearsPeriodEquivalent,
@@ -92,6 +89,7 @@ export interface WitnessStatementSectionsInput {
   // Notice information
   notice: {
     already_served_valid_notice?: boolean;
+    reported_service?: boolean;
     served_date: string;
     service_method: string;
     expiry_date: string;
@@ -305,8 +303,13 @@ export function buildWitnessExhibits(input: WitnessStatementSectionsInput): Witn
     },
   ];
 
-  getVerifiedSupportingDocuments(input).forEach((documentTitle, index) => {
-    exhibits.push({
+  const packExhibits = exhibits.filter((exhibit) =>
+    (!input.notice.reported_service || exhibit.key === 'schedule_of_arrears') &&
+    (exhibit.key !== 'schedule_of_arrears' || hasRentArrearsGround(input))
+  );
+  const supportingDocuments = input.notice.reported_service ? [] : getVerifiedSupportingDocuments(input);
+  supportingDocuments.forEach((documentTitle, index) => {
+    packExhibits.push({
       key: `verified_supporting_document_${index + 1}`,
       label: `${prefix}${index + 4}`,
       title: documentTitle,
@@ -314,7 +317,7 @@ export function buildWitnessExhibits(input: WitnessStatementSectionsInput): Witn
     });
   });
 
-  return exhibits;
+  return packExhibits;
 }
 
 function getExhibitByKey(exhibits: WitnessExhibit[], key: string): WitnessExhibit | undefined {
@@ -457,6 +460,12 @@ function buildGroundsForPossession(
   // Opening statement about grounds relied upon
   const groundsList = grounds.join(' and ');
   lines.push(`I am seeking possession of the property relying on ${groundsList} of Schedule 2 to the Housing Act 1988.`);
+  if (input.notice.reported_service && input.notice.served_date && Date.parse(input.notice.served_date) < Date.UTC(2026, 4, 1)) {
+    return paragraphsToHtml([
+      lines[0],
+      'The recorded service date is before 1 May 2026. Check the grounds on the actual notice and the rules that applied to it before relying on this statement.',
+    ]) || '';
+  }
 
   // Ground 8 specific content
   if (grounds.some(g => g === 'Ground 8')) {
@@ -478,7 +487,8 @@ function buildGroundsForPossession(
     // Arrears at notice date with months equivalent and threshold comparison (Ground 8 proof requirement #1)
     if (input.notice.served_date && arrearsAtNotice > 0) {
       lines.push('');
-      let noticeStatement = `At the date of service of the Form 3A notice (${formatUKDate(input.notice.served_date)}), the total rent arrears stood at ${formatCurrency(arrearsAtNotice)}`;
+      const serviceLabel = input.notice.reported_service ? 'reported date of service of the notice' : 'date of service of the Form 3A notice';
+      let noticeStatement = `At the ${serviceLabel} (${formatUKDate(input.notice.served_date)}), the total rent arrears stood at ${formatCurrency(arrearsAtNotice)}`;
       if (monthsAtNotice > 0) {
         const periodEquivalent = formatArrearsPeriodEquivalent(monthsAtNotice);
         if (periodEquivalent) {
@@ -639,10 +649,12 @@ function buildTimeline(input: WitnessStatementSectionsInput): string {
 
   // Notice served
   const serviceMethod = formatServiceMethod(input.notice.service_method);
-  pushEvent(input.notice.served_date, `The Form 3A notice was served by ${serviceMethod}`);
+  pushEvent(input.notice.served_date, input.notice.reported_service
+    ? `Service of a Section 8 notice was reported by ${serviceMethod}`
+    : `The Form 3A notice was served by ${serviceMethod}`);
 
   // Notice expiry
-  if (input.notice.expiry_date) {
+  if (input.notice.expiry_date && !input.notice.reported_service) {
     pushEvent(input.notice.expiry_date, 'The notice period expired');
   }
 
@@ -717,8 +729,12 @@ function buildSupportingEvidence(
   // === DOCUMENTS TO BE PROVIDED SEPARATELY ===
   const supplementaryDocs = [
     'Tenancy agreement (original signed agreement)',
-    'Bank statements or rent ledger (showing payment history)',
-    'Correspondence with tenant regarding arrears',
+    ...(input.notice.reported_service
+      ? ['The exact notice and any attachments delivered to the tenant', 'Evidence of how and when that notice was delivered']
+      : []),
+    ...(hasRentArrearsGround(input)
+      ? ['Bank statements or rent ledger (showing payment history)', 'Correspondence with tenant regarding arrears']
+      : []),
   ];
 
   // Add compliance docs to supplementary if NOT verified
@@ -781,8 +797,17 @@ function buildRentArrearsNarrative(
 /**
  * Build the conclusion/statement of truth section
  */
-function buildConclusion(): string {
-  return 'For those reasons, I ask the court to make the possession order sought and, if the court thinks fit, to enter judgment for the arrears and costs claimed.';
+function hasRentArrearsGround(input: WitnessStatementSectionsInput): boolean {
+  return input.section8.grounds.map(normalizeGroundCode).some((ground) =>
+    ['Ground 8', 'Ground 10', 'Ground 11'].includes(ground),
+  );
+}
+
+function buildConclusion(input: WitnessStatementSectionsInput): string {
+  if (hasRentArrearsGround(input) && (input.arrearsAtStatementDate ?? input.arrears?.total_arrears ?? 0) > 0) {
+    return 'For those reasons, I ask the court to make the possession order sought and, if the court thinks fit, to enter judgment for the arrears and costs claimed.';
+  }
+  return 'For those reasons, I ask the court to make the possession order sought and award any costs the court allows.';
 }
 
 function buildDefendantCircumstances(
@@ -848,7 +873,7 @@ export function buildWitnessStatementSections(
     .filter(Boolean);
   const timelineHtml = bulletsToHtml(fallbackTimelineItems) || buildTimeline(input);
   const evidenceHtml = buildSupportingEvidence(input, exhibits);
-  const conclusionHtml = buildConclusion();
+  const conclusionHtml = buildConclusion(input);
 
   return {
     introduction: buildIntroduction(input),
@@ -1039,7 +1064,9 @@ export function extractWitnessStatementSectionsInput(
     nestedSigning.signature_date ||
     new Date().toISOString().split('T')[0];
 
-  const defendantCircumstancesText = buildN119DefendantCircumstancesText(data);
+  const defendantCircumstancesText = buildEnglandPossessionDraftingModel(data).n119DefendantCircumstancesParagraphs
+    .filter((paragraph) => !/\[(?:insert|enter|describe|add)\b[^\]]*\]/i.test(paragraph))
+    .join(' ');
 
   return {
     landlord: {
@@ -1071,6 +1098,7 @@ export function extractWitnessStatementSectionsInput(
     },
     notice: {
       already_served_valid_notice: nestedNotice.already_served_valid_notice || false,
+      reported_service: data.notice_already_served === true,
       served_date: noticeServedDate,
       service_method: serviceMethod,
       expiry_date: noticeExpiryDate,

@@ -1,42 +1,39 @@
+Page 1 of 1 Landlord Heaven
+Tenancy Setup Summary
+Check the outstanding items before signing or handing over the property.
+Property
+12 Example Street, London, SW1A 1AA
+Landlord
+Jane Landlord
+Tenant(s)
+Alice Tenant
+Tenancy details and recorded status
+Tenancy start date 2 May 2026
+Rent £1500.00
+Deposit £1500.00
+Bills included No bills are stated to be included in the rent unless this agreement
+expressly says otherwise.
+Status READY TO SIGN
+This status reflects the supplied answers. Check the underlying evidence before treating the tenancy file as
+complete.
+Checks and next steps
+Resolve the recorded checks, then sign the agreement, complete the handover records and retain the full
+tenancy file.
+Supporting records: Main tenancy agreement; Pre-tenancy checklist; Keys and handover record; Utilities
+and meter handover sheet; Pet request / consent addendum; Tenancy variation record; Premium
+Management Schedule.
+Use the Premium Management Schedule for the recorded contacts, repairs process, inspections,
+contractor access, key release and hand-back arrangements.
+Core party, property, payment, and start-date details are recorded clearly.
+Deposit support documents are included so the protection record can stay with the file.
+The Premium Management Schedule is included so the management process sits beside the
+agreement.
+Right to rent checks are recorded for 25 April 2026.
 CASE ID
 golden-premium-tenancy-001
 JURISDICTION
 England
 GENERATED
-7 December 2026
-Tenancy Setup Summary
-Use this summary as the front sheet for the tenancy file so the readiness position, key checks, and next
-step are easy to understand at a glance.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane Landlord
-TENANT(S)
-Alice Tenant
-Record details
-1. Tenancy details and recorded status
-TENANCY START DATE
-2 May 2026
-RENT
-£1500.00
-DEPOSIT
-£1500.00
-BILLS INCLUDED
-No bills are stated to be included in the rent unless this agreement
-expressly says otherwise.
-STATUS
-READY TO SIGN
-This status reflects the supplied answers. Check the underlying evidence before treating the tenancy file as
-complete.
-2. Checks and next steps
-Resolve the recorded checks, then sign the agreement, complete the handover records and retain the full
-tenancy file.
-Supporting records: Main tenancy agreement; Pre-tenancy checklist; Keys and handover record; Utilities and
-meter handover sheet; Pet request / consent addendum; Tenancy variation record; Premium Management
-Schedule.
-Use the Premium Management Schedule for the recorded contacts, repairs process, inspections, contractor
-access, key release and hand-back arrangements.
-Core party, property, payment, and start-date details are recorded clearly.
-Deposit support documents are included so the protection record can stay with the file.
-The Premium Management Schedule is included so the management process sits beside the agreement.
-Right to rent checks are recorded for 25 April 2026.
+13 December 2026
+
+-- 1 of 1 --

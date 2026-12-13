@@ -29,6 +29,7 @@ import {
   htmlToPdf,
   generateDocument,
   compileTemplate,
+  applyPremiumSupportDocumentTheme,
   loadTemplate,
 } from '@/lib/documents/generator';
 import { mapNoticeOnlyFacts, wizardFactsToCaseFacts } from '@/lib/case-facts/normalize';
@@ -1045,7 +1046,7 @@ export async function GET(
     } else {
       // Standard template generation
       const content = loadTemplate(templatePath);
-      html = compileTemplate(content, templateData);
+      html = applyPremiumSupportDocumentTheme(compileTemplate(content, templateData), templatePath, templateData);
     }
     } catch (err) {
       if (err instanceof EnglandForm3ALegalWordingError || resolvedDocType === 'section8_notice') {

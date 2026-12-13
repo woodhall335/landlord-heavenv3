@@ -5,7 +5,7 @@
   "documentCount": 15,
   "documents": [
     {
-      "title": "Case Summary \u00e2\u20ac\u201d Stage 2 Court & Possession",
+      "title": "Case Summary — Stage 2 Court & Possession",
       "description": "Complete summary of your eviction case and selected grounds",
       "category": "guidance",
       "documentType": "case_summary",
@@ -130,7 +130,7 @@
     },
     {
       "title": "Witness Statement",
-      "description": "Court-ready witness statement for possession proceedings",
+      "description": "Witness statement for possession proceedings.",
       "category": "court_form",
       "documentType": "witness_statement",
       "fileName": "witness_statement.pdf",
@@ -194,7 +194,7 @@
         "html": "complete_pack/hearing_checklist.html"
       },
       "extraction": {
-        "pageCount": 4,
+        "pageCount": 3,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -255,8 +255,8 @@
       }
     },
     {
-      "title": "Service Instructions",
-      "description": "Service playbook for the Form 3A notice and court file",
+      "title": "Notice and service evidence check",
+      "description": "Compare the notice the tenant received and the delivery evidence with the court papers.",
       "category": "guidance",
       "documentType": "service_instructions",
       "fileName": "service_instructions_s8.pdf",
@@ -266,7 +266,7 @@
         "html": "complete_pack/service_instructions_s8.html"
       },
       "extraction": {
-        "pageCount": 2,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

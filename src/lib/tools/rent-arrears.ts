@@ -16,6 +16,25 @@ export interface RentArrearsTotals {
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 const STATUTORY_INTEREST_RATE = 0.08;
 
+function getPeriodAmounts(item: RentScheduleEntry) {
+  const due = Number(item.dueAmount) || 0;
+  const paid = Number(item.paidAmount) || 0;
+  return { due, paid, outstanding: Math.max(due - paid, 0) };
+}
+
+export function buildRentArrearsLedger<T extends RentScheduleEntry>(schedule: readonly T[]) {
+  let runningBalance = 0;
+  const datedOrder = [...schedule].sort((a, b) => {
+    if (!a.dueDate || !b.dueDate) return Number(!a.dueDate) - Number(!b.dueDate);
+    return a.dueDate.localeCompare(b.dueDate);
+  });
+  return datedOrder.map((item) => {
+    const amounts = getPeriodAmounts(item);
+    runningBalance += amounts.outstanding;
+    return { ...item, ...amounts, runningBalance };
+  });
+}
+
 export function calculateRentArrearsTotals(
   schedule: RentScheduleEntry[],
   asOf = new Date(),
@@ -25,9 +44,7 @@ export function calculateRentArrearsTotals(
 
   return schedule.reduce<RentArrearsTotals>(
     (totals, item) => {
-      const due = Number(item.dueAmount) || 0;
-      const paid = Number(item.paidAmount) || 0;
-      const outstanding = Math.max(due - paid, 0);
+      const { due, paid, outstanding } = getPeriodAmounts(item);
       const dueDate = item.dueDate ? new Date(`${item.dueDate}T00:00:00`) : calculationDate;
       const daysOutstanding = Math.max(
         0,

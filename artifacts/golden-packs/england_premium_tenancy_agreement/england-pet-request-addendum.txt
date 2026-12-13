@@ -1,30 +1,31 @@
+Page 1 of 1 Landlord Heaven
+Pet Request / Consent Addendum
+Use this addendum if the tenant asks for a pet or if the landlord wants the consent terms recorded clearly in
+writing.
+Property
+12 Example Street, London, SW1A 1AA
+Landlord
+Jane Landlord
+Tenant(s)
+Alice Tenant
+Pet Request Record
+Pet and date requested ________________________________________
+Decision and date
+communicated
+________________________________________
+Conditions of consent or
+reasons given
+________________________________________
+Keep the request and written decision with the tenancy agreement.
+Completed record
+FILE OWNER
+Jane Landlord
+Signature Date
 CASE ID
 golden-premium-tenancy-001
 JURISDICTION
 England
 GENERATED
-7 December 2026
-Pet Request / Consent Addendum
-Use this addendum if the tenant asks for a pet or if the landlord wants the consent terms recorded
-clearly in writing.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane Landlord
-TENANT(S)
-Alice Tenant
-Record details
-1. Pet Request Record
-PROPERTY
-12 Example Street, London, SW1A 1AA
-TENANT(S)
-Alice Tenant
-Use this addendum to record the tenant request, the landlord decision, any conditions attached to consent, and
-the date the request was decided.
-If a pet is approved, keep the signed addendum with the tenancy agreement, inventory, and any cleaning or
-damage notes that may matter later so the tenancy file stays complete.
-Completed record
-FILE OWNER
-Jane Landlord
-Signature
-Date
+13 December 2026
+
+-- 1 of 1 --

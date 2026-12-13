@@ -670,6 +670,7 @@ function buildN1Payload(claim: MoneyClaimCase, totals: MoneyClaimFinancials): Ca
 
     // Claim meta
     claim_type: 'money_claim',
+    preferred_issue_route: claim.preferred_issue_route,
     particulars_of_claim: claim.particulars_of_claim,
     total_claim_amount: totals.total_claim_amount,
     total_arrears: totals.arrears_total,
@@ -848,27 +849,24 @@ async function generateEnglandMoneyClaimPack(
     file_name: '02-schedule-of-arrears.pdf',
   });
 
-  // INTEREST CALCULATION / POSITION
-  // Always include this so the pack has a stable document 03. If interest is not
-  // claimed, the sheet records that position instead of silently omitting it.
-  const interest = await generateDocument({
-    templatePath: `${templateBase}/templates/money_claims/interest_workings.hbs`,
-    data: baseTemplateData,
-    isPreview: false,
-    outputFormat: 'both',
-  });
+  if (totals.claim_interest === true) {
+    const interest = await generateDocument({
+      templatePath: `${templateBase}/templates/money_claims/interest_workings.hbs`,
+      data: baseTemplateData,
+      isPreview: false,
+      outputFormat: 'both',
+    });
 
-  documents.push({
-    title: totals.claim_interest === true ? 'Interest calculation' : 'Interest not claimed',
-    description: totals.claim_interest === true
-      ? 'Section 69 County Courts Act interest workings and daily rate.'
-      : 'Records that statutory interest has not been added to this claim.',
-    category: 'guidance',
-    document_type: 'interest_calculation',
-    html: interest.html,
-    pdf: interest.pdf,
-    file_name: '03-interest-calculation.pdf',
-  });
+    documents.push({
+      title: 'Interest calculation',
+      description: 'Section 69 County Courts Act interest workings and daily rate.',
+      category: 'guidance',
+      document_type: 'interest_calculation',
+      html: interest.html,
+      pdf: interest.pdf,
+      file_name: '03-interest-calculation.pdf',
+    });
+  }
 
   // EVIDENCE INDEX - Removed as of Jan 2026 pack restructure
   // COURT HEARING PREPARATION SHEET - Removed as of Jan 2026 pack restructure

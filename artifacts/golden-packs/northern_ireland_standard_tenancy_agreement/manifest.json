@@ -14,8 +14,8 @@
         "pdf": "northern_ireland_standard_tenancy_agreement/tenancy_agreement.pdf"
       },
       "extraction": {
-        "pageCount": 25,
-        "method": "pypdf"
+        "pageCount": 13,
+        "method": "pymupdf"
       }
     },
     {
@@ -29,7 +29,7 @@
       },
       "extraction": {
         "pageCount": 6,
-        "method": "pypdf"
+        "method": "pymupdf"
       }
     },
     {
@@ -43,7 +43,7 @@
       },
       "extraction": {
         "pageCount": 4,
-        "method": "pypdf"
+        "method": "pymupdf"
       }
     },
     {
@@ -57,7 +57,7 @@
       },
       "extraction": {
         "pageCount": 2,
-        "method": "pypdf"
+        "method": "pymupdf"
       }
     },
     {
@@ -70,8 +70,8 @@
         "pdf": "northern_ireland_standard_tenancy_agreement/inventory_schedule.pdf"
       },
       "extraction": {
-        "pageCount": 9,
-        "method": "pypdf"
+        "pageCount": 8,
+        "method": "pymupdf"
       }
     },
     {
@@ -84,8 +84,8 @@
         "pdf": "northern_ireland_standard_tenancy_agreement/compliance_checklist.pdf"
       },
       "extraction": {
-        "pageCount": 4,
-        "method": "pypdf"
+        "pageCount": 3,
+        "method": "pymupdf"
       }
     }
   ]

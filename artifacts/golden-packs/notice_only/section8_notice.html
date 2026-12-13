@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <title>Form 3A notice</title>
   <style>
-    * {
+    :root{--lh-footer-art-height:100mm;--lh-short-guide-art-height:150mm;--lh-footer-art-opacity:0.55;--lh-footer-art-fade-end:42%;}
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -13,11 +14,11 @@
 
 @page {
   size: A4;
-  margin: 0.75in 0.75in 1in 0.75in; 
+  margin: 0.75in 0.75in 1in 0.75in;
 }
 
 html {
-  font-size: 12pt; 
+  font-size: 12pt;
 }
 
 body {
@@ -32,7 +33,7 @@ body {
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "clig" 0;
 
-  
+
   word-wrap: break-word;
   overflow-wrap: break-word;
   word-break: normal;
@@ -52,13 +53,13 @@ h1 {
   margin: 0 0 1em 0;
   padding: 0;
 
-  
+
   page-break-after: avoid;
   break-after: avoid-page;
 }
 
 h1 + h1 {
-  margin-top: 0.5em; 
+  margin-top: 0.5em;
 }
 
 
@@ -134,7 +135,7 @@ em {
 .link, a {
   color: #0066cc;
   text-decoration: underline;
-  word-break: break-all; 
+  word-break: break-all;
 }
 
 
@@ -162,7 +163,7 @@ em {
 .section {
   margin: 1.5em 0;
 
-  
+
   page-break-inside: avoid;
   break-inside: avoid;
 }
@@ -198,7 +199,7 @@ em {
 }
 
 .field-value:empty::after {
-  content: "\00a0"; 
+  content: "\00a0";
 }
 
 
@@ -297,12 +298,12 @@ em {
   padding-top: 1.5em;
   border-top: 2px solid #000;
 
-  
+
   page-break-before: auto;
 }
 
 .guidance-section h2 {
-  text-align: left; 
+  text-align: left;
   font-size: 12pt;
   margin: 1.5em 0 0.5em 0;
 }
@@ -316,8 +317,8 @@ em {
 
 body.lh-support-doc {
   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 10pt;
-  line-height: 1.55;
+  font-size: 9.7pt;
+  line-height: 1.48;
   --lh-surface: #f6f1ff;
   --lh-surface-strong: #ede4ff;
   --lh-panel: #fbfaff;
@@ -342,9 +343,26 @@ body.lh-support-doc h1,
 body.lh-support-doc h2,
 body.lh-support-doc h3,
 body.lh-support-doc h4 {
+  font-family: Georgia, serif;
+  font-weight: 700;
   text-transform: none;
   letter-spacing: 0;
   color: var(--lh-text-strong);
+}
+
+body.lh-support-doc h1 {
+  font-size: 20pt;
+  line-height: 1.08;
+}
+
+body.lh-support-doc h2 {
+  font-size: 12pt;
+  line-height: 1.18;
+}
+
+body.lh-support-doc h3 {
+  font-size: 10.5pt;
+  line-height: 1.22;
 }
 
 .lh-pack-masthead {
@@ -528,6 +546,85 @@ body.lh-support-doc .summary-table .label {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.55em;
+}
+
+.lh-pack-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9em;
+  min-width: 0;
+}
+
+.lh-family-artwork {
+  display: block;
+  width: 82px;
+  height: auto;
+  flex: 0 0 82px;
+  overflow: visible;
+  color: var(--lh-brand);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lh-family-artwork .lh-family-artwork-wash {
+  fill: #f3edff;
+  stroke: none;
+}
+
+body.lh-support-doc--tenancy .lh-family-artwork {
+  color: #6842bd;
+}
+
+body.lh-support-doc--money-claim .lh-family-artwork {
+  color: #4f2a96;
+}
+
+body.lh-support-doc--rent-increase .lh-family-artwork {
+  color: #6d35d8;
+}
+
+body.lh-support-doc--possession .lh-family-artwork {
+  color: #5b36b3;
+}
+
+body.lh-support-doc--money-claim .lh-family-artwork .lh-family-artwork-wash {
+  fill: #f4f0fb;
+}
+
+body.lh-support-doc--rent-increase .lh-family-artwork .lh-family-artwork-wash {
+  fill: #f6efff;
+}
+
+.lh-fragment-support-doc {
+  position: relative;
+}
+
+.lh-fragment-end-illustration {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  pointer-events: none;
+}
+
+.lh-fragment-end-illustration img {
+  position: absolute;
+  top: 8mm;
+  left: -19mm;
+  display: block;
+  width: calc(100% + 38mm);
+  height: 62mm;
+  object-fit: cover;
+  object-position: center;
+  transform: scaleX(1.12);
+  opacity: 0.16;
+  filter: saturate(0.62);
 }
 
 .lh-pack-meta-item {
@@ -879,6 +976,638 @@ body.lh-support-doc .lh-fragment-support-doc > p:first-of-type {
 
 
 
+body.lh-support-doc.lh-s8-premium {
+  --s8-ink: #231942;
+  --s8-purple: #6d35d8;
+  --s8-lavender: #f5f1fb;
+  --s8-line: #d8ccf1;
+  --s8-muted: #665d76;
+  --s8-sage: #eef6ef;
+  --s8-sage-line: #9eb8a2;
+  --s8-amber: #fff7e8;
+  --s8-amber-line: #d59b36;
+  color: var(--s8-ink);
+  font-size: 9.7pt;
+  line-height: 1.48;
+}
+
+body.lh-support-doc.lh-s8-premium .lh-pack-masthead {
+  align-items: center;
+  margin-bottom: 1.25em;
+  padding-bottom: 0.65em;
+  border-bottom: 1px solid var(--s8-line);
+}
+
+body.lh-support-doc.lh-s8-premium .lh-brand-mark {
+  width: 150px;
+}
+
+body.lh-support-doc.lh-s8-premium .lh-pack-meta-item {
+  min-width: 0;
+  padding: 0 0 0 0.75em;
+  border: 0;
+  border-left: 1px solid var(--s8-line);
+  background: transparent !important;
+}
+
+body.lh-support-doc.lh-s8-premium .lh-pack-meta-item span {
+  font-size: 6.7pt;
+  letter-spacing: 0.11em;
+}
+
+body.lh-support-doc.lh-s8-premium .lh-pack-meta-item strong {
+  font-size: 8pt;
+  font-weight: 600;
+}
+
+body.lh-support-doc.lh-s8-premium h1,
+body.lh-support-doc.lh-s8-premium .hero h1,
+body.lh-support-doc.lh-s8-premium .doc-header h1 {
+  margin: 0 0 0.22em;
+  font-family: Georgia, serif;
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--s8-ink) !important;
+}
+
+body.lh-support-doc.lh-s8-premium h2,
+body.lh-support-doc.lh-s8-premium h3 {
+  font-family: Georgia, serif;
+  color: var(--s8-ink) !important;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-eyebrow {
+  margin: 0 0 0.42em;
+  font-size: 7.2pt;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--s8-purple);
+}
+
+body.lh-support-doc.lh-s8-premium .s8-document-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 126px;
+  align-items: center;
+  gap: 1.15em;
+  margin: 0 0 1.15em;
+  padding: 0 0 0.95em;
+  border: 0;
+  border-bottom: 1px solid var(--s8-line);
+  background: #fff;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-document-intro--compact {
+  grid-template-columns: minmax(0, 1fr) 105px;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-document-intro p {
+  margin: 0.25em 0 0;
+  color: var(--s8-muted);
+}
+
+body.lh-support-doc.lh-s8-premium .s8-document-intro h1,
+body.lh-support-doc.lh-s8-premium .section-title,
+body.lh-support-doc.lh-s8-premium .section h2,
+body.lh-support-doc.lh-s8-premium .step-card h3,
+body.lh-support-doc.lh-s8-premium .check-card h2,
+body.lh-support-doc.lh-s8-premium .note-box h2,
+body.lh-support-doc.lh-s8-premium .handoff-box h3 {
+  text-align: left;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--s8-purple);
+}
+
+body.lh-support-doc.lh-s8-premium .s8-artwork .ink {
+  stroke: var(--s8-ink);
+}
+
+body.lh-support-doc.lh-s8-premium .s8-artwork .accent {
+  stroke: var(--s8-purple);
+}
+
+body.lh-support-doc.lh-s8-premium .s8-artwork .wash {
+  fill: var(--s8-lavender);
+  stroke: none;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-artwork path,
+body.lh-support-doc.lh-s8-premium .s8-artwork rect,
+body.lh-support-doc.lh-s8-premium .s8-artwork circle,
+body.lh-support-doc.lh-s8-premium .s8-artwork line,
+body.lh-support-doc.lh-s8-premium .s8-artwork polyline {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.lh-support-doc.lh-s8-premium .hero,
+body.lh-support-doc.lh-s8-premium .doc-header {
+  margin-bottom: 1.15em;
+  padding: 0 0 0.9em;
+  border: 0;
+  border-bottom: 1px solid var(--s8-line) !important;
+  background: #fff !important;
+}
+
+body.lh-support-doc.lh-s8-premium .hero h2,
+body.lh-support-doc.lh-s8-premium .doc-badge,
+body.lh-support-doc.lh-s8-premium .chip {
+  display: block;
+  margin: 0 0 0.45em;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: var(--s8-purple) !important;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 7.2pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.lh-support-doc.lh-s8-premium .summary-box,
+body.lh-support-doc.lh-s8-premium .case-details {
+  margin: 0 0 0.75em;
+  padding: 0.7em 0.85em;
+  border: 0;
+  border-top: 1px solid var(--s8-line);
+  border-bottom: 1px solid var(--s8-line);
+  background: var(--s8-lavender) !important;
+}
+
+body.lh-support-doc.lh-s8-premium .summary-grid,
+body.lh-support-doc.lh-s8-premium .case-details-grid {
+  gap: 0.35em 0.8em;
+}
+
+body.lh-support-doc.lh-s8-premium .section-title,
+body.lh-support-doc.lh-s8-premium .section h2,
+body.lh-support-doc.lh-s8-premium .checklist-box .heading {
+  margin: 1.1em 0 0.5em;
+  padding: 0 0 0.35em;
+  border: 0;
+  border-bottom: 1px solid var(--s8-line);
+  background: transparent !important;
+  color: var(--s8-ink) !important;
+  font-family: Georgia, serif;
+  font-size: 11.5pt;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.lh-support-doc.lh-s8-premium .step-card,
+body.lh-support-doc.lh-s8-premium .check-card,
+body.lh-support-doc.lh-s8-premium .note-box,
+body.lh-support-doc.lh-s8-premium .handoff-box,
+body.lh-support-doc.lh-s8-premium .item,
+body.lh-support-doc.lh-s8-premium .action-box,
+body.lh-support-doc.lh-s8-premium .legend-item {
+  border: 0;
+  border-top: 1px solid var(--s8-line);
+  background: #fff;
+  box-shadow: none;
+}
+
+body.lh-support-doc.lh-s8-premium .items {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45em;
+}
+
+body.lh-support-doc.lh-s8-premium .item,
+body.lh-support-doc.lh-s8-premium .action-box,
+body.lh-support-doc.lh-s8-premium .legend-item {
+  margin-bottom: 0.45em;
+  padding: 0.65em 0;
+}
+
+body.lh-support-doc.lh-s8-premium .notice-periods ul {
+  columns: 2;
+  column-gap: 1.6em;
+  margin-bottom: 0;
+}
+
+body.lh-support-doc.lh-s8-premium .notice-periods li {
+  break-inside: avoid;
+  margin: 0 0 0.28em;
+}
+
+body.lh-support-doc.lh-s8-premium .steps-grid,
+body.lh-support-doc.lh-s8-premium .steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75em 1em;
+}
+
+body.lh-support-doc.lh-s8-premium .step-number {
+  padding: 0;
+  background: transparent;
+  color: var(--s8-purple);
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+}
+
+body.lh-support-doc.lh-s8-premium .risk-box,
+body.lh-support-doc.lh-s8-premium .warning-box,
+body.lh-support-doc.lh-s8-premium .callout.warning {
+  padding: 0.75em 0.9em;
+  border: 0;
+  border-left: 3px solid var(--s8-amber-line);
+  background: var(--s8-amber) !important;
+}
+
+body.lh-support-doc.lh-s8-premium .callout,
+body.lh-support-doc.lh-s8-premium .info-box {
+  border: 0;
+  border-left: 3px solid var(--s8-purple);
+  background: var(--s8-lavender) !important;
+}
+
+body.lh-support-doc.lh-s8-premium .arrears-notes p {
+  margin: 0.2em 0 0.45em;
+}
+
+body.lh-support-doc.lh-s8-premium .callout.success,
+body.lh-support-doc.lh-s8-premium .confirmation-box {
+  border-left-color: var(--s8-sage-line);
+  background: var(--s8-sage) !important;
+}
+
+body.lh-support-doc.lh-s8-premium .checklist-box {
+  border: 0;
+  background: #fff;
+}
+
+body.lh-support-doc.lh-s8-premium .checklist-box .content {
+  padding: 0.2em 0 0;
+}
+
+body.lh-support-doc.lh-s8-premium .checklist li {
+  position: relative;
+  margin: 0;
+  padding: 0.48em 0 0.48em 2em;
+  border-bottom: 1px solid #eee8f7;
+  list-style: none;
+}
+
+body.lh-support-doc.lh-s8-premium .checklist li::before {
+  position: absolute;
+  top: 0.58em;
+  left: 0.2em;
+  width: 0.92em;
+  height: 0.92em;
+  border: 1.2px solid var(--s8-purple);
+  content: "";
+}
+
+body.lh-support-doc.lh-s8-premium .two-column-checks {
+  columns: 2;
+  column-gap: 1.4em;
+}
+
+body.lh-support-doc.lh-s8-premium .two-column-checks li {
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-s8-premium .arrears-table {
+  margin: 0.7em 0;
+  border: 0;
+  border-top: 1px solid var(--s8-line);
+  border-bottom: 1px solid var(--s8-line);
+  border-collapse: collapse;
+}
+
+body.lh-support-doc.lh-s8-premium .arrears-table th {
+  padding: 0.6em 0.55em;
+  border-width: 0 0 1px;
+  background: var(--s8-lavender) !important;
+  color: var(--s8-ink) !important;
+  font-size: 7.8pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+body.lh-support-doc.lh-s8-premium .arrears-table td {
+  padding: 0.55em;
+  border-width: 0 0 1px;
+}
+
+body.lh-support-doc.lh-s8-premium .arrears-table .total-row td {
+  border-top: 3px double var(--s8-purple);
+  border-bottom: 3px double var(--s8-purple);
+  background: #fff !important;
+}
+
+body.lh-support-doc.lh-s8-premium .doc-footer {
+  margin-top: 1.25em;
+  padding-top: 0.55em;
+  border-top: 1px solid var(--s8-line);
+  font-size: 7.5pt;
+}
+
+body.lh-support-doc.lh-s8-premium .info-box {
+  margin: 0.75em 0;
+  padding: 0.75em 0.85em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears {
+  font-size: 9.1pt;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .s8-document-intro {
+  grid-template-columns: minmax(0, 1fr) 88px;
+  margin-bottom: 0.65em;
+  padding-bottom: 0.55em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .case-details,
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .summary-box {
+  margin-bottom: 0.45em;
+  padding: 0.45em 0.65em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .summary-item {
+  padding: 0.38em 0.55em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .arrears-table {
+  margin: 0.45em 0;
+  font-size: 7.8pt;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .arrears-table th,
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .arrears-table td {
+  padding: 0.42em 0.45em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .info-box {
+  margin: 0.45em 0;
+  padding: 0.55em 0.7em;
+  font-size: 8.4pt;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-arrears .doc-footer {
+  margin-top: 0.65em;
+  padding-top: 0.4em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .checklist li {
+  padding-top: 0.34em;
+  padding-bottom: 0.34em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .checklist li::before {
+  top: 0.44em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .section-title {
+  margin-top: 0.8em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .checklist-box .heading {
+  margin: 0.25em 0 0.35em;
+  padding: 0;
+  border: 0;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--s8-purple) !important;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance {
+  font-size: 9.7pt;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .item {
+  margin-bottom: 0.25em;
+  padding-top: 0.4em;
+  font-size: 8.8pt;
+  line-height: 1.32;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .s8-document-intro {
+  margin-bottom: 0.75em;
+  padding-bottom: 0.7em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .summary-box,
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .legend-item,
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .action-box {
+  margin-bottom: 0.3em;
+  padding-top: 0.45em;
+  padding-bottom: 0.45em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .section-title {
+  margin-top: 0.7em;
+  margin-bottom: 0.35em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page {
+  min-height: 0;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page .s8-document-intro--compact {
+  grid-template-columns: minmax(0, 1fr) 126px;
+  margin-bottom: 1.6em;
+  padding-bottom: 1.25em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page .steps {
+  gap: 1.1em 1.25em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page .step-card,
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page .check-card,
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page .warning-box {
+  padding-top: 0.95em;
+  padding-bottom: 0.95em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page .handoff-box,
+body.lh-support-doc.lh-s8-premium.lh-s8-one-page .note-box:last-child {
+  padding-top: 1.05em;
+  padding-bottom: 1.05em;
+}
+
+@page lh-illustrated-support {
+  size: A4;
+  margin: 0 !important;
+}
+
+body.lh-support-doc.lh-s8-premium,
+body.lh-support-doc.lh-possession-hearing-guide,
+body.lh-support-doc.lh-support-doc--illustrated-fragment {
+  page: lh-illustrated-support;
+  padding: 19mm 19mm 25.4mm;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-page-watermark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  width: calc(100% + 38mm);
+  margin-left: -19mm;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-page-watermark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scaleX(1.12);
+  opacity: 0.16;
+  filter: saturate(0.62);
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .s8-page-watermark {
+  height: 68mm;
+  margin-top: 5mm;
+  margin-right: 0;
+  margin-bottom: 3mm;
+  margin-left: -19mm;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .handoff-box {
+  margin-top: 0;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity .s8-page-watermark {
+  position: fixed;
+  top: auto;
+  bottom: 12mm;
+  left: -19mm;
+  width: calc(100% + 38mm);
+  height: 48mm;
+  margin: 0;
+  pointer-events: none;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity .note-box:last-child {
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity .s8-page-watermark img {
+  opacity: 0.16;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-closing-illustration {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  pointer-events: none;
+}
+
+body.lh-support-doc.lh-s8-premium .s8-closing-illustration img {
+  position: absolute;
+  top: 6mm;
+  left: -19mm;
+  display: block;
+  width: calc(100% + 38mm);
+  height: 68mm;
+  object-fit: cover;
+  object-position: center;
+  transform: scaleX(1.12);
+  opacity: 0.16;
+  filter: saturate(0.62);
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .s8-closing-illustration img {
+  top: 5mm;
+  height: 38mm;
+}
+
+body.lh-support-doc.lh-possession-hearing-guide .section {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+body.lh-support-doc.lh-possession-hearing-guide .section h3 {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+body.lh-support-doc.lh-possession-hearing-guide .checklist li {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark {
+  height: 54mm;
+  width: calc(100% + 38mm);
+  margin: 8mm 0 0 -19mm;
+  overflow: hidden;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scaleX(1.12);
+  opacity: 0.16;
+  filter: saturate(0.62);
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .summary-box,
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .callout {
+  margin-top: 0.45em;
+  margin-bottom: 0.55em;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .notice-periods {
+  padding: 0.55em 0.7em;
+  font-size: 8.2pt;
+  line-height: 1.28;
+}
+
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .notice-periods ul {
+  column-gap: 1em;
+  margin-top: 0.25em;
+}
+
+@media print {
+  body.lh-support-doc.lh-s8-premium .s8-document-intro,
+  body.lh-support-doc.lh-s8-premium .s8-artwork,
+  body.lh-support-doc.lh-s8-premium .step-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+
+
 .mt-0 { margin-top: 0 !important; }
 .mt-1 { margin-top: 0.5em !important; }
 .mt-2 { margin-top: 1em !important; }
@@ -916,18 +1645,18 @@ body.lh-support-doc .lh-fragment-support-doc > p:first-of-type {
     padding: 0;
   }
 
-  
+
   a[href^="http"]:after {
-    content: none; 
+    content: none;
   }
 
-  
+
   p, li {
     orphans: 3;
     widows: 3;
   }
 
-  
+
   h1, h2, h3, h4 {
     page-break-after: avoid;
   }
@@ -976,6 +1705,101 @@ th {
   background-color: #f0f0f0;
 }
 
+
+
+
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark {position:fixed;bottom:10mm;left:0;margin:0;width:100%;height:30mm;pointer-events:none;z-index:-1;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em 1.2em;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .step-card {padding:.55em 0;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .step-card:last-child:nth-child(odd) {grid-column:1 / -1;}
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .items {grid-template-columns:repeat(2,minmax(0,1fr));}
+body.lh-support-doc.lh-s8-premium.lh-s8-compliance .item {break-inside:avoid;}
+body.lh-support-doc.lh-compact-support-record .signature-card {min-height:62pt;}
+body.lh-support-doc.lh-compact-support-record .signature-line {margin-top:12pt;height:10pt;}
+body.lh-support-doc.lh-compact-support-record .execution {margin-top:10pt;}
+body.lh-support-doc.lh-compact-support-record .footer {margin-top:8pt;}
+body.lh-support-doc.lh-compact-support-record .clause {break-inside:auto;page-break-inside:auto;}
+body.lh-support-doc.lh-compact-support-record .section-title {break-after:avoid;}
+
+.lh-fragment-end-illustration img,
+body.lh-support-doc.lh-s8-premium .s8-page-watermark img,
+body.lh-support-doc .s8-closing-illustration img,
+body.lh-support-doc .hearing-page-watermark img {opacity:var(--lh-footer-art-opacity,.55) !important;filter:none !important;}
+body.lh-support-doc h1,
+body.lh-support-doc h2,
+body.lh-support-doc h3 {font-family:Arial,"Helvetica Neue",Helvetica,sans-serif !important;}
+
+body.lh-support-doc.lh-compact-support-record .cover {padding:10pt;margin-bottom:10pt;}
+body.lh-support-doc.lh-compact-support-record .cover-meta td {padding:4pt 6pt;}
+body.lh-support-doc.lh-compact-support-record .cover-subtitle {margin-bottom:5pt;}
+body.lh-support-doc.lh-compact-support-record .cover-topline {display:none;}
+body.lh-support-doc.lh-compact-support-record .detail-table td {padding:4pt 6pt;}
+body.lh-support-doc.lh-compact-support-record .detail-table .label {width:32%;}
+body.lh-support-doc.lh-compact-support-record .cover-intro {margin-top:8pt;padding:6pt 9pt;}
+body.lh-support-doc.lh-compact-support-record .section-title {margin:9pt 0 6pt;}
+body.lh-support-doc.lh-case-summary td {padding:4px 6px;font-size:9.7pt;}
+body.lh-support-doc.lh-case-summary h1 {font-size:18pt;margin:8px 0;}
+
+
+body.lh-support-doc.lh-support-doc--illustrated {
+  page:lh-illustrated-support;padding:19mm 19mm 25.4mm;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+body.lh-support-doc.lh-support-doc--money-claim.lh-support-doc--illustrated-fragment {
+  padding:15mm;
+}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide .s8-page-watermark,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity .s8-page-watermark,
+body.lh-support-doc.lh-s8-premium .s8-closing-illustration,
+body.lh-support-doc.lh-support-doc--illustrated .lh-fragment-end-illustration,
+body.lh-support-doc.lh-support-doc--illustrated-fragment .lh-fragment-end-illustration,
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark {
+  position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:var(--lh-footer-art-height,100mm);
+  min-height:0;margin:0;overflow:hidden;pointer-events:none;z-index:-1;
+}
+body.lh-support-doc.lh-s8-premium .s8-page-watermark img,
+body.lh-support-doc.lh-s8-premium .s8-closing-illustration img,
+body.lh-support-doc.lh-s8-premium.lh-s8-validity .s8-closing-illustration img,
+body.lh-support-doc .lh-fragment-end-illustration img,
+body.lh-support-doc.lh-possession-hearing-guide .hearing-page-watermark img {
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;transform:none;
+  opacity:var(--lh-footer-art-opacity,.55) !important;filter:none !important;
+}
+
+
+
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity {
+  display:flex;flex-direction:column;box-sizing:border-box;min-height:296mm;
+}
+body.lh-support-doc.lh-s8-next-guide > :not(.s8-page-watermark),
+body.lh-support-doc.lh-s8-service-continuity > :not(.s8-page-watermark) {flex-shrink:0;}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide > .s8-page-watermark,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity > .s8-page-watermark {
+  position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;
+  height:var(--lh-short-guide-art-height,150mm);min-height:0;margin:0;z-index:-1;
+}
+body.lh-support-doc.lh-s8-premium.lh-s8-next-guide > .handoff-box,
+body.lh-support-doc.lh-s8-premium.lh-s8-service-continuity > .note-box:last-child {
+  position:relative;z-index:1;margin-top:auto;background:transparent !important;
+}
+
+
+body.lh-support-doc .lh-family-artwork {
+  width:132px;height:68px;flex:0 0 132px;object-fit:contain;overflow:hidden;
+}
+body.lh-support-doc img.s8-artwork {
+  object-fit:contain;height:auto;max-height:110px;stroke:none;fill:none;
+}
+body.lh-support-doc .lh-pack-meta-item strong {
+  overflow-wrap:anywhere;
+}
+
+
+body.lh-support-doc.lh-compact-support-summary .clause {margin-top:7pt;}
+body.lh-support-doc.lh-compact-support-summary .subpoints li {margin-bottom:3pt;}
+body.lh-support-doc.lh-compact-support-summary .detail-table td {padding:3pt 6pt;}
+
     /* ===== @PAGE OVERRIDE - NARROW MARGINS FOR FORM 3 ===== */
     /* Override print.css defaults to match Section 21 Form 6A styling */
     /* Reduces margins for wider content area (10mm ≈ 28pt left margin) */
@@ -991,7 +1815,7 @@ th {
     }
 
     /* ===== HARMONIZED FORM STYLES (Shared Design System) ===== */
-    
+
     /* Form Header */
     .form-header {
       text-align: center;
@@ -999,7 +1823,7 @@ th {
       padding-bottom: 1em;
       border-bottom: 2px solid #1a1a1a;
     }
-    
+
     .form-header h1 {
       font-size: 14pt;
       font-weight: 600;
@@ -1007,7 +1831,7 @@ th {
       line-height: 1.3;
       color: #1a1a1a;
     }
-    
+
     .form-header .subtitle {
       font-size: 11pt;
       font-weight: 400;
@@ -1015,7 +1839,7 @@ th {
       line-height: 1.4;
       color: #333;
     }
-    
+
     .form-reference {
       display: flex;
       justify-content: center;
@@ -1023,7 +1847,7 @@ th {
       flex-wrap: wrap;
       align-items: center;
     }
-    
+
     .form-number {
       display: inline-block;
       background: #1a1a1a;
@@ -1033,7 +1857,7 @@ th {
       font-weight: 600;
       letter-spacing: 0.5px;
     }
-    
+
     .form-statute {
       font-size: 10pt;
       color: #444;
@@ -1048,7 +1872,7 @@ th {
       margin: 1.5em 0;
       background: #fafafa;
     }
-    
+
     .tenant-info-box h3 {
       font-size: 11pt;
       font-weight: 700;
@@ -1058,20 +1882,20 @@ th {
       border-bottom: 1px solid #ccc;
       padding-bottom: 0.5em;
     }
-    
+
     .tenant-info-box p {
       font-size: 10pt;
       line-height: 1.5;
       margin: 0.6em 0;
     }
-    
+
     .tenant-info-box .helpline {
       background: #fff;
       border-left: 3px solid #1a1a1a;
       padding: 0.5em 0.75em;
       margin-top: 1em;
     }
-    
+
     .tenant-info-box .link {
       color: #0066cc;
       word-break: break-all;
@@ -1084,7 +1908,7 @@ th {
       padding-left: 2.5em;
       position: relative;
     }
-    
+
     .section-number {
       position: absolute;
       left: 0;
@@ -1100,14 +1924,14 @@ th {
       font-weight: 700;
       font-size: 11pt;
     }
-    
+
     .section-label {
       font-size: 10pt;
       color: #444;
       margin-bottom: 0.3em;
       line-height: 1.4;
     }
-    
+
     .section-value {
       font-size: 11pt;
       font-weight: 500;
@@ -1116,25 +1940,25 @@ th {
       border-bottom: 1px solid #ddd;
       min-height: 1.5em;
     }
-    
+
     .section-value.address {
       white-space: pre-line;
       line-height: 1.6;
     }
-    
+
     .section-text {
       font-size: 10pt;
       line-height: 1.5;
       color: #333;
     }
-    
+
     .section-text.legal-notice {
       margin-top: 0;
       padding: 0.75em;
       background: #f5f5f5;
       border-left: 3px solid #666;
     }
-    
+
     .section-instruction {
       font-size: 9pt;
       font-style: italic;
@@ -1146,13 +1970,13 @@ th {
     .grounds-container {
       margin-top: 0.75em;
     }
-    
+
     .ground-list-summary {
       list-style: none;
       margin: 0.5em 0;
       padding: 0;
     }
-    
+
     .ground-list-summary li {
       display: flex;
       align-items: center;
@@ -1160,7 +1984,7 @@ th {
       margin: 0.4em 0;
       font-size: 10pt;
     }
-    
+
     .ground-badge {
       display: inline-flex;
       align-items: center;
@@ -1172,12 +1996,12 @@ th {
       font-size: 9pt;
       font-weight: 600;
     }
-    
+
     .ground-title {
       font-weight: 500;
       color: #1a1a1a;
     }
-    
+
     .ground-type-badge {
       font-size: 8pt;
       font-weight: 700;
@@ -1186,13 +2010,13 @@ th {
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
-    
+
     .ground-type-badge.mandatory {
       border-color: #c00;
       color: #c00;
       background: #fff5f5;
     }
-    
+
     .ground-type-badge.discretionary {
       border-color: #666;
       color: #666;
@@ -1205,7 +2029,7 @@ th {
       background: #fff;
       page-break-inside: avoid;
     }
-    
+
     .ground-block-header {
       display: flex;
       align-items: center;
@@ -1214,20 +2038,20 @@ th {
       background: #f5f5f5;
       border-bottom: 1px solid #ddd;
     }
-    
+
     .ground-block-header .ground-badge {
       font-size: 10pt;
     }
-    
+
     .ground-block-header .ground-title {
       font-size: 10pt;
       flex: 1;
     }
-    
+
     .ground-block-content {
       padding: 0.8em;
     }
-    
+
     .ground-statutory-text {
       font-size: 9.5pt;
       line-height: 1.5;
@@ -1237,13 +2061,13 @@ th {
       border-left: 3px solid #999;
       margin-bottom: 0.75em;
     }
-    
+
     .ground-particulars-section {
       margin-top: 0.75em;
       padding-top: 0.75em;
       border-top: 1px dashed #ddd;
     }
-    
+
     .ground-particulars-label {
       font-size: 9pt;
       font-weight: 600;
@@ -1252,13 +2076,13 @@ th {
       letter-spacing: 0.3px;
       margin-bottom: 0.3em;
     }
-    
+
     .ground-particulars-text {
       font-size: 10pt;
       line-height: 1.5;
       color: #1a1a1a;
     }
-    
+
     .ground-evidence-section {
       margin-top: 0.5em;
     }
@@ -1296,7 +2120,7 @@ th {
       page-break-after: avoid !important;
       break-after: avoid-page !important;
     }
-    
+
     .signature-section h4 .num {
       background: #1a1a1a;
       color: white;
@@ -1308,7 +2132,7 @@ th {
       justify-content: center;
       font-size: 10pt;
     }
-    
+
     .signature-instruction {
       font-size: 9pt;
       font-style: italic;
@@ -1317,28 +2141,28 @@ th {
       padding-bottom: 0.75em;
       border-bottom: 1px dashed #ccc;
     }
-    
+
     .signature-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5em;
     }
-    
+
     .signatory-block {
       padding: 1em;
       background: white;
       border: 1px solid #e0e0e0;
     }
-    
+
     .signatory-block.primary {
       border-color: #1a1a1a;
     }
-    
+
     .signatory-block p {
       margin: 0.75em 0;
       font-size: 10pt;
     }
-    
+
     .signatory-block label {
       font-weight: 600;
       color: #444;
@@ -1348,7 +2172,7 @@ th {
       letter-spacing: 0.3px;
       margin-bottom: 0.25em;
     }
-    
+
     .signatory-block .value {
       font-size: 10pt;
       color: #1a1a1a;
@@ -1356,44 +2180,44 @@ th {
       padding: 0.25em 0;
       border-bottom: 1px solid #ddd;
     }
-    
+
     .signatory-block .value.address {
       white-space: pre-line;
       line-height: 1.5;
       min-height: 3em;
     }
-    
+
     .signature-line {
       border-bottom: 1px solid #1a1a1a;
       min-height: 2em;
       margin-top: 0.5em;
     }
-    
+
     .capacity-section {
       margin-top: 1.25em;
       padding-top: 1em;
       border-top: 1px solid #ddd;
     }
-    
+
     .capacity-section > p {
       font-weight: 600;
       font-size: 10pt;
       margin-bottom: 0.5em;
     }
-    
+
     .capacity-options {
       display: flex;
       gap: 1.5em;
       flex-wrap: wrap;
     }
-    
+
     .capacity-option {
       display: flex;
       align-items: center;
       gap: 0.4em;
       font-size: 10pt;
     }
-    
+
     .checkbox-box {
       width: 14px;
       height: 14px;
@@ -1421,12 +2245,12 @@ th {
       align-items: center;
       gap: 0.75em;
     }
-    
+
     .date-field label {
       font-weight: 600;
       font-size: 10pt;
     }
-    
+
     .date-field .value {
       font-size: 11pt;
       font-weight: 500;
@@ -1440,7 +2264,7 @@ th {
       margin: 2em 0;
       page-break-inside: avoid;
     }
-    
+
     .guidance-box h3 {
       font-size: 11pt;
       font-weight: 700;
@@ -1449,35 +2273,35 @@ th {
       background: #1a1a1a;
       color: white;
     }
-    
+
     .guidance-box .content {
       border: 1px solid #1a1a1a;
       border-top: none;
       padding: 1em;
       background: #fff;
     }
-    
+
     .guidance-box p {
       font-size: 10pt;
       line-height: 1.5;
       margin: 0.5em 0;
     }
-    
+
     .guidance-box ul {
       margin: 0.75em 0;
       padding-left: 1.5em;
     }
-    
+
     .guidance-box li {
       font-size: 10pt;
       line-height: 1.6;
       margin: 0.4em 0;
     }
-    
+
     .guidance-box li strong {
       color: #1a1a1a;
     }
-    
+
     .guidance-box .important {
       background: #f8f8f8;
       padding: 0.6em 0.8em;
@@ -1489,7 +2313,7 @@ th {
     .page-break {
       page-break-before: always;
     }
-    
+
     @media print {
       .guidance-box,
       .ground-block {
@@ -1537,7 +2361,7 @@ th {
 <!-- Information for Tenant -->
 <div class="tenant-info-box">
   <h3>Information for the Tenant</h3>
-  
+
   <p>This notice tells you that your landlord intends to begin proceedings for possession of the property identified in section 2. <strong>You should read it carefully and seek advice about your circumstances as quickly as possible.</strong></p>
 
   <p>The earliest date on which possession proceedings can begin will depend on the ground(s) on which possession is sought and is given in section 5 of the notice.</p>
@@ -1578,7 +2402,7 @@ YO24 3HX</p>
 <div class="numbered-section">
   <span class="section-number">3</span>
   <p class="section-label">Your landlord / licensor intends to seek possession on ground(s):</p>
-  
+
   <div class="grounds-container">
       <ul class="ground-list-summary">
           <li>
@@ -1591,7 +2415,7 @@ YO24 3HX</p>
           </li>
       </ul>
   </div>
-  
+
   <p class="section-text" style="margin-top: 0.75em;">in Schedule 2 to the Housing Act 1988 (as amended), which read(s):</p>
   <p class="section-instruction">Give the full text (as set out in Schedule 2 of the Housing Act 1988 (as amended)) of each ground which is being relied on.</p>
 
@@ -1683,7 +2507,7 @@ Total arrears: &#163;3600.00. A detailed schedule of arrears is attached.</p>
   <span class="section-number">5</span>
   <p class="section-label">The court proceedings will not begin earlier than:</p>
   <p class="section-value" style="font-size: 12pt; font-weight: 700;">
-      01/07/2026
+      13/01/2027
   </p>
 </div>
 
@@ -1705,19 +2529,19 @@ Total arrears: &#163;3600.00. A detailed schedule of arrears is attached.</p>
         <label>Signed</label>
         <div class="signature-line"></div>
       </div>
-      
+
       <div style="margin-top: 1em;">
         <label>Name</label>
         <p class="value">Daniel Mercer</p>
       </div>
-      
+
       <div style="margin-top: 0.75em;">
         <label>Address</label>
         <p class="value address">27 Rowan Avenue
 Leeds
 LS8 2PF</p>
       </div>
-      
+
       <div style="margin-top: 0.75em;">
         <label>Telephone</label>
         <p class="value">07123456789</p>
@@ -1738,7 +2562,7 @@ LS8 2PF</p>
     <div class="date-field">
       <label>Date:</label>
       <span class="value">
-          31/05/2026
+          13/12/2026
       </span>
     </div>
   </div>

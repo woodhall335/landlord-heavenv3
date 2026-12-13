@@ -1,12 +1,10 @@
 <style>{{{money_claim_doc_css}}}</style>
 <h1>Letter Before Claim</h1>
 
-<hr>
-
-<p><strong>Date:</strong> {{generation_date}}</p>
-
+<div class="lh-letter-details">
+<p class="lh-letter-date">{{generation_date}}</p>
 <p>
-<strong>To:</strong><br>
+<strong class="lh-letter-label">To</strong><br>
 {{tenant_full_name}}<br>
 {{#if tenant_2_name}}{{tenant_2_name}}<br>{{/if}}
 {{#if property_full_address}}{{property_full_address}}{{else}}{{property_address}}<br>
@@ -14,7 +12,7 @@
 </p>
 
 <p>
-<strong>From:</strong><br>
+<strong class="lh-letter-label">From</strong><br>
 {{landlord_full_name}}<br>
 {{#if landlord_2_name}}{{landlord_2_name}}<br>{{/if}}
 {{#if claimant_full_address}}{{claimant_full_address}}{{else}}{{landlord_address}}<br>
@@ -22,21 +20,18 @@
 </p>
 
 {{#if solicitor_firm}}
-<p>
-<strong>Via:</strong><br>
+<p class="lh-letter-via">
+<strong class="lh-letter-label">Via</strong><br>
 {{solicitor_firm}}<br>
 {{solicitor_address}}<br>
 Reference: {{claimant_reference}}
 </p>
 {{/if}}
-
-<hr>
-
-<h2>LETTER OF CLAIM - UNPAID RENT AND ARREARS</h2>
+</div>
 
 <p>Dear {{defendant_display_name}},</p>
 
-<h3>Re: Property at {{#if property_full_address}}{{property_full_address}}{{else}}{{property_address}}{{#if property_postcode}}, {{property_postcode}}{{/if}}{{/if}}</h3>
+<h2>Unpaid rent at {{#if property_full_address}}{{property_full_address}}{{else}}{{property_address}}{{#if property_postcode}}, {{property_postcode}}{{/if}}{{/if}}</h2>
 
 <p>
 I am writing to you about the money I say you owe in connection with the above property. This letter
@@ -202,26 +197,8 @@ If you are unsure what to do, you can get free, independent debt advice from:
 
 <p><em>These services are free and confidential. They can help you understand your options and, if needed, contact me on your behalf.</em></p>
 
-<h3>5. What Happens If You Do Not Respond or Pay</h3>
-
-<p>
-If you do not respond to this letter within 30 days, or if you do not make acceptable arrangements to pay, I will have no choice but to issue court proceedings against you without further warning.
-</p>
-
-<p><strong>If I issue a court claim, I will ask the court for:</strong></p>
-<ul>
-  <li>the full amount owed ({{currency total_claim_amount}}) together with <strong>court fees and any recoverable costs</strong>;</li>
-  <li>the court fee, which is currently about {{currency court_fee}};</li>
-  {{#if solicitor_costs}}<li>If I instruct solicitors, you may also be liable for legal costs of {{currency solicitor_costs}} or more.</li>{{/if}}
-  {{#if claim_interest}}<li>continuing interest at {{currency daily_interest}} per day until payment or judgment;</li>{{/if}}
-  <li>a County Court Judgment, which can affect your credit record for six years if it is not paid in time; and</li>
-  <li>enforcement action if needed, such as bailiffs, an attachment of earnings order, or a charging order.</li>
-</ul>
-
-<p>
-<strong>It is in your best interests to contact me now to resolve this matter.</strong>
-</p>
-
+<h3>5. If the matter remains unresolved</h3>
+<p>If you do not reply within 30 days of the date of this letter, I may start a court claim. If a claim is issued, I may ask for the amount owed, applicable interest, the court fee and any recoverable costs.</p>
 <h3>6. Documents Enclosed</h3>
 
 <p>The following documents are enclosed with this letter:</p>
@@ -234,25 +211,6 @@ If you do not respond to this letter within 30 days, or if you do not make accep
   {{#if claim_interest}}<li>Appendix 2: Interest Calculation</li>{{/if}}
 </ol>
 
-<h3>7. Your Rights</h3>
-
-<p>
-You have the right to:
-</p>
-<ul>
-  <li>Seek free debt advice from the organisations listed above;</li>
-  <li>Dispute the debt if you believe it is wrong;</li>
-  <li>Ask for more information or documents;</li>
-  <li>Propose a payment plan if you cannot pay in full;</li>
-  <li>Defend any court claim if you have a valid legal defence.</li>
-</ul>
-
-<p>
-<strong>Please do not ignore this letter.</strong> If you need time, documents, or debt advice, use the Reply Form and let me know within 30 days.
-</p>
-
-<hr>
-
 <p>Yours sincerely,</p>
 
 <p>
@@ -260,7 +218,3 @@ You have the right to:
 {{#if solicitor_firm}}{{solicitor_firm}}<br>{{/if}}
 Date: {{signature_date}}
 </p>
-
-<hr>
-
-<p><em><strong>IMPORTANT:</strong> This is a formal Letter Before Claim sent under the Pre-Action Protocol for Debt Claims. You should reply within 30 days. If you do not reply or pay, court proceedings may be started without further notice.</em></p>

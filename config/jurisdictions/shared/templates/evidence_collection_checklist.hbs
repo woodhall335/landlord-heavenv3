@@ -135,6 +135,8 @@
     <p>Use this checklist to gather the documents you will actually rely on if the possession claim is challenged.</p>
   </div>
 
+  {{#if possession_overview}}{{> possession_overview}}{{/if}}
+
   <div class="summary-box">
     <dl class="summary-grid">
       <dt>Property</dt>
@@ -149,10 +151,12 @@
       <dt>Grounds relied on</dt>
       <dd>{{ground_descriptions}}</dd>
       {{/if}}
+      {{#unless possession_overview}}
       {{#if (hasValue service_date_formatted)}}
-      <dt>Notice service date</dt>
+      <dt>{{#if reported_served_notice}}Service date reported by the landlord{{else}}Notice service date{{/if}}</dt>
       <dd>{{service_date_formatted}}</dd>
       {{/if}}
+      {{#unless reported_served_notice}}
       {{#if (hasValue notice_expiry_date_formatted)}}
       <dt>Notice expiry date</dt>
       <dd>{{notice_expiry_date_formatted}}</dd>
@@ -165,31 +169,40 @@
       <dt>Latest proceedings date</dt>
       <dd>{{latest_proceedings_date_formatted}}</dd>
       {{/if}}
+      {{/unless}}
+      {{/unless}}
       <dt>Prepared</dt>
       <dd>{{current_date}}</dd>
     </dl>
   </div>
 
-  {{#if is_england_post_2026}}
+  {{#if is_england_post_2026}}{{#unless possession_overview}}
   <div class="callout">
     <p><strong>England notice file focus:</strong> keep the notice, service record, and evidence for each ground aligned. The court should be able to follow the file without guessing at missing dates, missing documents, or why a specialist ground is said to apply.</p>
     {{#if has_ground_1a}}
     <p><strong>Ground 1A:</strong> keep sale evidence and any reletting-restriction awareness material with the main bundle.</p>
     {{/if}}
   </div>
-  {{/if}}
+  {{/unless}}{{/if}}
 
   <div class="section">
-    <h2>Core Documents</h2>
+    <h2>{{#if possession_overview}}Evidence to find first{{else}}Core Documents{{/if}}</h2>
     <div class="content">
-      {{#if drafting_model.evidenceChecklist.overviewParagraphs.length}}
+      {{#if reported_served_notice}}
+      <p>Check the exact notice and attachments delivered to the tenant against the delivery record and the case answers.</p>
+      {{else unless possession_overview}}
         {{#each drafting_model.evidenceChecklist.overviewParagraphs}}
       <p>{{this}}</p>
         {{/each}}
       {{/if}}
 
       <ul>
-        {{#if drafting_model.evidenceChecklist.collectionItems.length}}
+        {{#if reported_served_notice}}
+        <li>Signed tenancy agreement and any renewals or variations.</li>
+        <li>Exact notice and attachments delivered to the tenant, and the contemporaneous record of delivery.</li>
+        <li>Documents supporting the grounds shown on the served notice.</li>
+        {{#if has_arrears_grounds}}<li>Current rent ledger and payment records, including payments since the reported service date.</li>{{/if}}
+        {{else if drafting_model.evidenceChecklist.collectionItems.length}}
           {{#each drafting_model.evidenceChecklist.collectionItems}}
         <li>{{this}}</li>
           {{/each}}

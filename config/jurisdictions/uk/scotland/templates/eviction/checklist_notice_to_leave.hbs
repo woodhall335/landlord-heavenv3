@@ -361,15 +361,7 @@
         <li><span class="checkbox"></span> All mandatory fields completed (landlord name/address, tenant name, property address)</li>
         <li><span class="checkbox"></span> Eviction ground(s) clearly stated from Schedule 3 of the Act</li>
         <li><span class="checkbox"></span> Sufficient particulars provided for each ground</li>
-        <li><span class="checkbox"></span> Minimum notice period met:
-          <ul>
-            <li><strong>84 days (12 weeks) minimum:</strong> Ground 1 (rent arrears 3+ months)</li>
-            <li><strong>28 days minimum:</strong> Grounds 2-8</li>
-            {{#if ground_1_claimed}}
-            <li><strong>You claimed Ground 1 - minimum 84 days required</strong></li>
-            {{/if}}
-          </ul>
-        </li>
+        <li><span class="checkbox"></span> Check the notice period for the grounds stated on the notice and the length of the tenancy at service. Check the actual date of receipt before working out when you can apply.</li>
         <li><span class="checkbox"></span> Earliest leave date specified: <strong>{{earliest_leaving_date_formatted}}</strong></li>
         <li><span class="checkbox"></span> Notice signed and dated by landlord or landlord's agent</li>
         <li><span class="checkbox"></span> Tenancy type is Private Residential Tenancy (PRT)</li>
@@ -379,8 +371,8 @@
 
   {{#if ground_1_claimed}}
   <div class="alert-box critical">
-    <h4>⚠️ GROUND 1 (RENT ARREARS) PRE-ACTION REQUIREMENTS</h4>
-    <p>Before serving a Notice to Leave for Ground 1, you MUST have completed these pre-action requirements:</p>
+    <h4>Rent arrears pre-action record</h4>
+    <p>Retain evidence of the steps taken to address the arrears. The Tribunal considers compliance with the pre-action requirements when deciding whether eviction is reasonable.</p>
     <ul>
       <li><span class="checkbox"></span> Provided clear written information to tenant about rent arrears</li>
       <li><span class="checkbox"></span> Made reasonable efforts to discuss arrears and reach agreement</li>

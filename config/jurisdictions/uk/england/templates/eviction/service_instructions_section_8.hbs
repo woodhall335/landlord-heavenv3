@@ -157,6 +157,33 @@
   </style>
 </head>
 <body class="lh-s8-premium">
+  {{#if (eq pack_stage "stage2")}}
+  <div class="s8-document-intro">
+    <div>
+      <h1>Notice and service evidence check</h1>
+      <p>{{property_address}}</p>
+      {{#if (hasValue service_date_formatted)}}
+      <p><strong>Service date entered:</strong> {{service_date_formatted}}</p>
+      {{/if}}
+    </div>
+  </div>
+  <h2 class="section-title">Find the exact notice</h2>
+  <p>Put the signed notice and any attachments the tenant received in the court file. Compare the tenant names, property, grounds and dates with the particulars of claim. If you cannot find the notice, resolve that before filing.</p>
+
+  <h2 class="section-title">Keep evidence of delivery</h2>
+  {{#if (or (eq service_method "email") (eq service_method "electronic"))}}
+  <p>Keep the sent email, its original attachments, the recipient’s address and the time sent. Check the tenancy terms or other evidence that supports service by email.</p>
+  {{else if (or (eq service_method "post") (eq service_method "recorded_delivery"))}}
+  <p>Keep the proof of posting, the address used and any tracking record. Check whether the item was delivered or returned.</p>
+  {{else if (eq service_method "hand")}}
+  <p>Get a signed account from the person who delivered the notice. Record the address, date, time and how the notice was handed over or left.</p>
+  {{else}}
+  <p>Use the evidence for the method actually used. Keep the original email and attachments, proof of posting, or a dated account from the person who delivered the notice, as applicable.</p>
+  {{/if}}
+
+  <h2 class="section-title">Check the certificate and filing dates</h2>
+  <p>Check the certificate of service against the delivery evidence. Resolve differences in the method, recipient and dates before signing. Check the filing window that applies to the notice you actually served.</p>
+  {{else}}
   <div class="s8-document-intro">
     <div>
       <div class="s8-eyebrow">Section 8 supporting document</div>
@@ -269,7 +296,7 @@
     <div class="step-card">
       <div class="step-number">Step 4 - Align</div>
       <h3>Keep the notice, N215, and later court file saying the same thing</h3>
-      <p>Most possession cases fail on inconsistency, not because the landlord lacked a form. Keep the notice, service record, {{#if has_arrears_grounds}}arrears evidence{{else}}evidence for each ground{{/if}}, and any later court paperwork aligned from the start.</p>
+      <p>Compare the notice and service record with {{#if has_arrears_grounds}}the rent account{{else}}the evidence for each ground{{/if}} before preparing any claim.</p>
       <ul>
         <li>Check the notice date, expiry date, and earliest proceedings date against the whole file.</li>
         <li>Make sure the grounds and {{#if has_arrears_grounds}}arrears position{{else}}supporting evidence{{/if}} stay consistent if the case moves into court.</li>
@@ -312,5 +339,6 @@
   <div class="s8-closing-illustration" aria-hidden="true">
     <img src="support-illustration:service-instructions" alt="" />
   </div>
+  {{/if}}
 </body>
 </html>

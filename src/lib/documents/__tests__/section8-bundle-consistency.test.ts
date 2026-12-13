@@ -164,9 +164,8 @@ describe('Section 8 bundle consistency', () => {
     expect(content).toContain('{{#each next_steps}}');
     expect(content).toContain('{{#if (eq pack_stage "stage1")}}');
     expect(content).toContain('If you need to go to court');
-    expect(content).toContain('continues the case started with the notice');
-    expect(content).toContain('lh-s8-next-guide');
-    expect(content).toContain('class="s8-page-watermark"');
+    expect(content).toContain('When the court sends a decision');
+    expect(content).not.toContain('class="s8-page-watermark"');
   });
 
   test('service-continuity template uses the lower-page evidence-chain watermark', () => {
@@ -192,7 +191,6 @@ describe('Section 8 bundle consistency', () => {
     'eviction/checklist_section_8.hbs',
     'eviction/compliance_checklist.hbs',
     'eviction/service_record_notes.hbs',
-    'eviction/what_happens_next_section_8.hbs',
     'money_claims/schedule_of_arrears.hbs',
   ])('%s retains the premium Section 8 support treatment', (templatePath) => {
     const fullPath = path.join(TEMPLATES_BASE, templatePath);

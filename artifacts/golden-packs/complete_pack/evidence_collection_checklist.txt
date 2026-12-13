@@ -1,52 +1,55 @@
+Page 1 of 2 Landlord Heaven
+Evidence Collection Checklist
+Use this checklist to gather the documents you will actually rely on if the possession claim is challenged.
+REVIEW RISKS BEFORE ISSUE
+Ground 8 threshold exactly met
+Update the rent account before service, issue and the hearing; review the other grounds.
+Dates to check against the served notice
+Service date entered
+13 December 2026
+Deemed service date used
+16 December 2026
+Notice expiry date
+13 January 2027
+Earliest proceedings date
+13 January 2027
+PROPERTY 16 Willow Mews York YO24 3HX
+TENANT Ivy Carleton
+CASE TYPE Section 8 (Ground 8, Ground 10)
+PREPARED 13 December 2026
+Evidence to find first
+Signed tenancy agreement and any renewals or variations.
+The completed Form 3A notice as served.
+Service material showing how the notice was served.
+Up-to-date rent account and arrears schedule, including payments made after service if any.
+Any correspondence, inspection records, warning letters, or official notices relevant to the grounds
+you are relying on.
 CASE ID
 golden-complete-pack-001
 JURISDICTION
 england
 GENERATED
-7 December 2026
-Evidence Collection Checklist
-Use this checklist to gather the documents you will actually rely on if the possession claim is challenged.
-PROPERTY
-16 Willow Mews York YO24 3HX
-TENANT
-Ivy Carleton
-CASE TYPE
-Section 8 (Ground 8, Ground 10)
-NOTICE SERVICE DATE
-7 December 2026
-NOTICE EXPIRY DATE
-6 January 2027
-EARLIEST PROCEEDINGS
-DATE
-6 January 2027
-PREPARED
-7 December 2026
-England notice file focus: keep the notice, service record, and evidence for each ground aligned. The
-court should be able to follow the file without guessing at missing dates, missing documents, or why a
-specialist ground is said to apply.
-Core Documents
-Assemble the evidence so the court can follow the tenancy history, the notice dates, and the facts behind
-each ground without having to infer missing steps.
-Form 3A notice served on 7 December 2026, expiring on 6 January 2027, with proceedings not intended
-before 6 January 2027.
-Signed tenancy agreement and any renewals or variations.
-The completed Form 3A notice as served.
-Service material showing how the notice was served.
-Any correspondence, inspection records, warning letters, or official notices relevant to the grounds you
-are relying on.
+13 December 2026
 
+-- 1 of 2 --
+
+Page 2 of 2 Landlord Heaven
 Ground-Specific Evidence
-Ground 8 - Rent arrears
-rent ledger
-arrears schedule
-bank statements
-Ground 10 - Any rent arrears
-rent ledger
-arrears schedule
+Ground 8 (Rent arrears)
+Mandatory ground: the evidence should prove each statutory element clearly at the relevant dates.
+Updated rent statement and arrears schedule
+Payment ledger, bank statements, or rent receipts
+Copies of payment demands or arrears correspondence
+Ground 10 (Any rent arrears)
+Discretionary ground: the evidence should prove the factual basis and assist on overall reasonableness.
+Updated rent statement and arrears schedule
+Payment ledger, bank statements, or rent receipts
+Copies of payment demands or arrears correspondence
 Final Checks Before Issue
-Remove duplicate, placeholder, or unexplained documents before serving the bundle on the court or the
-tenant.
-Make sure dates, party names, and property details match across the notice, the witness statement, and
-the court forms.
-Check that each specialist ground is supported by the prior-notice, status, or occupancy evidence
-required for that ground.
+Remove duplicate, placeholder, or unexplained documents before serving the bundle on the court
+or the tenant.
+Make sure dates, party names, and property details match across the notice, the witness
+statement, and the court forms.
+Update the arrears figures immediately before issue and again before any hearing.
+
+-- 2 of 2 --

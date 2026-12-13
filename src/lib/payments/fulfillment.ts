@@ -190,6 +190,7 @@ export function buildFulfillmentPackContext(
     ),
     has_arrears: hasArrears,
     include_arrears_schedule: hasArrears,
+    noticeAlreadyServed: wizardFacts.notice_already_served === true,
     englandTenancyPurpose:
       wizardFacts.england_tenancy_purpose ?? wizardFacts.tenancy?.england_tenancy_purpose,
     depositTaken: isPositiveAmount(
@@ -985,7 +986,21 @@ async function generateDocumentsForProduct(params: {
         ? await generateNoticeOnlyPack(packFacts)
         : await generateCompleteEvictionPack(packFacts);
 
-    return persistGeneratedDocuments(supabase, {
+    const isReportedEnglandNotice =
+      jurisdiction === 'england' && productType === 'complete_pack' && wizardFacts.notice_already_served === true;
+    if (isReportedEnglandNotice) {
+      const expectedKeys = getExpectedDocumentKeys(
+        productType, jurisdiction, packFacts.selected_notice_route,
+        undefined, buildFulfillmentPackContext(wizardFacts, productType),
+      );
+      const missingKeys = expectedKeys.filter((key) =>
+        !evictionPack.documents.some((doc) => doc.pdf && doesDocumentTypeMatch(key, doc.document_type)),
+      );
+      if (missingKeys.length) {
+        throw new Error(`Regeneration did not rebuild the full possession pack: ${missingKeys.join(', ')}`);
+      }
+    }
+    const persistedCount = await persistGeneratedDocuments(supabase, {
       caseId,
       userId,
       jurisdiction,
@@ -993,6 +1008,25 @@ async function generateDocumentsForProduct(params: {
       productType,
       documents: evictionPack.documents,
     });
+    if (isReportedEnglandNotice) {
+      if (persistedCount !== evictionPack.documents.filter((doc) => doc.pdf).length) {
+        throw new Error('Regeneration did not save the full possession pack');
+      }
+      // Retire superseded generated records only after the replacement pack is
+      // saved. The customer's evidence and the historical stored files are retained.
+      const { error: cleanupError } = await supabase
+        .from('documents')
+        .delete()
+        .eq('case_id', caseId)
+        .eq('order_id', orderId)
+        .eq('is_preview', false)
+        .eq('metadata->>document_origin', 'generated_pack_document')
+        .in('document_type', ['section8_notice', 'proof_of_service', 'arrears_engagement_letter']);
+      if (cleanupError) {
+        throw new Error('Unable to retire the previous generated notice documents');
+      }
+    }
+    return persistedCount;
   }
 
   if (productType === 'money_claim') {

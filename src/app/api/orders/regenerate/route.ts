@@ -4,7 +4,7 @@
  * POST /api/orders/regenerate
  *
  * Regenerates ALL final documents for a paid order's product pack.
- * This respects the 30-day edit window and deletes old documents before regenerating.
+ * Uses the existing paid entitlement and respects the case edit window.
  *
  * Input: { case_id: string }
  * Auth: Required + case ownership check

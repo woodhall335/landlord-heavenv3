@@ -118,264 +118,40 @@ export default function RentDemandLetterGenerator() {
     setIsGenerating(true);
 
     try {
-      const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
-      const pdfDoc = await PDFDocument.create();
-      const page = pdfDoc.addPage([595, 842]);
-      const { width, height } = page.getSize();
-
-      const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-      const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
-      let yPosition = height - 80;
-
-      const todayDate = new Date().toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      });
-
-      page.drawText(todayDate, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 40;
-
-      const landlordLines = formData.landlordAddress.split('\n').filter((line) => line.trim());
-
-      page.drawText(formData.landlordName || '[Landlord Name]', {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 18;
-
-      landlordLines.forEach((line) => {
-        page.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: 11,
-          font: regularFont,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 18;
-      });
-      yPosition -= 25;
-
-      const tenantLines = formData.tenantAddress.split('\n').filter((line) => line.trim());
-
-      page.drawText(formData.tenantName || '[Tenant Name]', {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 18;
-
-      tenantLines.forEach((line) => {
-        page.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: 11,
-          font: regularFont,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 18;
-      });
-      yPosition -= 30;
-
-      page.drawText(`Dear ${formData.tenantName || '[Tenant Name]'},`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 30;
-
-      page.drawText('FORMAL DEMAND FOR PAYMENT OF RENT ARREARS', {
-        x: 50,
-        y: yPosition,
-        size: 13,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 30;
-
-      const wrapText = (text: string, maxWidth: number) => {
-        const words = text.split(' ');
-        const lines: string[] = [];
-        let currentLine = '';
-
-        words.forEach((word) => {
-          const testLine = currentLine + word + ' ';
-          if (testLine.length * 6 > maxWidth) {
-            if (currentLine) lines.push(currentLine.trim());
-            currentLine = word + ' ';
-          } else {
-            currentLine = testLine;
-          }
-        });
-        if (currentLine.trim()) lines.push(currentLine.trim());
-        return lines;
-      };
-
-      const para1 = `I am writing to you regarding the outstanding rent arrears on the property located at ${formData.tenantAddress || '[Property Address]'}.`;
-      const para1Lines = wrapText(para1, width - 100);
-
-      para1Lines.forEach((line) => {
-        page.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: 11,
-          font: regularFont,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 18;
-      });
-      yPosition -= 15;
-
-      page.drawText('ARREARS SUMMARY:', {
-        x: 50,
-        y: yPosition,
-        size: 12,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
-      page.drawText(`Monthly Rent: £${formData.rentAmount || '[amount]'}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 18;
-
-      page.drawText(`Period: ${formData.periodsCovered || '[periods]'}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 18;
-
-      page.drawText(`Total Outstanding: £${formData.amountOwed || '[amount]'}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: boldFont,
-        color: rgb(0.8, 0.1, 0.1),
-      });
-      yPosition -= 30;
-
-      page.drawText('PAYMENT REQUIRED:', {
-        x: 50,
-        y: yPosition,
-        size: 12,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
+      const { createBrandedToolPdf } = await import('@/lib/documents/branded-tool-pdf');
+      const dateFormat: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+      const todayDate = new Date().toLocaleDateString('en-GB', dateFormat);
       const deadlineDate = formData.paymentDeadline
-        ? new Date(formData.paymentDeadline).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
+        ? new Date(`${formData.paymentDeadline}T00:00:00`).toLocaleDateString('en-GB', dateFormat)
         : '[Payment Deadline]';
-
-      const para2 = `You are required to pay the outstanding amount of £${formData.amountOwed || '[amount]'} by ${deadlineDate}.`;
-      const para2Lines = wrapText(para2, width - 100);
-
-      para2Lines.forEach((line) => {
-        page.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: 11,
-          font: regularFont,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 18;
-      });
-      yPosition -= 15;
-
+      const landlord = formData.landlordName || '[Landlord Name]';
+      const tenant = formData.tenantName || '[Tenant Name]';
+      const payment = [`You are required to pay the outstanding amount of £${formData.amountOwed} by ${deadlineDate}.`];
       if (formData.includeLegalWarning) {
-        const legalWarning = `If payment is not received by ${deadlineDate}, I will have no option but to commence legal proceedings to recover the arrears. This may include serving a Section 8 notice seeking possession of the property and/or pursuing a money claim through the courts. You will be liable for all legal costs incurred.`;
-        const warningLines = wrapText(legalWarning, width - 100);
-
-        warningLines.forEach((line) => {
-          page.drawText(line, {
-            x: 50,
-            y: yPosition,
-            size: 11,
-            font: regularFont,
-            color: rgb(0, 0, 0),
-          });
-          yPosition -= 18;
-        });
-        yPosition -= 15;
+        payment.push(`If payment is not received by ${deadlineDate}, I will have no option but to commence legal proceedings to recover the arrears. This may include serving a Section 8 notice seeking possession of the property and/or pursuing a money claim through the courts. You will be liable for all legal costs incurred.`);
       }
-
-      const para3 =
-        'If you are experiencing financial difficulties, please contact me immediately to discuss payment arrangements. I am willing to work with you to resolve this matter, but I must receive payment or hear from you by the deadline specified above.';
-      const para3Lines = wrapText(para3, width - 100);
-
-      para3Lines.forEach((line) => {
-        page.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: 11,
-          font: regularFont,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 18;
-      });
-      yPosition -= 30;
-
-      page.drawText('Yours sincerely,', {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 40;
-
-      page.drawText('_______________________________', {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
-      page.drawText(formData.landlordName || '[Landlord Name]', {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-
-      page.drawText(`Generated: ${new Date().toLocaleDateString('en-GB')} | www.LandlordHeaven.co.uk`, {
-        x: 50,
-        y: 50,
-        size: 8,
-        font: regularFont,
-        color: rgb(0.5, 0.5, 0.5),
-      });
-
-      const pdfBytes = await pdfDoc.save();
+      payment.push('If you are experiencing financial difficulties, please contact me immediately to discuss payment arrangements. I am willing to work with you to resolve this matter, but I must receive payment or hear from you by the deadline specified above.');
+      const pdfBytes = await createBrandedToolPdf('Demand for payment of rent arrears', [
+        {
+          paragraphs: [
+            todayDate,
+            [landlord, formData.landlordAddress].filter(Boolean).join('\n'),
+            [tenant, formData.tenantAddress].filter(Boolean).join('\n'),
+            `Dear ${tenant},`,
+            `I am writing to you regarding the outstanding rent arrears on the property located at ${formData.tenantAddress}.`,
+          ],
+        },
+        {
+          heading: 'Arrears summary',
+          paragraphs: [
+            `Monthly rent: £${formData.rentAmount || '[amount]'}`,
+            `Period: ${formData.periodsCovered || '[periods]'}`,
+            `Total outstanding: £${formData.amountOwed}`,
+          ],
+        },
+        { heading: 'Payment required', paragraphs: payment },
+        { paragraphs: [`Yours sincerely,\n\n_______________________________\n${landlord}`] },
+      ]);
       const safeBytes = new Uint8Array(pdfBytes);
       const blob = new Blob([safeBytes], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);

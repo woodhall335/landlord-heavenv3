@@ -59,6 +59,7 @@ function extractCourtReferences(html: string): string[] {
   const patterns = [
     /<dt>\s*Court\s*<\/dt>\s*<dd>([\s\S]*?)<\/dd>/gi,
     /<strong>\s*Court:\s*<\/strong>\s*([\s\S]*?)<\/p>/gi,
+    /<td>\s*Court recorded\s*<\/td>\s*<td>([\s\S]*?)<\/td>/gi,
     /<p[^>]*class=["'][^"']*court-name[^"']*["'][^>]*>\s*In the\s+([\s\S]*?)<\/p>/gi,
   ];
 
@@ -223,6 +224,17 @@ describe('Section 8 document hardening', () => {
       expect(bundleHtml).toContain('Form 3A notice');
       expect(evidenceChecklistText).toContain('Evidence Collection Checklist');
       expect(evidenceChecklistText).toContain('Ground 8');
+      expect(evidenceChecklistText).toContain('Evidence to find first');
+      expect(evidenceChecklistText).toContain('Up-to-date rent account and arrears schedule');
+      expect(checklistText).toContain('Arrears recorded in the case');
+      const filingGuideHtml = getHtml(pack, 'court_filing_guide');
+      const filingGuideText = toPlainText(filingGuideHtml);
+      expect(filingGuideHtml).toContain('aria-label="Filing position"');
+      expect(filingGuideHtml).toContain('href="#what-to-file"');
+      expect(filingGuideText).toContain(expectedProceedingsDate);
+      expect(checklistHtml.indexOf('id="hearing-preparation"')).toBeLessThan(
+        checklistHtml.indexOf('What the court will consider')
+      );
       expect(proofHtml).toContain('Form 3A notice');
       expect(proofText).toContain('Notice expiry date');
       expect(proofText).toContain('Earliest proceedings date');
@@ -239,6 +251,34 @@ describe('Section 8 document hardening', () => {
     },
     { timeout: 120000 }
   );
+
+  it('puts a reported pre-May service date and filing hold ahead of the court guidance', async () => {
+    const pack = await generateCompleteEvictionPack(
+      buildEnglandSection8CompletePackFacts({
+        overrides: {
+          notice_already_served: true,
+          notice_served_date: '2026-04-29',
+          notice_service_date: '2026-04-29',
+          notice_date: '2026-04-29',
+          notice_expiry_date: '2026-08-29',
+          earliest_proceedings_date: '2026-08-29',
+          total_arrears: 3600,
+          rent_arrears_amount: 3600,
+          arrears_items: buildArrearsItems(3),
+        },
+      }),
+    );
+
+    for (const type of ['court_readiness_status', 'court_filing_guide', 'evidence_checklist', 'hearing_checklist']) {
+      const text = toPlainText(getHtml(pack, type));
+      expect(text).toContain('DO NOT ISSUE');
+      expect(text).toContain('Service date reported 29 April 2026');
+      expect(text).toContain('31 July 2026');
+      expect(text).not.toContain('29 August 2026');
+    }
+    expect(toPlainText(getHtml(pack, 'court_filing_guide'))).toContain('Documents to assemble while issue is on hold');
+    expect(pack.documents.map((doc) => doc.document_type)).not.toContain('section8_notice');
+  }, 120000);
 
   it('uses Form 3A terminology consistently in N119 narrative drafting helpers', () => {
     const draftingFacts = {

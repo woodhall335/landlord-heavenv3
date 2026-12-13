@@ -1,32 +1,34 @@
+Page 1 of 1 Landlord Heaven
+Room Let / Lodger Checklist
+This checklist is intended to sit alongside the room-let agreement and help the resident landlord keep a
+practical handover and occupancy record.
+Property
+12 Example Street, London, SW1A 1AA
+Landlord
+Jane Landlord
+Lodger
+Alice Tenant
+Before Move-In
+Confirm the room to be occupied, any furniture or household items included, and the house rules
+applying to shared facilities.
+Record the move-in date, key handover, first payment date, and any inventory or condition notes for the
+room.
+Right to rent checks recorded on 25 April 2026.
+Household Management
+Explain rubbish, recycling, cleaning, laundry, guest, quiet-hours, and kitchen / bathroom arrangements
+clearly.
+Keep a written note of any shared expenses or services included in the licence fee.
+Record any particular security, key, alarm, or access instructions for the household.
+Safety and End-of-Let File
+Smoke alarms fitted and tested: Yes.
+CO alarms where required: Yes.
+Keep a dated copy of the agreement, checklist, payment record, and any inventory or move-in
+photographs with the room-let file.
 CASE ID
 golden-lodger-001
 JURISDICTION
 England
 GENERATED
-7 December 2026
-Room Let / Lodger Checklist
-This checklist is intended to sit alongside the room-let agreement and help the resident landlord keep a
-practical handover and occupancy record.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane Landlord
-LODGER
-Alice Tenant
-Record details
-1. Before Move-In
-Confirm the room to be occupied, any furniture or household items included, and the house rules applying to
-shared facilities.
-Record the move-in date, key handover, first payment date, and any inventory or condition notes for the
-room.
-Right to rent checks recorded on 25 April 2026.
-2. Household Management
-Explain rubbish, recycling, cleaning, laundry, guest, quiet-hours, and kitchen / bathroom arrangements
-clearly.
-Keep a written note of any shared expenses or services included in the licence fee.
-Record any particular security, key, alarm, or access instructions for the household.
-3. Safety and End-of-Let File
-Smoke alarms fitted and tested: Yes.
-CO alarms where required: Yes.
-Keep a dated copy of the agreement, checklist, payment record, and any inventory or move-in photographs
-with the room-let file.
+13 December 2026
+
+-- 1 of 1 --

@@ -1,6 +1,6 @@
 # England Golden Pack Scorecard
 
-Generated: 2026-05-31T17:24:29.403Z
+Generated: 2026-12-13T13:44:41.294Z
 Output root: C:/Users/t_moh/Documents/GitHub/landlord-heavenv3/artifacts/golden-packs
 
 Suggested scoring rubric (/10):
@@ -26,7 +26,7 @@ Documents:
 - Utilities & Meter Handover Sheet [england_utilities_handover_sheet]
 - Pet Request / Consent Addendum [england_pet_request_addendum]
 - Tenancy Variation Record [england_tenancy_variation_record]
-- Deposit Protection Certificate [deposit_protection_certificate]
+- Deposit Protection Record [deposit_protection_certificate]
 - Prescribed Information Pack [tenancy_deposit_information]
 - HMO / Shared House Rules Appendix [england_hmo_house_rules_appendix]
 
@@ -66,7 +66,7 @@ Documents:
 - Utilities & Meter Handover Sheet [england_utilities_handover_sheet]
 - Pet Request / Consent Addendum [england_pet_request_addendum]
 - Tenancy Variation Record [england_tenancy_variation_record]
-- Deposit Protection Certificate [deposit_protection_certificate]
+- Deposit Protection Record [deposit_protection_certificate]
 - Prescribed Information Pack [tenancy_deposit_information]
 - Premium Management Schedule [england_premium_management_schedule]
 
@@ -126,7 +126,7 @@ Documents:
 - Arrears Engagement Letter [arrears_engagement_letter]
 - Court Filing Guide [court_filing_guide]
 - What Happens Next [what_happens_next]
-- Service Instructions [service_instructions]
+- Notice and service evidence check [service_instructions]
 
 ## Standard Tenancy Agreement & Setup Pack
 Folder: england_standard_tenancy_agreement
@@ -144,7 +144,7 @@ Documents:
 - Utilities & Meter Handover Sheet [england_utilities_handover_sheet]
 - Pet Request / Consent Addendum [england_pet_request_addendum]
 - Tenancy Variation Record [england_tenancy_variation_record]
-- Deposit Protection Certificate [deposit_protection_certificate]
+- Deposit Protection Record [deposit_protection_certificate]
 - Prescribed Information Pack [tenancy_deposit_information]
 
 ## Student Tenancy Agreement
@@ -162,7 +162,7 @@ Documents:
 - Utilities & Meter Handover Sheet [england_utilities_handover_sheet]
 - Pet Request / Consent Addendum [england_pet_request_addendum]
 - Tenancy Variation Record [england_tenancy_variation_record]
-- Deposit Protection Certificate [deposit_protection_certificate]
+- Deposit Protection Record [deposit_protection_certificate]
 - Prescribed Information Pack [tenancy_deposit_information]
 - Guarantor Agreement [guarantor_agreement]
 - Student Move-Out & Guarantor Schedule [england_student_move_out_schedule]

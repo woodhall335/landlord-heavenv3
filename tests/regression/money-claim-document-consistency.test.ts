@@ -65,9 +65,7 @@ describe('Money Claim Document Consistency', () => {
       // Expected clean URLs
       const expectedUrls = [
         'https://www.gov.uk/make-court-claim-for-money/enforce-a-judgment',
-        'https://www.gov.uk/government/collections/civil-and-family-court-forms',
-        'https://www.citizensadvice.org.uk',
-        'https://www.moneyclaim.gov.uk',
+        'https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50',
       ];
 
       for (const url of expectedUrls) {
@@ -97,38 +95,19 @@ describe('Money Claim Document Consistency', () => {
       expect(result).not.toContain('<li>charging_order</li>');
     });
 
-    it('uses consistent footer format', () => {
+    it('starts from a judgment and points to current fees instead of quoting fixed fees', () => {
       const template = fs.readFileSync(enforcementGuidePath, 'utf-8');
-      // Should have the standard footer format
-      expect(template).toContain('{{generation_date}}');
-      expect(template).toContain('Landlord Heaven Money Claim Pack');
-      expect(template).toContain('England');
+      expect(template).toContain('Read the judgment');
+      expect(template).toContain('Current court fees');
+      expect(template).not.toMatch(/£\d+/);
+      expect(template).not.toContain('Congratulations');
     });
 
-    it('uses full HTML document structure for consistent styling', () => {
+    it('only shows a selected-routes section when choices were supplied', () => {
       const template = fs.readFileSync(enforcementGuidePath, 'utf-8');
-      // Should be a full HTML document with proper styling (like schedule_of_arrears)
-      expect(template).toContain('<!DOCTYPE html>');
-      expect(template).toContain('<html');
-      expect(template).toContain('</html>');
-      expect(template).toContain('<style>');
-      expect(template).toContain('</style>');
-    });
-
-    it('has consistent document header structure', () => {
-      const template = fs.readFileSync(enforcementGuidePath, 'utf-8');
-      // Should have consistent header elements like other pack documents
-      expect(template).toContain('class="doc-header"');
-      expect(template).toContain('class="doc-badge"');
-      expect(template).toContain('class="doc-footer"');
-    });
-
-    it('has URL styling to prevent soft-hyphenation', () => {
-      const template = fs.readFileSync(enforcementGuidePath, 'utf-8');
-      // Should have CSS to prevent URL breaking
-      expect(template).toContain('class="url-link"');
-      expect(template).toContain('hyphens: none');
-      expect(template).toContain('word-break: normal');
+      const result = Handlebars.compile(template)({ total_claim_amount: 3600 });
+      expect(result).not.toContain('Routes you selected to review');
+      expect(result).toContain('Choose a route using what you know');
     });
   });
 

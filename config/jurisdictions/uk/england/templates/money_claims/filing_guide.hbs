@@ -1,12 +1,27 @@
-﻿<style>{{{money_claim_doc_css}}}</style>
+<style>{{{money_claim_doc_css}}}</style>
 <h1>Money Claim Filing Guide</h1>
 <p><em>Practical steps for issuing your England money claim for rent arrears and related losses.</em></p>
+
+<nav class="lh-filing-navigation" aria-label="Filing guide sections">
+  <a href="#before-issue">Before issue</a>
+  {{#unless (eq preferred_issue_route "county_court_n1")}}<a href="#issue-online">Online filing</a>{{/unless}}
+  {{#unless (eq preferred_issue_route "mcol")}}<a href="#issue-by-post">Paper filing</a>{{/unless}}
+  <a href="#after-issue">After issue</a>
+</nav>
 
 <hr>
 
 <h2>Overview of your claim</h2>
 
 <table border="1" cellpadding="8" cellspacing="0" width="100%">
+  <tr>
+    <td><strong>Claimant</strong></td>
+    <td>{{claimant_display_name}}</td>
+  </tr>
+  <tr>
+    <td><strong>Defendant</strong></td>
+    <td>{{defendant_display_name}}</td>
+  </tr>
   <tr>
     <td width="40%"><strong>Claim type:</strong></td>
     <td width="60%">Money claim for rent arrears{{#if damages_total}} and additional losses{{/if}}</td>
@@ -16,7 +31,7 @@
     <td>{{currency total_claim_amount}}</td>
   </tr>
   <tr>
-    <td><strong>Court fee:</strong></td>
+    <td><strong>Issue fee used in this pack:</strong></td>
     <td>{{currency court_fee}}</td>
   </tr>
   <tr>
@@ -25,9 +40,21 @@
   </tr>
 </table>
 
+{{#if (eq preferred_issue_route "county_court_n1")}}
+{{#if arrears_total}}
+<p>The recorded claim says that rent was unpaid as it fell due, resulting in arrears of {{currency arrears_total}}. Check the full Particulars of Claim and the rent ledger before posting.</p>
+{{/if}}
+{{/if}}
+
+{{#if (eq preferred_issue_route "county_court_n1")}}
+<p><strong>Route selected:</strong> Paper Form N1. Use the paper instructions below and check the current issue fee before sending the claim.</p>
+{{else if (eq preferred_issue_route "mcol")}}
+<p><strong>Route selected:</strong> Money Claim Online. Check that the claim is eligible for online issue and confirm the fee in the service before submitting it.</p>
+{{/if}}
+
 <hr>
 
-<h2>Before you file</h2>
+<h2 id="before-issue">Before you file</h2>
 
 <h3>Checklist before issue</h3>
 
@@ -52,6 +79,7 @@
 
 <hr>
 
+{{#unless preferred_issue_route}}
 <h2>How to issue the claim</h2>
 
 <p>You have <strong>two main ways</strong> to issue a money claim in England:</p>
@@ -63,16 +91,10 @@
 
 <hr>
 
-<h2>Option 1: File online through MCOL</h2>
+{{/unless}}
 
-<h3>Why landlords usually choose MCOL</h3>
-<ul>
-  <li><strong>Fee calculation:</strong> the online service calculates the applicable issue fee</li>
-  <li><strong>Faster issue:</strong> claims are often processed more quickly</li>
-  <li><strong>Clear online tracking:</strong> easier to follow updates on the case</li>
-  <li><strong>Simpler follow-up steps:</strong> some judgment and enforcement requests can also be made online</li>
-  <li><strong>Available at any time:</strong> useful if you want to prepare the filing outside court-office hours</li>
-</ul>
+{{#unless (eq preferred_issue_route "county_court_n1")}}
+<h2 id="issue-online">File online through MCOL</h2>
 
 <h3>Step by step: issuing through MCOL</h3>
 
@@ -193,14 +215,20 @@ Claim for unpaid rent{{#if damages_total}} and property damage{{/if}} relating t
 
 <hr>
 
-<h2>Option 2: File by post</h2>
+{{/unless}}
 
+{{#unless (eq preferred_issue_route "mcol")}}
+<h2 id="issue-by-post">File by post</h2>
+
+{{#unless preferred_issue_route}}
 <h3>When paper filing may be the better route</h3>
 <ul>
   <li>If you prefer a paper file</li>
   <li>If online issue is not suitable for the claim</li>
   <li>If the claim is over £100,000 or otherwise outside the MCOL route</li>
 </ul>
+
+{{/unless}}
 
 <h3>Step by step: filing by post</h3>
 
@@ -226,11 +254,8 @@ Claim for unpaid rent{{#if damages_total}} and property damage{{/if}} relating t
 
 <h4>Step 3: Check the court fee</h4>
 
-<p>Your claim amount is <strong>{{currency total_claim_amount}}</strong>, so the court fee is <strong>{{currency court_fee}}</strong>.</p>
+<p>The pack records a claim amount of <strong>{{currency total_claim_amount}}</strong> and uses an issue fee of <strong>{{currency court_fee}}</strong>. Confirm the fee against the <a href="https://www.gov.uk/make-court-claim-for-money/court-fees">current HMCTS fee guidance</a> before sending the paper claim.</p>
 
-<p>Court fees vary by claim value:</p>
-
-<table border="1" cellpadding="6" cellspacing="0" width="100%"><tr><th>Claim amount, including interest</th><th>Issue fee</th></tr><tr><td>Up to £300</td><td>£35</td></tr><tr><td>£300.01 to £500</td><td>£50</td></tr><tr><td>£500.01 to £1,000</td><td>£70</td></tr><tr><td>£1,000.01 to £1,500</td><td>£80</td></tr><tr><td>£1,500.01 to £3,000</td><td>£115</td></tr><tr><td>£3,000.01 to £5,000</td><td>£205</td></tr><tr><td>£5,000.01 to £10,000</td><td>£455</td></tr><tr><td>£10,000.01 to £200,000</td><td>5% of the claim</td></tr><tr><td>Over £200,000</td><td>£10,000</td></tr></table><p>Check the current fee before filing: <a href="https://www.gov.uk/make-court-claim-for-money/fees">GOV.UK money claim fees</a>. The same fee schedule applies to online and paper issue.</p>
 
 <h4>Step 4: Pay the fee</h4>
 
@@ -268,7 +293,9 @@ NN1 2LH
 
 <hr>
 
-<h2>What happens after issue</h2>
+{{/unless}}
+
+<h2 id="after-issue">What happens after issue</h2>
 
 <h3>Typical timeline</h3>
 
@@ -306,25 +333,5 @@ NN1 2LH
 
 <hr>
 
-<h2>If judgment is entered but payment still does not follow</h2>
-
-<p>If you obtain judgment and the defendant still does not pay, the next step is enforcement.</p>
-
-<ul>
-  <li><strong>Warrant of Control</strong> if the defendant has goods worth seizing</li>
-  <li><strong>Attachment of Earnings</strong> if the defendant is in employment</li>
-  <li><strong>Third Party Debt Order</strong> if you know where money is held for the defendant</li>
-  <li><strong>Charging Order</strong> if the defendant owns property</li>
-</ul>
-
-<p>Use the <strong>Enforcement Guide</strong> in this pack to decide which route best matches the defendant's circumstances.</p>
-
-<hr>
-
-<h2>Help and support</h2>
-
-<ul>
-  <li><strong>MCOL Help:</strong> 0300 123 1057</li>
-  <li><strong>Civil National Business Centre:</strong> 0300 123 1056</li>
-  <li><strong>HMCTS guidance:</strong> <a href="https://www.gov.uk/make-money-claim">www.gov.uk/make-money-claim</a></li>
-</ul>
+<h2>If payment still does not follow</h2>
+<p>Use the pack’s enforcement guide to compare the available routes. For forms, current filing options and contact details, see <a href="https://www.gov.uk/make-money-claim">HMCTS money claim guidance</a>.</p>

@@ -54,8 +54,7 @@
     }
 
     .case-details,
-    .notes-section,
-    .index-table {
+    .notes-section {
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -85,7 +84,8 @@
     .index-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 1.5em;
+      table-layout: fixed;
+      margin-bottom: 10pt;
     }
 
     .index-table th,
@@ -105,6 +105,10 @@
     .section-header td {
       background: #efefef;
       font-weight: 700;
+    }
+
+    .index-table .section-header {
+      break-after: avoid;
     }
 
     .tab-number,
@@ -139,7 +143,9 @@
   </div>
 
   <div class="case-details">
-    {{#if drafting_model.bundleIndex.overviewParagraphs.length}}
+    {{#if reported_served_notice}}
+    <p><strong>Notice evidence to supply.</strong> Add the exact copy the tenant received and its delivery evidence. Check the filing position before adding the claim papers to the bundle.</p>
+    {{else if drafting_model.bundleIndex.overviewParagraphs.length}}
       {{#each drafting_model.bundleIndex.overviewParagraphs}}
     <p>{{this}}</p>
       {{/each}}
@@ -162,9 +168,10 @@
       <dt>Property</dt>
       <dd>{{property_address}}</dd>
       {{#if (hasValue notice_service_date)}}
-      <dt>Notice service date</dt>
+      <dt>{{#if reported_served_notice}}Service date reported by the landlord{{else}}Notice service date{{/if}}</dt>
       <dd>{{format_date notice_service_date "long"}}</dd>
       {{/if}}
+      {{#unless reported_served_notice}}
       {{#if (hasValue notice_expiry_date)}}
       <dt>Notice expiry date</dt>
       <dd>{{format_date notice_expiry_date "long"}}</dd>
@@ -177,11 +184,13 @@
       <dt>Latest proceedings date</dt>
       <dd>{{format_date latest_proceedings_date "long"}}</dd>
       {{/if}}
+      {{/unless}}
       <dt>Bundle prepared</dt>
       <dd>{{format_date generated_date "long"}}</dd>
     </dl>
   </div>
 
+  {{#unless reported_served_notice}}
   {{#if court_pack_validation_summary}}
   <div class="case-details" style="margin-bottom: 1.1em;">
     <h3>Dates used in this pack</h3>
@@ -203,8 +212,17 @@
     </dl>
   </div>
   {{/if}}
+  {{/unless}}
 
   <table class="index-table">
+    <colgroup>
+      <col style="width: 8%">
+      <col style="width: 7%">
+      <col style="width: 25%">
+      <col style="width: 42%">
+      <col style="width: 10%">
+      <col style="width: 8%">
+    </colgroup>
     <thead>
       <tr>
         <th class="checkbox-col">Done</th>
@@ -242,16 +260,16 @@
       <tr>
         <td class="checkbox-col"><span class="checkbox"></span></td>
         <td class="tab-number">B1</td>
-        <td>{{notice_name}}</td>
-        <td>Official {{notice_name}} relied on for this claim</td>
+        <td>{{#if reported_served_notice}}Notice actually delivered{{else}}{{notice_name}}{{/if}}</td>
+        <td>{{#if reported_served_notice}}Supply the exact served copy and its attachments.{{else}}Official {{notice_name}} relied on for this claim{{/if}}</td>
         <td class="page-ref">{{bundle_exhibit_section8_notice}}</td>
         <td class="page-ref"></td>
       </tr>
       <tr>
         <td class="checkbox-col"><span class="checkbox"></span></td>
         <td class="tab-number">B2</td>
-        <td>Proof of service certificate</td>
-        <td>Service record for the {{notice_name}}</td>
+        <td>{{#if reported_served_notice}}Delivery evidence{{else}}Proof of service certificate{{/if}}</td>
+        <td>{{#if reported_served_notice}}Supply evidence showing how and when the tenant received the notice.{{else}}Service record for the {{notice_name}}{{/if}}</td>
         <td class="page-ref">{{bundle_exhibit_proof_of_service}}</td>
         <td class="page-ref"></td>
       </tr>

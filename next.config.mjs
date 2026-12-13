@@ -449,10 +449,17 @@ const nextConfig = {
     '/api/admin/test-artifacts/complete-pack/download': ['artifacts/**/*'],
   },
   outputFileTracingIncludes: {
-    '/money-claim': ['./config/jurisdictions/_shared/print/illustrations/*.{webp,jpg}'],
+    '/money-claim': [
+      './config/jurisdictions/_shared/print/brand.css',
+      './config/jurisdictions/_shared/print/illustrations/*.{webp,jpg}',
+      './public/images/logo.png',
+    ],
     '/api/**': [
+      './config/jurisdictions/_shared/print/brand.css',
+      './config/jurisdictions/_shared/print/components.hbs',
       './config/jurisdictions/_shared/print/illustrations/*.webp',
       './config/jurisdictions/_shared/print/illustrations/*.jpg',
+      './public/images/logo.png',
       './public/official-forms/**/*',
       './artifacts/update/Form_3A_legal_wording_for_possession_grounds.pdf',
       './artifacts/update/Form_3A_guidance_for_landlords.pdf',

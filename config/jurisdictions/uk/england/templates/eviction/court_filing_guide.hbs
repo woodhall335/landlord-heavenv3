@@ -112,8 +112,16 @@ filename: court_filing_guide.pdf
 <body>
   <div class="header">
     <h1>Court Filing Guide</h1>
-    <p>England possession claim guidance for the current pack.</p>
   </div>
+
+  {{#if possession_overview}}
+  {{> possession_overview}}
+  {{else if filing_on_hold}}
+  <div class="callout">
+    <p><strong>{{status_label}}</strong></p>
+    <p>{{next_step_text}}</p>
+  </div>
+  {{/if}}
 
   <div class="summary-box">
     <dl class="summary-grid">
@@ -135,6 +143,7 @@ filename: court_filing_guide.pdf
       <dt>Grounds relied on</dt>
       <dd>{{ground_descriptions}}</dd>
       {{/if}}
+      {{#unless (or possession_overview reported_served_notice)}}
       {{#if (hasValue service_date_formatted)}}
       <dt>Notice service date</dt>
       <dd>{{service_date_formatted}}</dd>
@@ -147,11 +156,21 @@ filename: court_filing_guide.pdf
       <dt>Latest proceedings date</dt>
       <dd>{{latest_proceedings_date_formatted}}</dd>
       {{/if}}
+      {{/unless}}
     </dl>
   </div>
 
+  {{#if possession_overview}}
+  <nav class="lh-filing-navigation" aria-label="Court filing guide sections">
+    <a href="#before-issue">Before issue</a>
+    <a href="#what-to-file">{{#if filing_on_hold}}Documents to gather{{else}}What to file{{/if}}</a>
+    {{#if drafting_model.courtFilingGuide.afterIssueItems.length}}<a href="#after-issue">After issue</a>{{/if}}
+  </nav>
+  {{else}}
   <div class="callout">
-    {{#if drafting_model.courtFilingGuide.overviewParagraphs.length}}
+    {{#if reported_served_notice}}
+    <p>Use the notice and service evidence you actually hold. Check the dates and grounds against the originals before signing the claim papers.</p>
+    {{else if drafting_model.courtFilingGuide.overviewParagraphs.length}}
       {{#each drafting_model.courtFilingGuide.overviewParagraphs}}
     <p>{{this}}</p>
       {{/each}}
@@ -159,12 +178,22 @@ filename: court_filing_guide.pdf
     <p>Before filing the claim, make sure the court forms, the notice, and the support documents all use the same facts, dates, and parties.</p>
     {{/if}}
   </div>
+  {{/if}}
 
   <div class="section">
-    <h2>Before Issue</h2>
+    <h2 id="before-issue">Before issue</h2>
     <div class="content">
+      {{#if possession_overview}}{{#unless reported_served_notice}}
+        {{#each drafting_model.courtFilingGuide.overviewParagraphs}}
+          {{#if @last}}<p>{{this}}</p>{{/if}}
+        {{/each}}
+      {{/unless}}{{/if}}
       <ul>
-        {{#if drafting_model.courtFilingGuide.preparationItems.length}}
+        {{#if reported_served_notice}}
+        <li>Compare the exact notice and attachments delivered to the tenant with the delivery record and the draft claim papers.</li>
+        <li>Confirm the notice and filing dates from the original records, including whether a claim has already been issued.</li>
+        {{#if has_arrears_grounds}}<li>Refresh the rent account and reconcile it against the arrears recorded on the original notice.</li>{{/if}}
+        {{else if drafting_model.courtFilingGuide.preparationItems.length}}
           {{#each drafting_model.courtFilingGuide.preparationItems}}
         <li>{{this}}</li>
           {{/each}}
@@ -177,10 +206,14 @@ filename: court_filing_guide.pdf
   </div>
 
   <div class="section">
-    <h2>What To File</h2>
+    <h2 id="what-to-file">{{#if filing_on_hold}}Documents to assemble while issue is on hold{{else}}What to file{{/if}}</h2>
     <div class="content">
       <ul>
-        {{#if drafting_model.courtFilingGuide.filingItems.length}}
+        {{#if reported_served_notice}}
+        <li>The exact notice the tenant received, including any attachments, and the original delivery evidence.</li>
+        <li>Forms N5 and N119 checked against the served notice, the signed tenancy agreement and the documents supporting each ground.</li>
+        {{#if has_arrears_grounds}}<li>A current rent ledger, payment records and the reconciled arrears schedule.</li>{{/if}}
+        {{else if drafting_model.courtFilingGuide.filingItems.length}}
           {{#each drafting_model.courtFilingGuide.filingItems}}
         <li>{{this}}</li>
           {{/each}}
@@ -195,7 +228,7 @@ filename: court_filing_guide.pdf
 
   {{#if drafting_model.courtFilingGuide.afterIssueItems.length}}
   <div class="section">
-    <h2>After Issue</h2>
+    <h2 id="after-issue">After issue</h2>
     <div class="content">
       <ul>
         {{#each drafting_model.courtFilingGuide.afterIssueItems}}
@@ -206,7 +239,11 @@ filename: court_filing_guide.pdf
   </div>
   {{/if}}
 
-  {{#if drafting_model.courtFilingGuide.warningParagraphs.length}}
+  {{#if reported_served_notice}}
+  <div class="callout">
+    <p>Check each ground and the rules that applied when the tenant received the notice. For arrears grounds, reconcile the ledger with the amounts on the served notice and update it before relying on the claim papers.</p>
+  </div>
+  {{else if drafting_model.courtFilingGuide.warningParagraphs.length}}
   <div class="callout">
     {{#each drafting_model.courtFilingGuide.warningParagraphs}}
     <p>{{this}}</p>

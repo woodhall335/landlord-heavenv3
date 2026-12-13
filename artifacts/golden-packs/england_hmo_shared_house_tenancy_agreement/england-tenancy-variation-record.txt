@@ -1,36 +1,30 @@
+Page 1 of 1 Landlord Heaven
+Tenancy Variation Record
+Record the clause or arrangement being changed, the agreed wording and the date it starts. Keep a copy
+signed by the parties.
+Property
+12 Example Street, London, SW1A 1AA
+Landlord
+Jane Landlord
+Tenant(s)
+Nina Sharer, Owen Sharer, Priya Sharer, Reece
+Sharer
+Agreed variation
+Underlying product HMO / Shared House Tenancy Agreement & House Management
+Pack
+Agreement or clause affected ________________________________________
+Agreed change ________________________________________
+Effective date ________________________________________
+Keep the signed variation with the original agreement and give both parties a copy.
+Completed record
+FILE OWNER
+Jane Landlord
+Signature Date
 CASE ID
 golden-hmo-tenancy-001
 JURISDICTION
 England
 GENERATED
-7 December 2026
-Tenancy Variation Record
-Use this record to log agreed changes after the main agreement is signed, so the tenancy file stays
-clear and up to date.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane
-Landlord
-TENANT(S)
-Nina Sharer, Owen Sharer, Priya
-Sharer, Reece Sharer
-Record details
-1. Variation Record Purpose
-UNDERLYING PRODUCT
-HMO / Shared House Tenancy Agreement & House Management
-Pack
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane Landlord
-TENANT(S)
-Nina Sharer, Owen Sharer, Priya Sharer, Reece Sharer
-Use this record to note agreed changes after the tenancy starts without losing the original signed paperwork.
-Any important change should be dated, signed where appropriate, and stored with the main tenancy file so later
-enforcement or possession work does not depend on conflicting informal notes.
-Completed record
-FILE OWNER
-Jane Landlord
-Signature
-Date
+13 December 2026
+
+-- 1 of 1 --

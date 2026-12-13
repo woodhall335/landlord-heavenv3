@@ -1,153 +1,141 @@
+Page 1 of 4 Landlord Heaven
+FOR PROPERTIES IN ENGLAND
+Room Let / Lodger Agreement &
+Shared Home Pack
+Room let agreement for a resident-landlord arrangement in England
+This document records a resident-landlord room let in England and the practical terms on which the lodger
+occupies the room and shared facilities, so the shared-home file stays clear.
+Property
+12 Example Street, London, SW1A 1AA
+Lodger
+Alice Tenant
+Room let start date
+2 May 2026
+Rent
+£1500.00
+Deposit
+£1500.00
+Effective date
+2 May 2026
+Document type
+Resident-landlord room-let agreement
+Prepared
+16 April 2026
+File reference
+RL-ENGLAND-LODGER-AGREEMENT-
+LODGER-001
+Parties
+This agreement is made on 16 April 2026 by the parties identified below in relation to the Property in
+England.
+Landlord Jane Landlord
+3 Owner Road, London, SW1A 2BB
+Email: jane@example.com
+Telephone: 07123 456789
+Lodger Alice Tenant
+12 Example Street, London, SW1A 1AA
+Email: alice@example.com
+Telephone: 07000 111111
+Background
 CASE ID
 golden-lodger-001
 JURISDICTION
 England
 GENERATED
-31 May 2026
-FOR PROPERTIES IN ENGLAND
-Room Let / Lodger Agreement & Shared Home Pack
-Room let agreement for a resident-landlord arrangement in England
-This document records a resident-landlord room let in England and the practical terms on which the
-lodger occupies the room and shared facilities, so the shared-home file stays clear.
-PREPARED 16 April
-2026
-FILE
-REFERENCE
-RL-ENGLAND-LODGER-
-AGREEMENT-LODGER-001
-EFFECTIVE DATE 2 May
-2026
-DOCUMENT
-TYPE
-Resident-landlord room-let
-agreement
-PROPERTY 12 Example Street, London, SW1A 1AA
-LODGER Alice
-Tenant
-ROOM LET
-START DATE
-2 May 2026
-RENT £1500.00 DEPOSIT £1500.00
-Parties
-This agreement is made on 16 April 2026 by the parties identified below in relation to the Property in England.
-LANDLORD Jane Landlord
-3 Owner Road, London, SW1A 2BB
-Email: jane@example.com
-Telephone: 07123 456789
-LODGER Alice Tenant
-12 Example Street, London, SW1A 1AA
-Email: alice@example.com
-Telephone: 07000 111111
-
--- 1 of 5 --
-
-Background
-Defined Terms
-PROPERTY 12 Example Street, London, SW1A 1AA
-RESIDENT
-LANDLORD
-Jane Landlord
-LODGER Alice Tenant
-Operative Provisions
-1. Room Let and Occupation Basis
-The resident landlord permits the Lodger to occupy the agreed room and use the shared parts of the property
-on the practical terms recorded below. This agreement is intended for a room let in the landlord's own home
-where the landlord remains resident, and not for an assured tenancy.
-ROOM / AREA
-OCCUPIED
-Room within the property
-OCCUPATION
-START DATE
-2 May 2026
-RESIDENT
-LANDLORD
-CONFIRMED
-Yes
-SHARED
-KITCHEN OR
-BATHROOM WITH
-LANDLORD
-Yes
+13 December 2026
 The resident Landlord permits the Lodger to occupy the agreed room at the Property and to use the
 shared facilities identified in this agreement.
 A.
-The parties intend this document to record the practical room-let terms, house rules, and notice
-arrangements so the shared-home file stays clear if issues arise later.
-B.
 
--- 2 of 5 --
+-- 1 of 4 --
 
+Page 2 of 4 Landlord Heaven
+Defined Terms
+Property 12 Example Street, London, SW1A 1AA
+Resident Landlord Jane Landlord
+Lodger Alice Tenant
+Operative Provisions
+1. Room Let and Occupation Basis
+The resident landlord permits the Lodger to occupy the agreed room and use the shared parts of the
+property on the practical terms recorded below. This agreement is intended for a room let in the landlord's
+own home where the landlord remains resident, and not for an assured tenancy.
+Room / area
+occupied
+Room within the property
+Occupation start
+date
+2 May 2026
+Resident landlord
+confirmed
+Yes
+Shared kitchen or
+bathroom with
+landlord
+Yes
 2. Licence Fee, Bills, and Included Services
-LICENCE FEE £1500.00
-PAYMENT
-FREQUENCY
-Monthly
-PAYMENT DUE
-DAY
-1st of each month
-PAYMENT
-METHOD
-Bank transfer
-BILLS INCLUDED Gas, Electricity, Internet / broadband
+Licence fee £1500.00
+Payment frequency Monthly
+Payment due day 1st of each month
+Payment method Bank transfer
+Bills included Gas, Electricity, Internet / broadband
 The lodger should pay the licence fee on time and use the property in a clean, respectful, and domestic
 manner consistent with a room-let in the landlord's own home.
 This agreement should be kept with the supporting room-let documents so the shared-home record stays
 clear if issues arise later.
+The parties intend this document to record the practical room-let terms, house rules, and notice
+arrangements so the shared-home file stays clear if issues arise later.
+B.
+
+-- 2 of 4 --
+
+Page 3 of 4 Landlord Heaven
 3. Use of Shared Facilities and House Rules
-HOUSE RULES
-AND SHARED-
-SPACE NOTES
+House rules and
+shared-space notes
 No overnight guests without prior agreement.
 Shared-home expectations should be practical and specific. Kitchen, bathroom, laundry, food storage, and
-quiet-hours arrangements should be clear enough that the resident landlord and lodger can refer back to the
-same record if there is a disagreement later.
+quiet-hours arrangements should be clear enough that the resident landlord and lodger can refer back to
+the same record if there is a disagreement later.
 The Lodger should respect the resident landlord, neighbours, and any other occupiers and use shared
 facilities reasonably.
-Any guest, overnight stay, cleaning, kitchen, bathroom, laundry, or rubbish arrangements should follow the
-house rules recorded in this document.
-
--- 3 of 5 --
-
+Any guest, overnight stay, cleaning, kitchen, bathroom, laundry, or rubbish arrangements should follow
+the house rules recorded in this document.
 4. Access, Safety, and Records
-RIGHT TO RENT
-CHECKS
-COMPLETED
+Right to rent checks
+completed
 25 April 2026
-SMOKE ALARMS
-FITTED AND
-TESTED
+Smoke alarms fitted
+and tested
 Yes
-CO ALARMS
-WHERE
-REQUIRED
+CO alarms where
+required
 Yes
-Because the resident landlord lives at the property, day-to-day access and use of common parts should work
-cooperatively and reasonably. Even so, the lodger should be told about practical arrangements for privacy,
-quiet hours, and shared-space use.
+Because the resident landlord lives at the property, day-to-day access and use of common parts should
+work cooperatively and reasonably. Even so, the lodger should be told about practical arrangements for
+privacy, quiet hours, and shared-space use.
 If the room let is not set up clearly and consistently, it can make later issues around notice, conduct, and
 hand-back harder to manage.
 5. Privacy, Conduct, and Shared-Home Escalation
-PRIVACY AND
-ROOM-ACCESS
-NOTE
+Privacy and room-
+access note
 Explain when the resident landlord may need access to the room and how
 notice will usually be given.
-SHARED
-EXPENSES NOTE
+Shared expenses
+note
 Record any agreed shared household costs or state that none are charged
 separately.
-Issues should be raised promptly and confirmed in writing if they are serious, repeated, or likely to affect
-notice or hand-back later.
+Issues should be raised promptly and confirmed in writing if they are serious, repeated, or likely to
+affect notice or hand-back later.
 Repeated guest breaches, noise problems, cleaning failures, or misuse of shared facilities should be
 recorded clearly so the shared-home file reflects what actually happened.
 The resident landlord should keep the room-let file proportionate but clear, especially where conduct
 concerns or a possible early exit are in view.
 
--- 4 of 5 --
+-- 3 of 4 --
 
+Page 4 of 4 Landlord Heaven
 6. Notice and Ending the Room Let
-LICENCE NOTICE
-PERIOD
+Licence notice
+period
 28 days
 Either party may end the arrangement by giving the recorded notice unless a shorter period is justified by
 serious misconduct or both parties agree an earlier move-out date in writing.
@@ -155,8 +143,8 @@ At the end of the arrangement the lodger should return keys, clear the room, lea
 expected condition, settle any unpaid licence fees or agreed shared charges, and provide a forwarding
 address if needed.
 Execution
-This lodger agreement should be signed by the resident Landlord and the Lodger and kept with the room-let
-records.
+This lodger agreement should be signed by the resident Landlord and the Lodger and kept with the room-
+let records.
 LANDLORD
 Jane Landlord
 Signature Date
@@ -165,4 +153,4 @@ Alice Tenant
 Signature Date
 Landlord Heaven file copy RL-ENGLAND-LODGER-AGREEMENT-LODGER-001
 
--- 5 of 5 --
+-- 4 of 4 --

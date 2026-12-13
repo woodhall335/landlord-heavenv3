@@ -78,7 +78,8 @@
 
     .cover-meta td,
     .parties-table td,
-    .detail-table td {
+    .detail-table td,
+    .detail-table th {
       border: 0.75pt solid #9ca3af;
       padding: 6pt 8pt;
       vertical-align: top;
@@ -86,7 +87,7 @@
 
     .cover-meta .label,
     .parties-table .role,
-    .detail-table .label {
+    .detail-table :is(.label, th) {
       width: 24%;
       background: #f3f4f6;
       font-family: Arial, Helvetica, sans-serif;
@@ -284,56 +285,54 @@
   </style>
 </head>
 <body{{#if compact_support_record}} class="lh-compact-support-record{{#if hide_execution_block}} lh-compact-support-summary{{/if}}"{{/if}}>
+  {{#if compact_support_record}}
+  <header class="lh-record-header">
+    <h1>{{title}}</h1>
+    {{#if intro}}<p class="lh-document-intro">{{intro}}</p>{{/if}}
+    <dl class="lh-document-facts">
+      <div class="lh-fact-wide"><dt>Property</dt><dd>{{property_address}}</dd></div>
+      <div><dt>Landlord</dt><dd>{{landlord_name}}</dd></div>
+      <div><dt>{{counterparty_label_display}}</dt><dd>{{tenant_names}}</dd></div>
+    </dl>
+  </header>
+  {{else}}
   <section class="cover">
     <div class="cover-topline">
       {{#if execution_as_deed}}Executed as a deed{{else}}For properties in England{{/if}}
     </div>
     <h1>{{title}}</h1>
-    {{#unless compact_support_record}}<div class="cover-subtitle">{{subtitle}}</div>{{/unless}}
+    <div class="cover-subtitle">{{subtitle}}</div>
     {{#if intro}}<div class="cover-intro">{{intro}}</div>{{/if}}
 
-    {{#if compact_support_record}}
-    <table class="cover-meta"><tr><td class="label">Property</td><td colspan="3">{{property_address}}</td></tr><tr><td class="label">Landlord</td><td>{{landlord_name}}</td><td class="label">{{counterparty_label_display}}</td><td>{{tenant_names}}</td></tr></table>
-    {{else}}
-    <table class="cover-meta">
-      <tr>
-        <td class="label">Prepared</td>
-        <td>{{formatUKDate document_date}}</td>
-        <td class="label">File reference</td>
-        <td>{{document_reference}}</td>
-      </tr>
-      <tr>
-        <td class="label">Effective date</td>
-        <td>{{#if effective_date}}{{formatUKDate effective_date}}{{else}}Not stated{{/if}}</td>
-        <td class="label">Document type</td>
-        <td>{{#if nature_of_document}}{{nature_of_document}}{{else}}Residential agreement{{/if}}</td>
-      </tr>
-      <tr>
-        <td class="label">Property</td>
-        <td colspan="3">{{#if property_address}}{{property_address}}{{else}}Not stated{{/if}}</td>
-      </tr>
-      <tr>
-        <td class="label">{{#if counterparty_label_display}}{{counterparty_label_display}}{{else}}Tenant(s){{/if}}</td>
-        <td>{{#if tenant_names}}{{tenant_names}}{{else}}{{#if counterparty_name}}{{counterparty_name}}{{else}}Not stated{{/if}}{{/if}}</td>
-        <td class="label">{{#if term_label}}{{term_label}}{{else}}Term / dates{{/if}}</td>
-        <td>
+    <dl class="lh-document-facts lh-agreement-facts">
+      <div class="lh-fact-wide">
+        <dt>Property</dt>
+        <dd>{{#if property_address}}{{property_address}}{{else}}Not stated{{/if}}</dd>
+      </div>
+      <div>
+        <dt>{{#if counterparty_label_display}}{{counterparty_label_display}}{{else}}Tenant(s){{/if}}</dt>
+        <dd>{{#if tenant_names}}{{tenant_names}}{{else}}{{#if counterparty_name}}{{counterparty_name}}{{else}}Not stated{{/if}}{{/if}}</dd>
+      </div>
+      <div>
+        <dt>{{#if term_label}}{{term_label}}{{else}}Term / dates{{/if}}</dt>
+        <dd>
           {{#if term_value}}
             {{term_value}}
           {{else}}
             {{#if tenancy_start_date}}{{formatUKDate tenancy_start_date}}{{else}}Not stated{{/if}}
             {{#if tenancy_end_date}} to {{formatUKDate tenancy_end_date}}{{/if}}
           {{/if}}
-        </td>
-      </tr>
-      <tr>
-        <td class="label">Rent</td>
-        <td>{{#if rent_amount_display}}{{rent_amount_display}}{{else}}Not stated{{/if}}</td>
-        <td class="label">Deposit</td>
-        <td>{{#if deposit_amount_display}}{{deposit_amount_display}}{{else}}Not stated{{/if}}</td>
-      </tr>
-    </table>
-    {{/if}}
+        </dd>
+      </div>
+      <div><dt>Rent</dt><dd>{{#if rent_amount_display}}{{rent_amount_display}}{{else}}Not stated{{/if}}</dd></div>
+      <div><dt>Deposit</dt><dd>{{#if deposit_amount_display}}{{deposit_amount_display}}{{else}}Not stated{{/if}}</dd></div>
+      <div><dt>Effective date</dt><dd>{{#if effective_date}}{{formatUKDate effective_date}}{{else}}Not stated{{/if}}</dd></div>
+      <div><dt>Document type</dt><dd>{{#if nature_of_document}}{{nature_of_document}}{{else}}Residential agreement{{/if}}</dd></div>
+      <div><dt>Prepared</dt><dd>{{formatUKDate document_date}}</dd></div>
+      <div><dt>File reference</dt><dd>{{document_reference}}</dd></div>
+    </dl>
   </section>
+  {{/if}}
 
   {{#unless compact_support_record}}
   <h2 class="section-title">Parties</h2>
@@ -385,10 +384,14 @@
   {{/if}}
 
   {{/unless}}
-  <h2 class="section-title">{{#if operative_heading}}{{operative_heading}}{{else}}{{#if compact_support_record}}Record details{{else}}Operative Provisions{{/if}}{{/if}}</h2>
+  {{#if operative_heading}}<h2 class="section-title">{{operative_heading}}</h2>{{else unless compact_support_record}}<h2 class="section-title">Operative Provisions</h2>{{/if}}
   {{#each sections}}
     <section class="clause">
+      {{#if ../compact_support_record}}
+      <h2>{{heading}}</h2>
+      {{else}}
       <div class="clause-heading">{{add @index 1}}. {{heading}}</div>
+      {{/if}}
 
       {{#if intro}}<p class="clause-intro">{{intro}}</p>{{/if}}
 
@@ -404,19 +407,23 @@
       {{/if}}
 
       {{#if table}}
-        <table class="detail-table">
-          <tr>
-            {{#each table.columns}}
-              <td class="label">{{this}}</td>
-            {{/each}}
-          </tr>
-          {{#each table.rows}}
+        <table class="detail-table column-table">
+          <thead>
             <tr>
-              {{#each this}}
-                <td>{{this}}</td>
+              {{#each table.columns}}
+                <th scope="col">{{this}}</th>
               {{/each}}
             </tr>
-          {{/each}}
+          </thead>
+          <tbody>
+            {{#each table.rows}}
+              <tr>
+                {{#each this}}
+                  <td>{{this}}</td>
+                {{/each}}
+              </tr>
+            {{/each}}
+          </tbody>
         </table>
       {{/if}}
 

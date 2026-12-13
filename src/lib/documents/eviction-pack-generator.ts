@@ -1165,8 +1165,10 @@ function buildPackNextSteps(
     },
     {
       step: '3',
-      title: 'Move to possession or enforcement',
-      detail: 'If possession is granted, follow the date to leave in the order. If the tenant does not leave, move straight into warrant or enforcement steps using the same continuous file.',
+      title: 'Record changes before the hearing',
+      detail: supportProfile?.hasArrearsGrounds
+        ? 'Record payments, credits and any repayment agreement made after issue. Update the rent account before the hearing.'
+        : 'Record any change in the facts supporting the grounds. Follow the court’s directions for filing and serving further evidence.',
     },
   ];
 }
@@ -1302,13 +1304,27 @@ function buildEnglandSection8PackSummaryData(params: {
   });
   const hasArrearsGrounds = supportProfile.hasArrearsGrounds;
 
+  const reportedServedNotice = stage === 'stage2' && wizardFacts?.notice_already_served === true;
   const complianceStatusItems = buildCaseSummaryComplianceItems({
     evictionCase,
     caseData,
     wizardFacts,
-    noticeServedDate,
-    earliestProceedingsDate,
+    noticeServedDate: reportedServedNotice ? undefined : noticeServedDate,
+    earliestProceedingsDate: reportedServedNotice ? undefined : earliestProceedingsDate,
   });
+  if (reportedServedNotice) {
+    const reportedServiceBeforeMay = Boolean(
+      noticeServedDate && Date.parse(noticeServedDate) < Date.UTC(2026, 4, 1),
+    );
+    complianceStatusItems.unshift({
+      severity: 'critical',
+      title: 'Check the notice the tenant received',
+      detail: 'The service details were entered by the landlord. Check the actual notice and delivery evidence before using the court forms.',
+      action: reportedServiceBeforeMay
+        ? 'Find the signed notice and proof of service. The reported date is before 1 May 2026. Check whether a claim was started in time, ordinarily no later than 31 July 2026. Use the original notice for a fresh claim only if an exception applies and the applicable deadline is still open.'
+        : 'Find the exact signed notice and any attachments sent to the tenant. Check the date, grounds and service record against those documents before filing.',
+    });
+  }
   const journeyData = buildSection8JourneyRenderData(stage);
   const resolvedDeemedServiceDate =
     section8RenderData?.deemed_service_date ||
@@ -1421,13 +1437,45 @@ function buildEnglandSection8PackSummaryData(params: {
           : [],
       }
     : undefined;
-  if (String(resolvedGround8Status || '').toLowerCase() === 'at') {
+  if (!reportedServedNotice && String(resolvedGround8Status || '').toLowerCase() === 'at') {
     complianceStatusItems.push({ severity: 'risk', title: 'Ground 8 threshold exactly met', detail: 'Any further payment may take the balance below the mandatory threshold.', action: 'Update the rent account before service, issue and the hearing; review the other grounds.' });
   }
   const stageTitle =
     stage === 'stage1'
       ? 'Case Summary — Stage 1 Notice & Service'
       : 'Case Summary — Stage 2 Court & Possession';
+  const primaryStatusItem = buildPrimaryStatusItem(complianceStatusItems);
+  const filingOnHold = stage === 'stage2' && primaryStatusItem?.severity === 'critical';
+  const statusLabel = buildPackStatusLabel(stage, complianceStatusItems);
+  const isSection8CourtGuide = stage === 'stage2' && evictionCase.jurisdiction === 'england'
+    && evictionCase.case_type !== 'no_fault' && evictionCase.grounds.length > 0;
+  const unresolvedChecks = [
+    ...complianceStatusItems.filter((item) => item.severity === 'critical'),
+    ...complianceStatusItems.filter((item) => item.severity === 'risk'),
+  ];
+  const datesToCheck = reportedServedNotice
+    ? [{ label: 'Service date reported', date: noticeServedDate }]
+    : [
+        { label: 'Service date entered', date: noticeServedDate },
+        { label: 'Deemed service date used', date: resolvedDeemedServiceDate },
+        { label: 'Notice expiry date', date: noticeExpiryDate },
+        { label: 'Earliest proceedings date', date: earliestProceedingsDate },
+        { label: 'Latest proceedings date recorded', date: section8RenderData?.latest_proceedings_date },
+      ];
+  const possessionOverview = isSection8CourtGuide
+    ? {
+        status: statusLabel,
+        severity: primaryStatusItem?.severity ?? 'ok',
+        priority: unresolvedChecks[0],
+        remaining_count: Math.max(0, unresolvedChecks.length - 1),
+        reported_service: reportedServedNotice,
+        dates: datesToCheck.filter(({ date }) => Boolean(date)),
+      }
+    : undefined;
+  const nextSteps = buildPackNextSteps(stage, noticeExpiryDate, supportProfile);
+  if (filingOnHold) {
+    nextSteps[0] = { step: '1', title: primaryStatusItem.title, detail: primaryStatusItem.action || 'Resolve this check before filing.' };
+  }
 
   return {
     ...evictionCase,
@@ -1466,6 +1514,9 @@ function buildEnglandSection8PackSummaryData(params: {
     financial_info_text: buildN119FinancialInfoText(caseSummaryDraftingData),
     drafting_model: caseSummaryDraftingModel,
     compliance_status_items: complianceStatusItems,
+    recorded_compliance_items: complianceStatusItems.filter(
+      (item) => item.severity === 'ok' && item.title !== 'Notice timeline recorded',
+    ),
     court_name:
       section8RenderData?.court_name ||
       caseData?.court_name ||
@@ -1478,12 +1529,16 @@ function buildEnglandSection8PackSummaryData(params: {
     pack_supporting_line: buildPackSupportingLine(stage, supportProfile),
     ...journeyData,
     risk_line: buildPackRiskLine(supportProfile),
-    status_label: buildPackStatusLabel(stage, complianceStatusItems),
-    primary_status_item: buildPrimaryStatusItem(complianceStatusItems),
+    status_label: statusLabel,
+    primary_status_item: primaryStatusItem,
+    possession_overview: possessionOverview,
+    unresolved_checks: unresolvedChecks,
+    reported_served_notice: reportedServedNotice,
+    filing_on_hold: filingOnHold,
     key_risk_titles: buildTopRiskTitles(complianceStatusItems),
     what_this_pack_does: buildPackOutcomeBullets(stage, supportProfile),
-    next_step_text: buildPackNextStep(stage, noticeExpiryDate),
-    next_steps: buildPackNextSteps(stage, noticeExpiryDate, supportProfile),
+    next_step_text: filingOnHold ? nextSteps[0].detail : buildPackNextStep(stage, noticeExpiryDate),
+    next_steps: nextSteps,
   };
 }
 
@@ -2121,7 +2176,8 @@ async function generateEvictionRoadmap(
  */
 async function generateEvidenceChecklist(
   evictionCase: EvictionCase,
-  groundsData: any
+  groundsData: any,
+  courtGuideData: Record<string, any>
 ): Promise<EvictionPackDocument> {
   // ==========================================================================
   // ROUTE-AWARE EVIDEoCE CHECKLIST (P0 FIX - Jan 2026)
@@ -2152,11 +2208,16 @@ async function generateEvidenceChecklist(
       })
     : null;
   const englandDraftingModel = useEnglandDraftingModel
-    ? buildEnglandPossessionDraftingModel(evictionCase as unknown as Record<string, any>)
+    ? buildEnglandPossessionDraftingModel({
+        ...evictionCase,
+        ground_codes: englandSupportProfile?.groundCodes,
+      })
     : null;
 
   const data = {
     ...evictionCase,
+    reported_served_notice: useEnglandDraftingModel && courtGuideData.reported_served_notice,
+    possession_overview: useEnglandDraftingModel ? courtGuideData.possession_overview : undefined,
     // Map tenant_full_name to tenant_name for template compatibility
     tenant_name: evictionCase.tenant_full_name,
     // Map case type for display
@@ -2699,66 +2760,69 @@ async function generateEnglandOrWalesEvictionPack(
         caseData,
         evictionCase,
       });
-    const section8Data: Section8NoticeData = {
-      ...currentSection8TemplateData,
-      landlord_full_name: evictionCase.landlord_full_name,
-      landlord_address: evictionCase.landlord_address,
-      landlord_phone: evictionCase.landlord_phone,
-      landlord_2_name: evictionCase.landlord_2_name,
-      tenant_full_name: evictionCase.tenant_full_name,
-      tenant_2_name: evictionCase.tenant_2_name,
-      property_address: evictionCase.property_address,
-      tenancy_start_date: evictionCase.tenancy_start_date,
-      rent_amount: evictionCase.rent_amount,
-      rent_frequency: evictionCase.rent_frequency,
-      payment_date: evictionCase.payment_day,
-      grounds: await Promise.all(
-        evictionCase.grounds.map((ground) => mapEvictionCaseGroundToSection8NoticeGround(ground, groundsData))
-      ),
-      service_date: currentSection8TemplateData.service_date || undefined,
-      notice_period_days: currentSection8TemplateData.notice_period_days || 0,
-      earliest_possession_date: currentSection8TemplateData.earliest_possession_date || '',
-      earliest_proceedings_date: currentSection8TemplateData.earliest_proceedings_date || '',
-      total_arrears:
-        currentSection8TemplateData.total_arrears ??
-        currentSection8TemplateData.current_arrears_total ??
-        currentSection8TemplateData.arrears_at_notice_date ??
-        caseData.total_arrears,
-      current_arrears_amount:
-        currentSection8TemplateData.current_arrears_amount ??
-        currentSection8TemplateData.current_arrears_total ??
-        currentSection8TemplateData.total_arrears ??
-        caseData.total_arrears,
-      current_arrears:
-        currentSection8TemplateData.current_arrears ??
-        currentSection8TemplateData.current_arrears_total ??
-        currentSection8TemplateData.total_arrears ??
-        caseData.total_arrears,
-      arrears_at_notice_date:
-        currentSection8TemplateData.arrears_at_notice_date ??
-        currentSection8TemplateData.total_arrears ??
-        caseData.total_arrears,
-      arrears_duration_months: currentSection8TemplateData.arrears_duration_months,
-      any_mandatory_ground: evictionCase.grounds.some((g) => g.mandatory),
-      any_discretionary_ground: evictionCase.grounds.some((g) => !g.mandatory),
-      form_name: currentSection8TemplateData.form_name,
-      notice_name: currentSection8TemplateData.notice_name,
-      notice_title: currentSection8TemplateData.notice_title,
-      clean_output: currentSection8TemplateData.clean_output,
-      court_mode: currentSection8TemplateData.court_mode,
-    };
+    const reportedServedNotice = jurisdiction === 'england' && isSection8Route && wizardFacts?.notice_already_served === true;
+    if (!reportedServedNotice) {
+      const section8Data: Section8NoticeData = {
+        ...currentSection8TemplateData,
+        landlord_full_name: evictionCase.landlord_full_name,
+        landlord_address: evictionCase.landlord_address,
+        landlord_phone: evictionCase.landlord_phone,
+        landlord_2_name: evictionCase.landlord_2_name,
+        tenant_full_name: evictionCase.tenant_full_name,
+        tenant_2_name: evictionCase.tenant_2_name,
+        property_address: evictionCase.property_address,
+        tenancy_start_date: evictionCase.tenancy_start_date,
+        rent_amount: evictionCase.rent_amount,
+        rent_frequency: evictionCase.rent_frequency,
+        payment_date: evictionCase.payment_day,
+        grounds: await Promise.all(
+          evictionCase.grounds.map((ground) => mapEvictionCaseGroundToSection8NoticeGround(ground, groundsData))
+        ),
+        service_date: currentSection8TemplateData.service_date || undefined,
+        notice_period_days: currentSection8TemplateData.notice_period_days || 0,
+        earliest_possession_date: currentSection8TemplateData.earliest_possession_date || '',
+        earliest_proceedings_date: currentSection8TemplateData.earliest_proceedings_date || '',
+        total_arrears:
+          currentSection8TemplateData.total_arrears ??
+          currentSection8TemplateData.current_arrears_total ??
+          currentSection8TemplateData.arrears_at_notice_date ??
+          caseData.total_arrears,
+        current_arrears_amount:
+          currentSection8TemplateData.current_arrears_amount ??
+          currentSection8TemplateData.current_arrears_total ??
+          currentSection8TemplateData.total_arrears ??
+          caseData.total_arrears,
+        current_arrears:
+          currentSection8TemplateData.current_arrears ??
+          currentSection8TemplateData.current_arrears_total ??
+          currentSection8TemplateData.total_arrears ??
+          caseData.total_arrears,
+        arrears_at_notice_date:
+          currentSection8TemplateData.arrears_at_notice_date ??
+          currentSection8TemplateData.total_arrears ??
+          caseData.total_arrears,
+        arrears_duration_months: currentSection8TemplateData.arrears_duration_months,
+        any_mandatory_ground: evictionCase.grounds.some((g) => g.mandatory),
+        any_discretionary_ground: evictionCase.grounds.some((g) => !g.mandatory),
+        form_name: currentSection8TemplateData.form_name,
+        notice_name: currentSection8TemplateData.notice_name,
+        notice_title: currentSection8TemplateData.notice_title,
+        clean_output: currentSection8TemplateData.clean_output,
+        court_mode: currentSection8TemplateData.court_mode,
+      };
 
-    const section8Doc = await generateSection8Notice(section8Data, false);
+      const section8Doc = await generateSection8Notice(section8Data, false);
 
-    documents.push({
-      title: ENGLAND_SECTION8_NOTICE_TITLE,
-      description: 'Official notice to tenant citing grounds for possession',
-      category: 'notice',
-      document_type: 'section8_notice',
-      html: section8Doc.html,
-      pdf: section8Doc.pdf,
-      file_name: 'section8_notice.pdf',
-    });
+      documents.push({
+        title: ENGLAND_SECTION8_NOTICE_TITLE,
+        description: 'Official notice to tenant citing grounds for possession',
+        category: 'notice',
+        document_type: 'section8_notice',
+        html: section8Doc.html,
+        pdf: section8Doc.pdf,
+        file_name: 'section8_notice.pdf',
+      });
+    }
 
     if (jurisdiction === 'england' && isSection8Route) {
       const serviceInstructionsDoc = await generateDocument({
@@ -2776,8 +2840,8 @@ async function generateEnglandOrWalesEvictionPack(
       });
 
       documents.push({
-        title: 'Service Instructions',
-        description: `Service playbook for the ${ENGLAND_SECTION8_NOTICE_NAME} and court file`,
+        title: 'Notice and service evidence check',
+        description: 'Compare the notice the tenant received and the delivery evidence with the court papers.',
         category: 'guidance',
         document_type: 'service_instructions',
         html: serviceInstructionsDoc.html,
@@ -3443,6 +3507,57 @@ export async function generateCompleteEvictionPack(
       ? buildSection8TemplateData(evictionCase, wizardFacts || {}, caseData || undefined)
       : null);
 
+  const reportedServedNotice = isEnglandSection8Case && wizardFacts?.notice_already_served === true;
+
+  // Use the same case checks and notice dates throughout the court guidance.
+  const noticeServedDate =
+    section8CanonicalRenderData?.notice_service_date ||
+    caseData?.notice_served_date ||
+    caseData?.section_8_notice_date ||
+    wizardFacts?.notice_served_date ||
+    wizardFacts?.notice_service_date;
+  const earliestProceedingsDate =
+    section8CanonicalRenderData?.earliest_proceedings_date ||
+    caseData?.earliest_proceedings_date ||
+    caseData?.notice_expiry_date ||
+    wizardFacts?.notice_expiry_date ||
+    wizardFacts?.earliest_possession_date ||
+    wizardFacts?.section8_expiry_date;
+  const noticeExpiryDate =
+    section8CanonicalRenderData?.notice_expiry_date ||
+    caseData?.notice_expiry_date ||
+    wizardFacts?.notice_expiry_date ||
+    wizardFacts?.earliest_possession_date ||
+    earliestProceedingsDate;
+  const currentArrearsTotal = hasEnglandArrearsGrounds
+    ? canonicalArrears?.total ?? evictionCase.current_arrears ?? totalArrearsInput
+    : null;
+  const arrearsAtNoticeDate = hasEnglandArrearsGrounds
+    ? canonicalArrears?.arrearsAtNoticeDate ?? evictionCase.arrears_at_notice_date ?? currentArrearsTotal
+    : null;
+  const paymentDay = rentDueDayInput || wizardFacts?.rent_due_day || wizardFacts?.payment_day || evictionCase.payment_day;
+  const usualPaymentWeekday =
+    wizardFacts?.usual_payment_weekday ||
+    wizardFacts?.tenancy?.usual_payment_weekday ||
+    (caseData as any)?.usual_payment_weekday ||
+    undefined;
+  const stage2SummaryData = buildEnglandSection8PackSummaryData({
+    stage: 'stage2',
+    evictionCase,
+    caseData,
+    wizardFacts,
+    section8RenderData: section8CanonicalRenderData || undefined,
+    groundsData,
+    noticeServedDate,
+    noticeExpiryDate,
+    earliestProceedingsDate,
+    currentArrearsTotal,
+    arrearsAtNoticeDate,
+    paymentDay,
+    usualPaymentWeekday,
+    supportProfile: englandSupportProfile || undefined,
+  });
+
   // 1.1 Generate Schedule of Arrears if arrears grounds selected
   if (hasEnglandArrearsGrounds) {
     try {
@@ -3522,14 +3637,15 @@ export async function generateCompleteEvictionPack(
             rent_frequency: rentFrequencyLabel,
             // Add generation date (legacy alias)
             generated_date: today,
-	            pack_context_label: 'Stage 2: Section 8 Court & Possession Pack',
-	            arrears_position_heading: 'Arrears Position at Claim Date',
-	            arrears_position_note:
-	              'This schedule matches the figures relied on in the Section 8 notice and claim form (N119). Keep it updated to the latest practicable date before issuing.',
-	            periods_missed: periodsMissed,
-	            schedule_calculation_notes: scheduleCalculationNotes,
-	            schedule_role_note:
-	              'This schedule supports the arrears grounds, the witness evidence, and the court claim materials.',
+            pack_context_label: 'Stage 2: Section 8 Court & Possession Pack',
+            arrears_position_heading: 'Rent Account at Generation',
+            arrears_position_note: reportedServedNotice
+              ? 'This is the rent account recorded in the case. Reconcile it against the payment ledger and the arrears stated on the notice actually sent before relying on it.'
+              : 'Check this schedule against the payment ledger and update the balance before issuing or attending a hearing.',
+            periods_missed: periodsMissed,
+            schedule_calculation_notes: scheduleCalculationNotes,
+            schedule_role_note:
+              'This schedule supports the arrears grounds, the witness evidence, and the court claim materials.',
           },
           isPreview: false,
           outputFormat: 'both',
@@ -3561,57 +3677,59 @@ export async function generateCompleteEvictionPack(
   // Keeping court filing guide and evidence tools only
 
   // 3. Generate evidence tools
-  const evidenceChecklist = await generateEvidenceChecklist(evictionCase, groundsData);
+  const evidenceChecklist = await generateEvidenceChecklist(evictionCase, groundsData, stage2SummaryData);
   documents.push(evidenceChecklist);
 
-  // Extract service details from wizard facts for proof of service
-  // FIX 3 (Jan 2026): Ensure expiry_date is always populated for cross-document consistency
-  const posServiceDate = section8CanonicalRenderData?.notice_service_date ||
-                         wizardFacts?.notice_served_date ||
-                         wizardFacts?.notice?.service_date ||
-                         wizardFacts?.service_date;
-  const posServiceMethod = section8CanonicalRenderData?.notice_service_method ||
-                           wizardFacts?.notice_service_method ||
-                           wizardFacts?.notice?.service_method ||
-                           wizardFacts?.service_method;
+  if (!reportedServedNotice) {
+    // Extract service details from wizard facts for proof of service
+    // FIX 3 (Jan 2026): Ensure expiry_date is always populated for cross-document consistency
+    const posServiceDate = section8CanonicalRenderData?.notice_service_date ||
+                           wizardFacts?.notice_served_date ||
+                           wizardFacts?.notice?.service_date ||
+                           wizardFacts?.service_date;
+    const posServiceMethod = section8CanonicalRenderData?.notice_service_method ||
+                             wizardFacts?.notice_service_method ||
+                             wizardFacts?.notice?.service_method ||
+                             wizardFacts?.service_method;
 
-  // Calculate expiry date if not provided (same as Form 6A)
-  let posExpiryDate = section8CanonicalRenderData?.notice_expiry_date ||
-                      wizardFacts?.notice_expiry_date ||
-                      wizardFacts?.notice?.expiry_date ||
-                      wizardFacts?.expiry_date ||
-                      wizardFacts?.earliest_possession_date;
+    // Calculate expiry date if not provided (same as Form 6A)
+    let posExpiryDate = section8CanonicalRenderData?.notice_expiry_date ||
+                        wizardFacts?.notice_expiry_date ||
+                        wizardFacts?.notice?.expiry_date ||
+                        wizardFacts?.expiry_date ||
+                        wizardFacts?.earliest_possession_date;
 
-  // Fallback: Calculate from service date for Section 21
-  if (!posExpiryDate && posServiceDate && evictionCase.tenancy_start_date) {
-    try {
-      const params: Section21DateParams = {
-        service_date: posServiceDate,
-        tenancy_start_date: evictionCase.tenancy_start_date,
-        fixed_term: evictionCase.fixed_term || false,
-        fixed_term_end_date: evictionCase.fixed_term_end_date,
-        rent_period: (evictionCase.rent_frequency || 'monthly') as 'weekly' | 'fortnightly' | 'monthly' | 'quarterly' | 'yearly',
-        service_method: (posServiceMethod?.toLowerCase().includes('post') ? 'first_class_post' : 'hand_delivery') as ServiceMethod,
-      };
-      const result = calculateSection21ExpiryDate(params);
-      posExpiryDate = result.earliest_valid_date;
-      console.log(`📅 Calculated notice_expiry_date for Proof of Service: ${posExpiryDate}`);
-    } catch (err) {
-      console.warn('⚠️  Could not calculate notice_expiry_date for Proof of Service:', err);
+    // Fallback: Calculate from service date for Section 21
+    if (!posExpiryDate && posServiceDate && evictionCase.tenancy_start_date) {
+      try {
+        const params: Section21DateParams = {
+          service_date: posServiceDate,
+          tenancy_start_date: evictionCase.tenancy_start_date,
+          fixed_term: evictionCase.fixed_term || false,
+          fixed_term_end_date: evictionCase.fixed_term_end_date,
+          rent_period: (evictionCase.rent_frequency || 'monthly') as 'weekly' | 'fortnightly' | 'monthly' | 'quarterly' | 'yearly',
+          service_method: (posServiceMethod?.toLowerCase().includes('post') ? 'first_class_post' : 'hand_delivery') as ServiceMethod,
+        };
+        const result = calculateSection21ExpiryDate(params);
+        posExpiryDate = result.earliest_valid_date;
+        console.log(`📅 Calculated notice_expiry_date for Proof of Service: ${posExpiryDate}`);
+      } catch (err) {
+        console.warn('⚠️  Could not calculate notice_expiry_date for Proof of Service:', err);
+      }
     }
-  }
 
-  const serviceDetails = {
-    service_date: posServiceDate,
-    expiry_date: posExpiryDate,
-    service_method: posServiceMethod,
-  };
-  const proofOfService = await generateProofOfService(
-    evictionCase,
-    serviceDetails,
-    section8CanonicalRenderData || {}
-  );
-  documents.push(proofOfService);
+    const serviceDetails = {
+      service_date: posServiceDate,
+      expiry_date: posExpiryDate,
+      service_method: posServiceMethod,
+    };
+    const proofOfService = await generateProofOfService(
+      evictionCase,
+      serviceDetails,
+      section8CanonicalRenderData || {}
+    );
+    documents.push(proofOfService);
+  }
 
   // 3.1 Generate witness statement
   // ==========================================================================
@@ -3681,6 +3799,7 @@ export async function generateCompleteEvictionPack(
         ...evictionCase,
         ...(caseData || {}), // Include caseData for compliance dates and o5B fields (if available)
         ...(section8CanonicalRenderData || {}),
+        reported_served_notice: reportedServedNotice,
         groundsReliedUpon,
         witness_statement: witnessStatementContent,
         // Map to template-expected field names
@@ -3773,8 +3892,10 @@ export async function generateCompleteEvictionPack(
     }
 
     documents.push({
-      title: 'Witness Statement',
-      description: 'Court-ready witness statement for possession proceedings',
+      title: reportedServedNotice ? 'Draft Witness Statement — verify notice and service' : 'Witness Statement',
+      description: reportedServedNotice
+        ? 'Working draft to check against the notice actually served and the delivery evidence before signing.'
+        : 'Witness statement for possession proceedings.',
       category: 'court_form',
       document_type: 'witness_statement',
       html: witnessStatementDoc.html,
@@ -3817,6 +3938,7 @@ export async function generateCompleteEvictionPack(
         ...evictionCase,
         ...(caseData || {}), // Include caseData for deposit_scheme, notice_expiry_date, etc.
         ...(section8CanonicalRenderData || {}),
+        reported_served_notice: reportedServedNotice,
         landlord_full_name: evictionCase.landlord_full_name,
         landlord_2_name: evictionCase.landlord_2_name,
         tenant_full_name: evictionCase.tenant_full_name,
@@ -3885,6 +4007,12 @@ export async function generateCompleteEvictionPack(
         ...evictionCase,
         ...(caseData || {}),
         ...(section8CanonicalRenderData || {}),
+        possession_overview: isEnglandSection8Case ? stage2SummaryData.possession_overview : undefined,
+        ...(isEnglandSection8Case && {
+          has_arrears_grounds: stage2SummaryData.has_arrears_grounds,
+          current_arrears_total: stage2SummaryData.current_arrears_total,
+        }),
+        reported_served_notice: !isSection21 && wizardFacts?.notice_already_served === true,
         groundsReliedUpon,
         landlord_full_name: evictionCase.landlord_full_name,
         tenant_full_name: evictionCase.tenant_full_name,
@@ -3920,7 +4048,7 @@ export async function generateCompleteEvictionPack(
   }
 
   // Engagement letter (for arrears cases) - generated as FIoAL FORM for court packs
-  if (hasEnglandArrearsGrounds) {
+  if (hasEnglandArrearsGrounds && wizardFacts?.notice_already_served !== true) {
     try {
       // Generate as final form (fully populated, no placeholders) for complete pack
       const today = new Date();
@@ -4046,55 +4174,6 @@ export async function generateCompleteEvictionPack(
       console.error('⚠️  Failed to generate arrears engagement letter:', error);
     }
   }
-
-  // 4. Generate case summary document
-  const noticeServedDate =
-    section8CanonicalRenderData?.notice_service_date ||
-    caseData?.notice_served_date ||
-    caseData?.section_8_notice_date ||
-    wizardFacts?.notice_served_date ||
-    wizardFacts?.notice_service_date;
-  const earliestProceedingsDate =
-    section8CanonicalRenderData?.earliest_proceedings_date ||
-    caseData?.earliest_proceedings_date ||
-    caseData?.notice_expiry_date ||
-    wizardFacts?.notice_expiry_date ||
-    wizardFacts?.earliest_possession_date ||
-    wizardFacts?.section8_expiry_date;
-  const noticeExpiryDate =
-    section8CanonicalRenderData?.notice_expiry_date ||
-    caseData?.notice_expiry_date ||
-    wizardFacts?.notice_expiry_date ||
-    wizardFacts?.earliest_possession_date ||
-    earliestProceedingsDate;
-  const currentArrearsTotal = hasEnglandArrearsGrounds
-    ? canonicalArrears?.total ?? evictionCase.current_arrears ?? totalArrearsInput
-    : null;
-  const arrearsAtNoticeDate = hasEnglandArrearsGrounds
-    ? canonicalArrears?.arrearsAtNoticeDate ?? evictionCase.arrears_at_notice_date ?? currentArrearsTotal
-    : null;
-  const paymentDay = rentDueDayInput || wizardFacts?.rent_due_day || wizardFacts?.payment_day || evictionCase.payment_day;
-  const usualPaymentWeekday =
-    wizardFacts?.usual_payment_weekday ||
-    wizardFacts?.tenancy?.usual_payment_weekday ||
-    (caseData as any)?.usual_payment_weekday ||
-    undefined;
-  const stage2SummaryData = buildEnglandSection8PackSummaryData({
-    stage: 'stage2',
-    evictionCase,
-    caseData,
-    wizardFacts,
-    section8RenderData: section8CanonicalRenderData || undefined,
-    groundsData,
-    noticeServedDate,
-    noticeExpiryDate,
-    earliestProceedingsDate,
-    currentArrearsTotal,
-    arrearsAtNoticeDate,
-    paymentDay,
-    usualPaymentWeekday,
-    supportProfile: englandSupportProfile || undefined,
-  });
 
   if (isEnglandSection8Case) {
     const courtReadinessDoc = await generateDocument({

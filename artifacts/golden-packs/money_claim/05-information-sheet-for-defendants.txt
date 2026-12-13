@@ -3,7 +3,7 @@ golden-money-claim-001
 JURISDICTION
 england
 GENERATED
-7 December 2026
+13 December 2026
 Information Sheet for Defendants
 This information sheet is provided in accordance with the Pre-Action Protocol for Debt Claims
 You Have Received a Letter Before Claim
@@ -33,6 +33,8 @@ Contact the claimant within 30 days;
 Explain your financial situation;
 Propose a realistic payment plan;
 Complete the Financial Statement Form (enclosed) to show your income and outgoings.
+
+-- 1 of 4 --
 
 The claimant does not have to accept your offer, but they must consider it.
 Option 3: Dispute the Debt
@@ -70,6 +72,8 @@ Freeze your bank account;
 Put a charge on your home (if you own property).
 It is much better to deal with the debt now than to ignore it.
 
+-- 2 of 4 --
+
 What If I Cannot Afford to Pay?
 If you cannot afford to pay the debt, do not ignore the letter. You should:
 Contact a free debt advice charity (see above);
@@ -97,19 +101,15 @@ If you are in a vulnerable situation (e.g., mental health problems, serious illn
 They must take this into account and may agree to pause proceedings.
 Contact a debt advice charity if you need help explaining your situation.
 
+-- 3 of 4 --
+
 Summary: What to Do Next
-If you...
-Then you should...
-Agree you owe the money and can pay in full
-Pay the full amount within 30 days
-Agree you owe the money but cannot pay in full
-Contact the claimant to arrange a payment plan
-Dispute the debt or think the amount is wrong
-Complete the Reply Form and explain why
-Are not sure what to do
-Get free debt advice immediately
-Ignore this letter
-Expect court proceedings and extra costs
+If you... Then you should...
+Agree you owe the money and can pay in full Pay the full amount within 30 days
+Agree you owe the money but cannot pay in full Contact the claimant to arrange a payment plan
+Dispute the debt or think the amount is wrong Complete the Reply Form and explain why
+Are not sure what to do Get free debt advice immediately
+Ignore this letter Expect court proceedings and extra costs
 Where to Get Help
 Citizens Advice: 0800 144 8848 or www.citizensadvice.org.uk
 StepChange Debt Charity: 0800 138 1111 or www.stepchange.org
@@ -118,3 +118,5 @@ MoneyHelper: 0800 138 7777 or www.moneyhelper.org.uk
 All of these services are free, independent and confidential.
 This information sheet is provided for guidance only and does not constitute legal advice. If you need legal advice,
 contact a solicitor or visit your local Citizens Advice bureau.
+
+-- 4 of 4 --

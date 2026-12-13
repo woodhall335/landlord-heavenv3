@@ -2,7 +2,7 @@
 
 These QA-only sample packs are stored separately so they do not replace the main public-product golden packs.
 
-Generated at: 2026-05-31T17:30:43.949Z
+Generated at: 2026-12-13T14:46:55.862Z
 
 Scenarios:
 - `notice_only_first_class_post_above_threshold` (8 documents)

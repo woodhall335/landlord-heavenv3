@@ -142,7 +142,7 @@
         "html": "money_claim/08-filing-guide.html"
       },
       "extraction": {
-        "pageCount": 5,
+        "pageCount": 3,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -160,7 +160,7 @@
         "html": "money_claim/09-enforcement-guide.html"
       },
       "extraction": {
-        "pageCount": 6,
+        "pageCount": 1,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"

@@ -14,8 +14,8 @@
         "pdf": "scotland_standard_prt/tenancy_agreement.pdf"
       },
       "extraction": {
-        "pageCount": 27,
-        "method": "pypdf"
+        "pageCount": 17,
+        "method": "pymupdf"
       }
     },
     {
@@ -29,7 +29,7 @@
       },
       "extraction": {
         "pageCount": 42,
-        "method": "pypdf"
+        "method": "pymupdf"
       }
     },
     {
@@ -42,8 +42,8 @@
         "pdf": "scotland_standard_prt/inventory_schedule.pdf"
       },
       "extraction": {
-        "pageCount": 9,
-        "method": "pypdf"
+        "pageCount": 8,
+        "method": "pymupdf"
       }
     },
     {
@@ -56,8 +56,8 @@
         "pdf": "scotland_standard_prt/compliance_checklist.pdf"
       },
       "extraction": {
-        "pageCount": 4,
-        "method": "pypdf"
+        "pageCount": 3,
+        "method": "pymupdf"
       }
     }
   ]

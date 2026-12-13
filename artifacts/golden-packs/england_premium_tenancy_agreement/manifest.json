@@ -131,8 +131,8 @@
       }
     },
     {
-      "title": "Deposit Protection Certificate",
-      "description": "Standalone certificate confirming the deposit protection scheme details for England.",
+      "title": "Deposit Protection Record",
+      "description": "Landlord record of supplied deposit details, to check against the scheme-issued confirmation.",
       "category": "guidance",
       "documentType": "deposit_protection_certificate",
       "fileName": "deposit_protection_certificate.pdf",

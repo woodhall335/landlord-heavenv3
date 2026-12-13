@@ -1,41 +1,37 @@
+Page 1 of 1 Landlord Heaven
+Student Move-Out & Guarantor
+Schedule
+Use this schedule for a proposed replacement occupier, any guarantor arrangements and the practical
+handover when the tenancy ends.
+Property
+12 Example Street, London, SW1A 1AA
+Landlord
+Jane Landlord
+Tenant(s)
+Aisha Student, Ben Student, Cara Student
+Student Move-Out and Guarantor Schedule
+Guarantor required Yes
+Guarantor scope Rent and all tenant obligations
+Replacement request notice
+window
+21 days
+Replacement costs Outgoing tenant
+Move-out keys and return
+process
+Keys to be returned to the managing agent office.
+Cleaning and room hand-
+back standard
+Professional-clean standard for kitchen and bathrooms.
+End-of-term return standard Rooms to be returned clean and with all keys.
+Completed record
+FILE OWNER
+Jane Landlord
+Signature Date
 CASE ID
 golden-student-tenancy-001
 JURISDICTION
 England
 GENERATED
-7 December 2026
-Student Move-Out & Guarantor Schedule
-This schedule records the practical end-of-term, guarantor, and replacement details for the tenancy.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane
-Landlord
-TENANT(S)
-Aisha Student, Ben Student,
-Cara Student
-Record details
-1. Student Move-Out and Guarantor Schedule
-GUARANTOR REQUIRED
-Yes
-GUARANTOR SCOPE
-Rent and all tenant obligations
-REPLACEMENT REQUEST
-NOTICE WINDOW
-21 days
-REPLACEMENT COSTS
-Outgoing tenant
-MOVE-OUT KEYS AND
-RETURN PROCESS
-Keys to be returned to the managing agent office.
-CLEANING AND ROOM
-HAND-BACK STANDARD
-Professional-clean standard for kitchen and bathrooms.
-END-OF-TERM RETURN
-STANDARD
-Rooms to be returned clean and with all keys.
-Completed record
-FILE OWNER
-Jane Landlord
-Signature
-Date
+13 December 2026
+
+-- 1 of 1 --

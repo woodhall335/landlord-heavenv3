@@ -22,7 +22,8 @@
 import fs from 'fs/promises';
 import path from 'path';
 
-import { PDFDocument, PDFFont, rgb, StandardFonts } from 'pdf-lib';
+import { PDFDocument, PDFFont, StandardFonts } from 'pdf-lib';
+import { drawPdfBrandFooter, drawPdfBrandMasthead, pdfBrand, pdfBrandLayout } from './pdf-brand';
 import { toWinAnsiFormFieldText, toWinAnsiSafeText } from './pdf-safe-text';
 
 export interface ProofOfServiceData {
@@ -99,22 +100,21 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
   // Embed fonts
   const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const helveticaBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const display = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
   const logoBytes = await getBrandLogoBytes();
   const logoImage = logoBytes ? await pdfDoc.embedPng(logoBytes) : null;
 
   // Add a page (A4 size)
   const page = pdfDoc.addPage([595.28, 841.89]); // A4 in points
-  const { width, height } = page.getSize();
+  const { width } = page.getSize();
 
   // Colors
-  const black = rgb(0.141, 0.09, 0.247);
-  const gray = rgb(0.424, 0.365, 0.561);
-  const warningYellow = rgb(0.965, 0.945, 1);
-  const warningBorder = rgb(0.776, 0.714, 0.937);
+  const black = pdfBrand.ink;
+  const gray = pdfBrand.muted;
 
   // Layout constants
-  const margin = 50;
-  let y = height - margin;
+  const margin = pdfBrandLayout.margin;
+  let y = drawPdfBrandMasthead(page, helveticaBold, logoImage) - pdfBrandLayout.titleSize * .84;
   const isSection13Record = data.record_context === 'section13';
 
   // Helper functions
@@ -130,21 +130,19 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
   const setFieldTextSize = (field: { setFontSize: (size: number) => void }, size = 9.5) => {
     field.setFontSize(size);
   };
-  const sectionHeadingSize = 11;
+  const drawSectionHeading = (label: string) => {
+    drawText(label, margin, y, helveticaBold, pdfBrandLayout.sectionSize, pdfBrand.deep);
+    page.drawLine({
+      start: { x: margin, y: y - 5 },
+      end: { x: width - margin, y: y - 5 },
+      thickness: .6,
+      color: pdfBrand.border,
+    });
+  };
 
   // === HEADER ===
-  if (logoImage) {
-    const scaled = logoImage.scaleToFit(168, 34);
-    page.drawImage(logoImage, {
-      x: margin,
-      y: y - scaled.height + 2,
-      width: scaled.width,
-      height: scaled.height,
-    });
-    y -= scaled.height + 28;
-  }
-  drawText(isSection13Record ? 'SECTION 13 SERVICE RECORD' : 'CERTIFICATE OF SERVICE', margin, y, helveticaBold, 18);
-  y -= 10;
+  drawText(isSection13Record ? 'Section 13 Service Record' : 'Certificate of Service', margin, y, display, pdfBrandLayout.titleSize, pdfBrand.deep);
+  y -= 18;
   drawText(
     isSection13Record
       ? '(Service evidence support record for the Form 4A notice)'
@@ -152,19 +150,16 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
     margin,
     y,
     helvetica,
-    12,
+    10.5,
     gray
   );
-  y -= 30;
-
-  // Header line
-  drawLine(margin, y, width - margin, y, 2);
-  y -= 25;
+  y -= 23;
 
   // === WARNING BOX ===
   const warningBoxHeight = 50;
   const warningTop = y;
-  page.drawRectangle({ x: margin, y: warningTop - warningBoxHeight, width: width - margin * 2, height: warningBoxHeight, color: warningYellow, borderColor: warningBorder, borderWidth: 1.5 });
+  page.drawRectangle({ x: margin, y: warningTop - warningBoxHeight, width: width - margin * 2, height: warningBoxHeight, color: pdfBrand.amberSoft });
+  page.drawRectangle({ x: margin, y: warningTop - warningBoxHeight, width: 2, height: warningBoxHeight, color: pdfBrand.amber });
   y -= 10;
   drawText(
     isSection13Record
@@ -188,7 +183,7 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
   y = warningTop - warningBoxHeight - 18;
 
   // === SECTION 1: PARTIES ===
-  drawText('1. PARTIES', margin, y, helveticaBold, sectionHeadingSize);
+  drawSectionHeading('1. Parties');
   y -= 22;
 
   // Create form for interactive fields
@@ -219,7 +214,7 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
   y -= 32;
 
   // === SECTION 2: DOCUMENT SERVED ===
-  drawText('2. DOCUMENT SERVED', margin, y, helveticaBold, sectionHeadingSize);
+  drawSectionHeading('2. Document served');
   y -= 34;
 
   // Document served (SAFE TO PRE-FILL - this is the notice type)
@@ -239,7 +234,7 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
 
   // === SECTION 3: SERVICE DETAILS (MUST BE COMPLETED BY LANDLORD) ===
   y -= 5;
-  drawText('3. SERVICE DETAILS', margin, y, helveticaBold, sectionHeadingSize);
+  drawSectionHeading('3. Service details');
   drawText(
     isSection13Record ? '(Check the recorded details before relying on them)' : '(You must complete this section)',
     margin + 130,
@@ -333,7 +328,7 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
   if (serviceAddress) serviceAddressField.setText(toWinAnsiFormFieldText(serviceAddress));
 
   // === SECTION 4: DECLARATION ===
-  drawText('4. DECLARATION', margin, y, helveticaBold, sectionHeadingSize);
+  drawSectionHeading('4. Declaration');
   y -= 20;
 
   // Declaration text
@@ -377,8 +372,7 @@ export async function generateProofOfServicePDF(data: ProofOfServiceData = {}): 
   y -= 28;
 
   // === FOOTER ===
-  y = 24;
-  drawText(data.footer_branding || 'Generated by Landlord Heaven Court Pack', margin, y, helvetica, 8, gray);
+  drawPdfBrandFooter(page, helvetica, 1, 1, toWinAnsiSafeText(data.footer_branding || 'Generated by Landlord Heaven Court Pack'));
 
   form.updateFieldAppearances(helvetica);
 

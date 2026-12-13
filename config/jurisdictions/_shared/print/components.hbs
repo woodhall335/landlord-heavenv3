@@ -236,6 +236,36 @@
 <span class="checkbox"></span>
 {{/inline}}
 
+{{#*inline "possession_overview"}}
+{{#with possession_overview}}
+<section class="lh-possession-priority lh-possession-priority--{{severity}}" aria-label="Filing position">
+  <h2>{{status}}</h2>
+  {{#if priority}}
+  <p><strong>{{priority.title}}</strong></p>
+  <p>{{#if priority.action}}{{priority.action}}{{else}}{{priority.detail}}{{/if}}</p>
+  {{#if remaining_count}}
+  <p class="lh-possession-note">{{#if ../checks_on_this_page}}See the other flagged checks below.{{else}}See Court Readiness Status for the other flagged checks.{{/if}}</p>
+  {{/if}}
+  {{else}}
+  <p>Check the notice, proof of service and claim papers against the records you hold before relying on this pack.</p>
+  {{/if}}
+</section>
+{{#if dates.length}}
+<section class="lh-possession-dates" aria-label="Notice dates to verify">
+  <h2>{{#if reported_service}}Date supplied by the landlord{{else}}Dates to check against the served notice{{/if}}</h2>
+  <dl>
+    {{#each dates}}
+    <div><dt>{{label}}</dt><dd>{{format_date date "long"}}</dd></div>
+    {{/each}}
+  </dl>
+  {{#if reported_service}}
+  <p class="lh-possession-note">Verify the original notice and delivery evidence before using a filing date.</p>
+  {{/if}}
+</section>
+{{/if}}
+{{/with}}
+{{/inline}}
+
 {{!--
   ============================================================================
   END OF COMPONENTS

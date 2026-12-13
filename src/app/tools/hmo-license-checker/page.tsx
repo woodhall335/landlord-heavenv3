@@ -79,8 +79,7 @@ export default function HMOLicenseChecker() {
     setIsGenerating(true);
 
     try {
-      // Import pdf-lib dynamically (client-side only)
-      const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
+      const { createBrandedToolPdf } = await import('@/lib/documents/branded-tool-pdf');
 
       // Lookup council info
       const councilInfo = getCouncilByPostcode(formData.postcode);
@@ -98,257 +97,40 @@ export default function HMOLicenseChecker() {
       const likelihood = isLikelyHMO ? 'HIGH' :
                          numOccupantsInt >= 3 ? 'MEDIUM' : 'LOW';
 
-      // Create a new PDF document
-      const pdfDoc = await PDFDocument.create();
-      const page = pdfDoc.addPage([595, 842]); // A4 size in points
-      const { height } = page.getSize();
-
-      // Load fonts
-      const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-      const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
-      let yPosition = height - 80;
-
-      // Title
-      page.drawText('HMO LICENSE ASSESSMENT', {
-        x: 50,
-        y: yPosition,
-        size: 20,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 25;
-
-      page.drawText('House in Multiple Occupation License Checker', {
-        x: 50,
-        y: yPosition,
-        size: 10,
-        font: regularFont,
-        color: rgb(0.3, 0.3, 0.3),
-      });
-      yPosition -= 40;
-
-      // Property Details Section
-      page.drawText('PROPERTY DETAILS', {
-        x: 50,
-        y: yPosition,
-        size: 14,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 25;
-
-      page.drawText(`Postcode: ${formData.postcode.toUpperCase()}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
-      // Add council information if found
-      if (councilInfo) {
-        page.drawText(`Local Council: ${councilInfo.name}`, {
-          x: 50,
-          y: yPosition,
-          size: 11,
-          font: regularFont,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 20;
-
-        page.drawText(`Council Website: ${councilInfo.website}`, {
-          x: 50,
-          y: yPosition,
-          size: 10,
-          font: regularFont,
-          color: rgb(0.3, 0.3, 0.3),
-        });
-        yPosition -= 25;
-      }
-
-      page.drawText(`Number of Occupants: ${formData.numOccupants}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
-      page.drawText(`Number of Households: ${formData.numHouseholds}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
       const propertyTypeLabels: Record<string, string> = {
-        'house': 'House',
-        'flat': 'Flat',
-        'converted': 'Converted Building',
-        'purpose_built': 'Purpose-Built HMO',
+        house: 'House',
+        flat: 'Flat',
+        converted: 'Converted Building',
+        purpose_built: 'Purpose-Built HMO',
       };
-
-      page.drawText(`Property Type: ${propertyTypeLabels[formData.propertyType] || formData.propertyType}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
-      page.drawText(`Shared Facilities: ${formData.hasSharedFacilities === 'yes' ? 'Yes' : 'No'}`, {
-        x: 50,
-        y: yPosition,
-        size: 11,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 40;
-
-      // Likelihood Assessment
-      page.drawText('LIKELIHOOD ASSESSMENT', {
-        x: 50,
-        y: yPosition,
-        size: 14,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 25;
-
-      const likelihoodColor = likelihood === 'HIGH' ? rgb(0.8, 0.1, 0.1) :
-                               likelihood === 'MEDIUM' ? rgb(0.9, 0.6, 0) :
-                               rgb(0.1, 0.6, 0.1);
-
-      page.drawText(`HMO License Likelihood: ${likelihood}`, {
-        x: 50,
-        y: yPosition,
-        size: 14,
-        font: boldFont,
-        color: likelihoodColor,
-      });
-      yPosition -= 30;
-
-      // Basic HMO Definition
-      page.drawText('WHAT IS AN HMO?', {
-        x: 50,
-        y: yPosition,
-        size: 12,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
-      const hmoDefinition = [
-        'A House in Multiple Occupation (HMO) is a property where:',
-        '- 3 or more tenants live together',
-        '- They form 2 or more separate households',
-        '- They share kitchen, bathroom, or toilet facilities',
-        '',
-        'Standard Test: 5+ people, 2+ households = HMO license required',
-        'Additional Test: Some councils require licensing for 3+ people',
-      ];
-
-      hmoDefinition.forEach((line) => {
-        if (line === '') {
-          yPosition -= 10;
-        } else {
-          page.drawText(line, {
-            x: 50,
-            y: yPosition,
-            size: 10,
-            font: regularFont,
-            color: rgb(0, 0, 0),
-          });
-          yPosition -= 16;
-        }
-      });
-
-      yPosition -= 20;
-
-      // Local Council Lookup
-      page.drawText('NEXT STEPS', {
-        x: 50,
-        y: yPosition,
-        size: 12,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
-
       const postcodeArea = formData.postcode.replace(/\s/g, '').match(/^[A-Z]{1,2}\d{1,2}/)?.[0] || formData.postcode;
-
-      page.drawText(`Based on postcode area: ${postcodeArea}`, {
-        x: 50,
-        y: yPosition,
-        size: 10,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 16;
-
-      page.drawText('Contact your local council to confirm specific requirements.', {
-        x: 50,
-        y: yPosition,
-        size: 10,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 16;
-
-      page.drawText('Many councils have additional or selective licensing schemes.', {
-        x: 50,
-        y: yPosition,
-        size: 10,
-        font: regularFont,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 30;
-
-      // Penalties Warning
-      page.drawText('PENALTIES FOR UNLICENSED HMOs', {
-        x: 50,
-        y: yPosition,
-        size: 12,
-        font: boldFont,
-        color: rgb(0.8, 0.1, 0.1),
-      });
-      yPosition -= 20;
-
-      const penalties = [
-        '- Prosecution or a local-authority financial penalty',
-        '- A rent repayment order where the legal conditions are met',
-        '- Possession-route restrictions while a required licence is missing',
-        '- Other enforcement action depending on the offence',
-      ];
-
-      penalties.forEach((line) => {
-        page.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: 10,
-          font: regularFont,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 16;
-      });
-
-      // Footer
-      page.drawText(`Generated: ${new Date().toLocaleDateString('en-GB')} | www.LandlordHeaven.co.uk`, {
-        x: 50,
-        y: 50,
-        size: 8,
-        font: regularFont,
-        color: rgb(0.5, 0.5, 0.5),
-      });
-
-      // Serialize the PDF to bytes
-      const pdfBytes = await pdfDoc.save();
+      const pdfBytes = await createBrandedToolPdf('HMO licensing assessment', [
+        { paragraphs: [`Prepared ${new Date().toLocaleDateString('en-GB')}`] },
+        {
+          heading: 'Property details',
+          paragraphs: [
+            `Postcode: ${formData.postcode.toUpperCase()}`,
+            ...(councilInfo ? [`Local council: ${councilInfo.name}`, `Council website: ${councilInfo.website}`] : []),
+            `Occupants: ${formData.numOccupants}  |  Households: ${formData.numHouseholds}`,
+            `Property type: ${propertyTypeLabels[formData.propertyType] || formData.propertyType}`,
+            `Shared facilities: ${formData.hasSharedFacilities === 'yes' ? 'Yes' : 'No'}`,
+          ],
+        },
+        {
+          heading: 'Licensing likelihood',
+          paragraphs: [
+            `Initial result: ${likelihood.toLowerCase()}.`,
+            'An HMO typically has at least three occupants from two or more households sharing a kitchen, bathroom or toilet. The usual mandatory licensing threshold is five occupants from two or more households.',
+          ],
+        },
+        {
+          heading: 'Next steps',
+          paragraphs: [
+            `Ask the council to confirm the rules for the property in ${postcodeArea}, including any additional or selective licensing scheme.`,
+            'If a required licence is missing, possible consequences include prosecution, a financial penalty, a rent repayment order or restrictions on possession proceedings.',
+          ],
+        },
+      ]);
 
       // Create a blob and download
       const safeBytes = new Uint8Array(pdfBytes);

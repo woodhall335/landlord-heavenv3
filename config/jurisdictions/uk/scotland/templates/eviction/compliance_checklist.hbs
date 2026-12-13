@@ -58,9 +58,9 @@
         <div class="check-title">Registered with Local Authority</div>
         <div class="check-detail">
           {{#if compliance.landlord_registered}}
-            Registration confirmed. Number: {{compliance.landlord_registration_number}}
+            Registration is recorded. {{#if compliance.landlord_registration_number}}Number: {{compliance.landlord_registration_number}}{{/if}}
           {{else}}
-            You are NOT registered as a landlord. ALL landlords in Scotland must be registered with their local authority. You CANNOT proceed with eviction until registered.
+            Registration has not been confirmed here. Check the local authority record and keep the registration details with the tenancy file.
           {{/if}}
         </div>
       </div>
@@ -81,7 +81,7 @@
             Deposit of £{{deposit.amount}} protected with {{deposit.scheme_name}}.
             <br>Approved schemes in Scotland: SafeDeposits Scotland, MyDeposits Scotland, Letting Protection Service Scotland
           {{else}}
-            Deposit has NOT been protected. Must be protected within 30 working days of receipt.
+            This pack has no confirmed scheme record. Check when the deposit was received and obtain the scheme confirmation.
           {{/if}}
         </div>
       </div>
@@ -95,7 +95,7 @@
         <div class="check-detail">The prescribed information about the deposit protection must be provided to the tenant within 30 working days.</div>
       </div>
     </div>
-    {{else}}
+    {{else if (eq deposit.taken false)}}
     <div class="check-item">
       <div class="checkbox checked">✓</div>
       <div class="check-content">
@@ -103,18 +103,18 @@
         <div class="check-detail">No deposit was taken for this tenancy.</div>
       </div>
     </div>
+    {{else}}
+    <p>Check whether a deposit was taken and retain the scheme record and information given to the tenant where applicable.</p>
     {{/if}}
   </div>
 
-  <h2>3. Tenant Information Pack</h2>
+  <h2>3. Written tenancy terms</h2>
   <div class="checklist-section">
     <div class="check-item">
-      <div class="checkbox {{#if compliance.tenant_info_pack_provided}}checked{{/if}}">
-        {{#if compliance.tenant_info_pack_provided}}✓{{/if}}
-      </div>
+      <div class="checkbox"></div>
       <div class="check-content">
-        <div class="check-title">Tenant Information Pack Provided</div>
-        <div class="check-detail">The Scottish Government's Tenant Information Pack must be provided at the start of the tenancy. This includes the "Easy Read Notes" and tenancy terms.</div>
+        <div class="check-title">Written terms given to the tenant</div>
+        <div class="check-detail">Keep the written terms for this private residential tenancy and a record of when they were given to the tenant.</div>
       </div>
     </div>
   </div>
@@ -127,7 +127,7 @@
       </div>
       <div class="check-content">
         <div class="check-title">Gas Safety Certificate (CP12)</div>
-        <div class="check-detail">Annual gas safety check by Gas Safe registered engineer. Copy must be provided to tenant within 28 days of the check.</div>
+        <div class="check-detail">Where there is a gas installation, keep the gas safety record and evidence that a copy was given to the tenant.</div>
       </div>
     </div>
     <div class="check-item">
@@ -145,13 +145,13 @@
       </div>
       <div class="check-content">
         <div class="check-title">Energy Performance Certificate (EPC)</div>
-        <div class="check-detail">Valid EPC must be available. Property must meet minimum energy efficiency standard (MEES).</div>
+        <div class="check-detail">Keep the current EPC with the tenancy records.</div>
       </div>
     </div>
   </div>
 
-  <h2>5. Pre-Action Requirements (Rent Arrears - Ground 1)</h2>
   {{#if (or compliance.ground_1_claimed ground_1_claimed)}}
+  <h2>Rent arrears pre-action record</h2>
   <div class="checklist-section">
     <div class="check-item critical">
       <div class="checkbox {{#if compliance.arrears_info_provided}}checked{{/if}}">
@@ -186,7 +186,7 @@
       </div>
       <div class="check-content">
         <div class="check-title">Reasonable Time to Pay</div>
-        <div class="check-detail">You must give the tenant reasonable time to clear or reduce the arrears (at least 28 days after notice).</div>
+        <div class="check-detail">Record the time given to the tenant to clear or reduce the arrears and any response received.</div>
       </div>
     </div>
     <div class="check-item critical">
@@ -199,13 +199,9 @@
       </div>
     </div>
   </div>
-  {{else}}
-  <div class="info-box">
-    <p>Pre-Action Requirements for rent arrears only apply when using Ground 1. If you are not using Ground 1, you can skip this section.</p>
-  </div>
   {{/if}}
 
-  <h2>6. Repairing Standard</h2>
+  <h2>Repairing Standard</h2>
   <div class="checklist-section">
     <div class="check-item">
       <div class="checkbox">☐</div>

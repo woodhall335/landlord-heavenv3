@@ -193,15 +193,18 @@
       page-break-before: always;
       margin-top: 2em;
     }
+    .schedule--continued {
+      break-before: auto;
+    }
     .schedule-title {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 14pt;
+      font-size: 12pt;
       font-weight: bold;
-      text-align: center;
+      text-align: left;
       margin-bottom: 1em;
       padding-bottom: 0.5em;
-      border-bottom: 2px solid #1a1a1a;
-      text-transform: uppercase;
+      border-bottom: .6pt solid var(--lh-border, #ebdfff);
+      break-after: avoid;
     }
     .signature-block {
       margin: 2em 0;
@@ -1065,7 +1068,7 @@
   </div>
 
   <!-- SCHEDULE 4: INVENTORY -->
-  <div class="schedule">
+  <div class="schedule schedule--continued">
     <div class="schedule-title">Schedule 4 - Inventory and Condition</div>
 
     {{#if (eq inventory_lifecycle_state "attached_completed")}}
@@ -1084,7 +1087,7 @@
   </div>
 
   <!-- SCHEDULE 5: PRESCRIBED INFORMATION -->
-  <div class="schedule">
+  <div class="schedule schedule--continued">
     <div class="schedule-title">Schedule 5 - Statutory Information and Tenant Information Notice</div>
 
     <div class="subsection-title">Core Tenancy Information</div>

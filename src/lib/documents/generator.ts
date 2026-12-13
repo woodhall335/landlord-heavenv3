@@ -617,6 +617,14 @@ function stripCssComments(css: string): string {
  */
 let cachedPrintCss: string | null = null;
 
+function getPrintStylesheetPaths(filename: string): string[] {
+  return [
+    join(process.cwd(), 'config', 'jurisdictions', '_shared', 'print', filename),
+    join(__dirname_esm, '..', '..', '..', '..', 'config', 'jurisdictions', '_shared', 'print', filename),
+    join(process.cwd(), '..', 'config', 'jurisdictions', '_shared', 'print', filename),
+  ];
+}
+
 export function loadPrintCss(): string {
   if (cachedPrintCss) {
     return cachedPrintCss;
@@ -624,11 +632,7 @@ export function loadPrintCss(): string {
 
   // Try multiple possible paths for print.css
   // This covers different runtime environments (dev, production, tests)
-  const possiblePaths = [
-    join(process.cwd(), 'config', 'jurisdictions', '_shared', 'print', 'print.css'),
-    join(__dirname_esm, '..', '..', '..', '..', 'config', 'jurisdictions', '_shared', 'print', 'print.css'),
-    join(process.cwd(), '..', 'config', 'jurisdictions', '_shared', 'print', 'print.css'),
-  ];
+  const possiblePaths = getPrintStylesheetPaths('print.css');
 
   for (const printCssPath of possiblePaths) {
     try {
@@ -648,6 +652,16 @@ export function loadPrintCss(): string {
   return cachedPrintCss;
 }
 
+let cachedBrandCss: string | undefined;
+
+function loadBrandCss(): string {
+  if (cachedBrandCss !== undefined) return cachedBrandCss;
+  const stylesheet = getPrintStylesheetPaths('brand.css').find(existsSync);
+  if (!stylesheet) throw new Error('The Landlord Heaven print stylesheet (brand.css) is missing.');
+  cachedBrandCss = stripCssComments(readFileSync(stylesheet, 'utf-8'));
+  return cachedBrandCss;
+}
+
 const OFFICIAL_MAPPED_TEMPLATE_PATTERNS = [
   /\/notice_only\/form_3_section8\/notice\.hbs$/i,
   /\/notice_only\/form_6a_section21\/notice\.hbs$/i,
@@ -660,8 +674,18 @@ const OFFICIAL_MAPPED_TEMPLATE_PATTERNS = [
   /\/section13\/.*form_4a/i,
 ] as const;
 
+// Preserve the existing rendering of statutory documents supplied as HTML as
+// well as the separately filled official PDFs.
+const PRESCRIBED_HTML_TEMPLATE_PATTERNS = [
+  /\/notice_only\/[^/]+\/notice\.hbs$/i,
+  /\/eviction\/(?:notice_to_leave(?:_official)?|section173_landlords_notice|fault_based_notice)\.hbs$/i,
+  /\/(?:tenancy_information_notice|easy_read_notes)\.hbs$/i,
+  /\/money_claims\/(?:reply_form|financial_statement_form|information_sheet_for_defendants)\.hbs$/i,
+] as const;
+
 export function isOfficialMappedTemplatePath(templatePath: string): boolean {
-  return OFFICIAL_MAPPED_TEMPLATE_PATTERNS.some(pattern => pattern.test(templatePath));
+  const normalizedPath = templatePath.replace(/\\/g, '/');
+  return OFFICIAL_MAPPED_TEMPLATE_PATTERNS.some(pattern => pattern.test(normalizedPath));
 }
 
 export function isPremiumSupportingDocumentTemplatePath(templatePath: string): boolean {
@@ -689,13 +713,13 @@ function getSupportDocumentFamily(
   ];
 
   if (
-    normalizedPath.includes('_shared/standalone/checklist_standalone.hbs') ||
-    /\/(?:ast_|prt_|occupation_contract)[^/]*\.hbs$/.test(normalizedPath)
+    normalizedPath.includes('_shared/standalone/') ||
+    /\/(?:(?:standard_|premium_)?ast_|prt_|(?:fixed_term_|premium_|standard_)?occupation_contract|private_tenancy_|rent_book)[^/]*\.hbs$/.test(normalizedPath)
   ) {
     return 'tenancy';
   }
 
-  if (normalizedPath.includes('/templates/money_claims/')) {
+  if (normalizedPath.includes('/templates/money_claims/') || normalizedPath.includes('/templates/claims/')) {
     return 'money-claim';
   }
 
@@ -870,6 +894,7 @@ function buildSupportDocumentChrome(
   data: Record<string, any>,
   family: SupportDocumentFamily,
   includeArtwork: boolean,
+  showLogo = true,
 ): string {
   const generatedLabel = sanitizeTextForPdfRendering(
     formatSupportDocumentDateLabel(data.generation_date)
@@ -881,7 +906,7 @@ function buildSupportDocumentChrome(
   const caseId = sanitizeTextForPdfRendering(
     String(data.claim_reference || data.case_reference || data.case_id || data.document_id || '')
   );
-  const logoDataUri = getSupportDocumentLogoDataUri();
+  const logoDataUri = showLogo ? getSupportDocumentLogoDataUri() : null;
   const brandMark = logoDataUri
     ? `<img class="lh-brand-logo" src="${logoDataUri}" alt="" />`
     : '<span class="lh-brand-fallback">Landlord Heaven</span>';
@@ -958,31 +983,49 @@ function flattenSupportDocumentGradients(html: string): string {
   });
 }
 
+function getBrandedDocumentLayout(templateName: string): 'cover' | 'evidence' | 'ledger' | 'standard' {
+  if (/^pack_cover\.hbs$/i.test(templateName)) return 'cover';
+  if (/^witness[-_]statement/i.test(templateName)) return 'evidence';
+  if (/^schedule_of_(?:arrears|loss)\.hbs$/i.test(templateName)) return 'ledger';
+  return 'standard';
+}
+
 export function applyPremiumSupportDocumentTheme(
   html: string,
   templatePath: string,
   data: Record<string, any>
 ): string {
-  if (!isPremiumSupportingDocumentTemplatePath(templatePath)) {
+  if (!isPremiumSupportingDocumentTemplatePath(templatePath) || html.includes(SUPPORT_DOCUMENT_THEME_MARKER)) {
     return html;
   }
 
   const supportDocumentFamily = getSupportDocumentFamily(templatePath);
+  const normalizedPath = templatePath.replace(/\\/g, '/');
+  const templateName = normalizedPath.split('/').pop() || '';
+  const preserveExistingLayout = PRESCRIBED_HTML_TEMPLATE_PATTERNS.some(pattern => pattern.test(normalizedPath));
+  const layout = getBrandedDocumentLayout(templateName);
   const bodyClasses = ['lh-support-doc'];
   if (supportDocumentFamily !== 'default') {
     bodyClasses.push(`lh-support-doc--${supportDocumentFamily}`);
   }
 
-  html = flattenSupportDocumentGradients(replaceSupportHeaderIcons(html, templatePath, supportDocumentFamily));
+  if (!preserveExistingLayout) {
+    bodyClasses.push('lh-branded-document', 'lh-branded-document--' + layout);
+    html = html.replace(/<img\b[^>]*\bsrc=["']support-illustration:[^"']+["'][^>]*>/gi, '');
+  } else {
+    html = replaceSupportHeaderIcons(html, templatePath, supportDocumentFamily);
+  }
+  html = flattenSupportDocumentGradients(html);
   const chrome = buildSupportDocumentChrome(
     data,
     supportDocumentFamily,
-    !/class=["'][^"']*\bs8-artwork\b/.test(html),
+    preserveExistingLayout && !/class=["'][^"']*\bs8-artwork\b/.test(html),
+    preserveExistingLayout || layout !== 'evidence',
   );
-  const templateName = templatePath.replace(/\\/g, '/').split('/').pop() || '';
-  const isIllustratedGuide = data.compact_support_record === true ||
+  const isIllustratedGuide = preserveExistingLayout && (data.compact_support_record === true ||
     /(?:checklist|guide|guidance|summary|service_record_notes|service_instructions|evidence_index|court_bundle_index|pack_cover|interest_calculation|deposit_protection_certificate|tenancy_deposit_information)/i.test(templateName) ||
-    /\bguid(?:e|ance)\b/i.test(String(data.title || ''));
+    /\bguid(?:e|ance)\b/i.test(String(data.title || '')));
+  const printCss = preserveExistingLayout ? loadPrintCss() : `${loadPrintCss()}\n${loadBrandCss()}`;
 
   if (isFullHtmlDocument(html)) {
     const hasFooterArtwork = /class=["'][^"']*\b(?:s8-page-watermark|s8-closing-illustration|hearing-page-watermark|lh-fragment-end-illustration)\b/i.test(html);
@@ -991,7 +1034,10 @@ export function applyPremiumSupportDocumentTheme(
       : '';
     if (footerArtwork) bodyClasses.push('lh-support-doc--illustrated');
     let themedHtml = injectSupportDocumentBodyClass(html, bodyClasses);
-    themedHtml = injectSupportDocumentThemeStyles(themedHtml, loadPrintCss());
+    if (!preserveExistingLayout && !/<head\b/i.test(themedHtml)) {
+      themedHtml = themedHtml.replace(/<html\b[^>]*>/i, opening => opening + '<head></head>');
+    }
+    themedHtml = injectSupportDocumentThemeStyles(themedHtml, printCss);
 
     if (!hasSupportDocumentChromeMarkup(themedHtml) && /<body\b[^>]*>/i.test(themedHtml)) {
       themedHtml = themedHtml.replace(/<body\b[^>]*>/i, matched => `${matched}\n${chrome}\n`);
@@ -1001,9 +1047,8 @@ export function applyPremiumSupportDocumentTheme(
     return injectSupportIllustrationSources(themedHtml);
   }
 
-  const nonFullHtmlPrintCss = loadPrintCss();
   const visibleTextLength = html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').trim().length;
-  const endArtwork = isIllustratedGuide || visibleTextLength <= 1400
+  const endArtwork = preserveExistingLayout && (isIllustratedGuide || visibleTextLength <= 1400)
     ? buildSupportDocumentFamilyEndIllustration(supportDocumentFamily)
     : '';
   const fragmentBodyClasses = endArtwork
@@ -1014,8 +1059,8 @@ export function applyPremiumSupportDocumentTheme(
 <html>
   <head>
     <meta charset="UTF-8">
-    <style>
-      ${nonFullHtmlPrintCss}
+    <style data-theme="${SUPPORT_DOCUMENT_THEME_MARKER}">
+      ${printCss}
     </style>
   </head>
   <body class="${fragmentBodyClasses.join(' ')}">
@@ -1407,6 +1452,7 @@ export function compileTemplate(templateContent: string, data: Record<string, an
       'drafting_model',    // Used by England possession support docs for shared narrative sections
       'validation_summary', // Used by Section 8 court-pack docs for nested validation output
       'court_pack_validation_summary', // Used by Section 8 support templates with dot notation
+      'possession_overview', // Shared filing status, priority evidence and notice dates
     ];
 
     const safeData = Object.entries(enrichedData).reduce((acc, [key, value]) => {
@@ -1729,6 +1775,8 @@ ${sanitizedInputHtml}
       }
     }
 
+    const usesBrandPageMargins = /<body\b[^>]*\bclass=["'][^"']*\blh-branded-document\b/i.test(finalHtml);
+
     // Use networkidle2 instead of networkidle0 for more resilient waiting
     // networkidle2 waits for ≤2 network connections vs 0, preventing timeout
     // on complex templates like Form 6A with embedded resources
@@ -1775,9 +1823,10 @@ ${sanitizedInputHtml}
       format: options?.pageSize || 'A4',
       printBackground: true,
       preferCSSPageSize: isFullHtml,
+      ...(usesBrandPageMargins ? { outline: true } : {}),
     };
 
-    if (options?.documentChrome) {
+    if (options?.documentChrome && !usesBrandPageMargins) {
       const escapeChromeText = (value: string): string =>
         value
           .replace(/&/g, '&amp;')

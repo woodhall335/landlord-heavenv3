@@ -197,7 +197,6 @@ describe('England pack output quality', () => {
       'arrears_schedule',
       'interest_calculation',
       'letter_before_claim',
-      'defendant_info_sheet',
       'court_filing_guide',
       'enforcement_guide',
     ];
@@ -208,15 +207,9 @@ describe('England pack output quality', () => {
       expect(html, `${documentType} should render HTML`).toBeTruthy();
       expectNoBrokenEncoding(html!);
       expectNoVisibleMojibake(html!);
-      expect(html).not.toContain('background: #241447');
-      expect(html).not.toContain('background-color: #241447');
-      expect(html).not.toContain('color: #ffffff');
-      expect(html).not.toContain('ded4f7');
-      expect(html).not.toContain('d8ccef');
-      expect(html).not.toContain('f7f3ff');
-      expect(html).not.toContain('fcfbff');
-      expect(html).not.toContain('3b246b');
-      expect(html).not.toContain('6d28d9');
+      expect(html).toContain('lh-branded-document');
+      expect(html).not.toContain('<img class="lh-family-artwork');
+      expect(html).not.toContain('<div class="lh-fragment-end-illustration"');
     }
 
     const particularsHtml = pack.documents.find((document) => document.document_type === 'particulars_of_claim')?.html;
@@ -330,15 +323,26 @@ describe('England pack output quality', () => {
     expect(scheduleHtml).toContain('Total rent arrears entered by landlord');
     expect(scheduleHtml).toContain('&#163;3900.00');
     expect(scheduleHtml).toContain('Summary total');
-    expect(interestHtml).toContain('Interest is not claimed in this pack');
-    expect(interestHtml).toContain('No Section 69 County Courts Act 1984 interest has been added');
+    expect(interestHtml).toBeUndefined();
     expect(letterHtml).toContain('&#163;3900.00');
     expect(letterHtml).toContain('periodic tenancy agreement');
     expect(filingGuideHtml).toContain('resulting in arrears of &#163;3900.00');
+    expect(filingGuideHtml).toContain('id="issue-by-post"');
+    expect(filingGuideHtml).not.toContain('id="issue-online"');
     expect(particularsHtml).not.toContain('assured shorthold tenancy');
     expect(letterHtml).not.toContain('assured shorthold tenancy');
     expect(particularsHtml).not.toContain('the arrears total is\n  £0.00');
     expect(scheduleHtml).not.toContain('Total Arrears Outstanding</strong></td>\n      <td class="amount"><strong>£0.00');
+  });
+
+  test('presents the selected online filing route with working section targets', async () => {
+    const pack = await generateMoneyClaimPack(buildMoneyClaimCase({ preferred_issue_route: 'mcol' }));
+    const guide = pack.documents.find((document) => document.document_type === 'court_filing_guide')?.html;
+
+    expect(guide).toContain('href="#issue-online"');
+    expect(guide).toContain('id="issue-online"');
+    expect(guide).toContain('id="after-issue"');
+    expect(guide).not.toContain('id="issue-by-post"');
   });
 
   test('renders an interest calculation sheet when interest is claimed', async () => {

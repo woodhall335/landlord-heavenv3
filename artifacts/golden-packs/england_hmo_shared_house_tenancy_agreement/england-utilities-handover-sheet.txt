@@ -1,32 +1,32 @@
+Page 1 of 1 Landlord Heaven
+Utilities & Meter Handover Sheet
+Read the meters together at handover where possible. Record the date, readings, supplier and who pays
+each bill.
+Property
+12 Example Street, London, SW1A 1AA
+Landlord
+Jane Landlord
+Tenant(s)
+Nina Sharer, Owen Sharer, Priya Sharer, Reece
+Sharer
+Utilities and Bill Responsibility
+Bills included in rent Yes
+Included bills detail Gas, Electricity, Internet / broadband
+Opening Readings and Account Handover
+Meter Opening reading Reading date Supplier
+Electricity
+Gas
+Water
+Mark any meter that does not apply. Keep dated photos and confirm which accounts need to transfer.
+Completed record
+FILE OWNER
+Jane Landlord
+Signature Date
 CASE ID
 golden-hmo-tenancy-001
 JURISDICTION
 England
 GENERATED
-7 December 2026
-Utilities & Meter Handover Sheet
-Use this sheet to record utility responsibility, supplier details, opening meter readings, and anything
-handed over to the tenant.
-PROPERTY
-12 Example Street, London, SW1A 1AA
-LANDLORD
-Jane
-Landlord
-TENANT(S)
-Nina Sharer, Owen Sharer, Priya
-Sharer, Reece Sharer
-Record details
-1. Utilities and Bill Responsibility
-BILLS INCLUDED IN RENT
-Yes
-INCLUDED BILLS DETAIL
-Gas, Electricity, Internet / broadband
-2. Opening Readings and Account Handover
-Record opening meter readings and photographs where relevant at the start of the occupation.
-Note current suppliers, council tax reference details, and any service account numbers that need transferring.
-Keep this sheet with the agreement, handover record, and any check-in paperwork.
-Completed record
-FILE OWNER
-Jane Landlord
-Signature
-Date
+13 December 2026
+
+-- 1 of 1 --

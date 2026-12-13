@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T12:30:00.000Z",
+  "generatedAt": "2026-12-13T14:51:03.692Z",
   "outputRoot": "C:\\Users\\t_moh\\Documents\\GitHub\\landlord-heavenv3\\artifacts\\golden-packs",
   "packs": [
     {
@@ -38,7 +38,7 @@
             "html": "england_hmo_shared_house_tenancy_agreement/england-hmo-shared-house-tenancy-agreement.html"
           },
           "extraction": {
-            "pageCount": 10,
+            "pageCount": 9,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -135,8 +135,8 @@
           }
         },
         {
-          "title": "Deposit Protection Certificate",
-          "description": "Standalone certificate confirming the deposit protection scheme details for England.",
+          "title": "Deposit Protection Record",
+          "description": "Landlord record of supplied deposit details, to check against the scheme-issued confirmation.",
           "category": "guidance",
           "documentType": "deposit_protection_certificate",
           "fileName": "deposit_protection_certificate.pdf",
@@ -334,7 +334,7 @@
             "html": "money_claim/08-filing-guide.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 3,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -352,7 +352,7 @@
             "html": "money_claim/09-enforcement-guide.html"
           },
           "extraction": {
-            "pageCount": 6,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -510,8 +510,8 @@
           }
         },
         {
-          "title": "Deposit Protection Certificate",
-          "description": "Standalone certificate confirming the deposit protection scheme details for England.",
+          "title": "Deposit Protection Record",
+          "description": "Landlord record of supplied deposit details, to check against the scheme-issued confirmation.",
           "category": "guidance",
           "documentType": "deposit_protection_certificate",
           "fileName": "deposit_protection_certificate.pdf",
@@ -583,7 +583,7 @@
             "html": "england_lodger_agreement/england-room-let-summary.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -601,7 +601,7 @@
             "html": "england_lodger_agreement/england-lodger-agreement.html"
           },
           "extraction": {
-            "pageCount": 5,
+            "pageCount": 4,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -670,7 +670,7 @@
       "documentCount": 8,
       "documents": [
         {
-          "title": "Case Summary \u00e2\u20ac\u201d Stage 1 Notice & Service",
+          "title": "Case Summary — Stage 1 Notice & Service",
           "description": "Front-page summary of the notice file and the main risks before service",
           "category": "guidance",
           "documentType": "case_summary",
@@ -822,7 +822,7 @@
       "documentCount": 15,
       "documents": [
         {
-          "title": "Case Summary \u00e2\u20ac\u201d Stage 2 Court & Possession",
+          "title": "Case Summary — Stage 2 Court & Possession",
           "description": "Complete summary of your eviction case and selected grounds",
           "category": "guidance",
           "documentType": "case_summary",
@@ -947,7 +947,7 @@
         },
         {
           "title": "Witness Statement",
-          "description": "Court-ready witness statement for possession proceedings",
+          "description": "Witness statement for possession proceedings.",
           "category": "court_form",
           "documentType": "witness_statement",
           "fileName": "witness_statement.pdf",
@@ -1011,7 +1011,7 @@
             "html": "complete_pack/hearing_checklist.html"
           },
           "extraction": {
-            "pageCount": 4,
+            "pageCount": 3,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1072,8 +1072,8 @@
           }
         },
         {
-          "title": "Service Instructions",
-          "description": "Service playbook for the Form 3A notice and court file",
+          "title": "Notice and service evidence check",
+          "description": "Compare the notice the tenant received and the delivery evidence with the court papers.",
           "category": "guidance",
           "documentType": "service_instructions",
           "fileName": "service_instructions_s8.pdf",
@@ -1083,7 +1083,7 @@
             "html": "complete_pack/service_instructions_s8.html"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1224,8 +1224,8 @@
           }
         },
         {
-          "title": "Deposit Protection Certificate",
-          "description": "Standalone certificate confirming the deposit protection scheme details for England.",
+          "title": "Deposit Protection Record",
+          "description": "Landlord record of supplied deposit details, to check against the scheme-issued confirmation.",
           "category": "guidance",
           "documentType": "deposit_protection_certificate",
           "fileName": "deposit_protection_certificate.pdf",
@@ -1279,7 +1279,7 @@
             "html": "england_student_tenancy_agreement/england-student-tenancy-agreement.html"
           },
           "extraction": {
-            "pageCount": 10,
+            "pageCount": 9,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1376,8 +1376,8 @@
           }
         },
         {
-          "title": "Deposit Protection Certificate",
-          "description": "Standalone certificate confirming the deposit protection scheme details for England.",
+          "title": "Deposit Protection Record",
+          "description": "Landlord record of supplied deposit details, to check against the scheme-issued confirmation.",
           "category": "guidance",
           "documentType": "deposit_protection_certificate",
           "fileName": "deposit_protection_certificate.pdf",
@@ -1405,7 +1405,7 @@
             "html": "england_student_tenancy_agreement/prescribed_information_pack.html"
           },
           "extraction": {
-            "pageCount": 7,
+            "pageCount": 8,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1423,7 +1423,7 @@
             "html": "england_student_tenancy_agreement/guarantor-agreement.html"
           },
           "extraction": {
-            "pageCount": 6,
+            "pageCount": 5,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1500,7 +1500,7 @@
             "text": "section13_standard/section13-justification-report-golden-section13-standard-001.txt"
           },
           "extraction": {
-            "pageCount": 7,
+            "pageCount": 5,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1593,7 +1593,7 @@
             "text": "section13_defensive/section13-justification-report-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 7,
+            "pageCount": 5,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1610,7 +1610,7 @@
             "text": "section13_defensive/section13-property-condition-comparison-sheet-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 2,
+            "pageCount": 3,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1627,7 +1627,7 @@
             "text": "section13_defensive/section13-tenant-argument-response-guide-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 1,
+            "pageCount": 2,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1644,7 +1644,7 @@
             "text": "section13_defensive/section13-tribunal-argument-summary-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 4,
+            "pageCount": 1,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1746,7 +1746,7 @@
             "text": "section13_defensive/section13-tribunal-bundle-golden-section13-defence-001.txt"
           },
           "extraction": {
-            "pageCount": 31,
+            "pageCount": 17,
             "isLowText": false,
             "isMetadataOnly": false,
             "method": "pdf_parse"
@@ -1754,7 +1754,7 @@
         },
         {
           "title": "Tribunal bundle ZIP",
-          "description": "ZIP export containing the merged bundle and all supporting files.",
+          "description": "The indexed bundle, evidence and a separate folder for the landlord’s working papers.",
           "category": "evidence",
           "documentType": "section13_tribunal_bundle_zip",
           "fileName": "section13-tribunal-bundle-golden-section13-defence-001.zip",

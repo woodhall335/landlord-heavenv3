@@ -34,7 +34,7 @@
         "html": "england_hmo_shared_house_tenancy_agreement/england-hmo-shared-house-tenancy-agreement.html"
       },
       "extraction": {
-        "pageCount": 10,
+        "pageCount": 9,
         "isLowText": false,
         "isMetadataOnly": false,
         "method": "pdf_parse"
@@ -131,8 +131,8 @@
       }
     },
     {
-      "title": "Deposit Protection Certificate",
-      "description": "Standalone certificate confirming the deposit protection scheme details for England.",
+      "title": "Deposit Protection Record",
+      "description": "Landlord record of supplied deposit details, to check against the scheme-issued confirmation.",
       "category": "guidance",
       "documentType": "deposit_protection_certificate",
       "fileName": "deposit_protection_certificate.pdf",

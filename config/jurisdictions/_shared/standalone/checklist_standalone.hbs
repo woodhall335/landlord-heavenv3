@@ -237,6 +237,9 @@
     {{#if property_address}}
     <div class="property-address">{{property_address}}</div>
     {{/if}}
+    <p class="small-text">
+      Generated on {{#if current_date}}{{formatUKDate current_date}}{{else}}{{formatUKDate (now)}}{{/if}} · Document ID: CHK-{{#if case_id}}{{case_id}}{{else}}{{timestamp}}{{/if}}
+    </p>
   </div>
 
   <!-- ===== DISCLAIMER ===== -->
@@ -775,7 +778,7 @@
   {{/if}}
 
   <!-- ===== SUMMARY CHECKLIST ===== -->
-  <h2 class="page-break-before">Summary Checklist</h2>
+  <h2>Summary Checklist</h2>
   <table class="summary-table">
     <tr>
       <th style="width: 50%">Requirement</th>
@@ -864,10 +867,6 @@
   <div class="checklist-footer">
     <p><strong>Final check:</strong> The tenancy file should only be treated as ready when the completed checklist, the supporting evidence, and the signed agreement all match each other.</p>
   </div>
-
-  <p class="small-text" style="margin-top: 12pt; text-align: center;">
-    Generated on {{#if current_date}}{{formatUKDate current_date}}{{else}}{{formatUKDate (now)}}{{/if}} | Document ID: CHK-{{#if case_id}}{{case_id}}{{else}}{{timestamp}}{{/if}}
-  </p>
 
 </body>
 </html>

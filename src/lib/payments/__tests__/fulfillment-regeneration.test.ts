@@ -15,6 +15,17 @@ describe('paid-pack regeneration safeguards', () => {
     expect(shouldReuseExistingFulfillment(existingPack, true)).toBe(false);
   });
 
+  it('expects the rebuilt court pack without a recreated notice or certificate for reported service', () => {
+    const facts = { notice_already_served: true, selected_grounds: ['8'] };
+    const context = buildFulfillmentPackContext(facts, 'complete_pack');
+    const keys = getExpectedDocumentKeys('complete_pack', 'england', 'section_8', true, context);
+
+    expect(keys).toEqual(expect.arrayContaining(['case_summary', 'witness_statement', 'service_instructions', 'n5_claim']));
+    expect(keys).not.toContain('section8_notice');
+    expect(keys).not.toContain('proof_of_service');
+    expect(getExpectedDocumentKeys('complete_pack', 'england', 'section_8', true)).toContain('section8_notice');
+  });
+
   it('recognises arrears from the canonical schedule without legacy flags', () => {
     expect(
       hasCanonicalArrearsFacts({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { calculateRentArrearsTotals } from '@/lib/tools/rent-arrears';
+import { buildRentArrearsLedger, calculateRentArrearsTotals } from '@/lib/tools/rent-arrears';
 
 describe('calculateRentArrearsTotals', () => {
   it('calculates interest separately from each unpaid period due date', () => {
@@ -32,5 +32,22 @@ describe('calculateRentArrearsTotals', () => {
 
     expect(totals.totalOutstanding).toBe(1_000);
     expect(totals.totalInterest).toBe(0);
+  });
+});
+
+describe('buildRentArrearsLedger', () => {
+  it('keeps paid periods and reconciles the final running arrears with the calculator total', () => {
+    const schedule = [
+      { dueDate: '2026-03-01', dueAmount: 800, paidAmount: 400, paymentDate: '2026-03-07' },
+      { dueDate: '2026-01-01', dueAmount: 800, paidAmount: 0, paymentDate: '' },
+      { dueDate: '2026-02-01', dueAmount: 800, paidAmount: 800, paymentDate: '2026-02-01' },
+    ];
+
+    const ledger = buildRentArrearsLedger(schedule);
+
+    expect(ledger.map(({ due, paid, outstanding, runningBalance }) => [due, paid, outstanding, runningBalance]))
+      .toEqual([[800, 0, 800, 800], [800, 800, 0, 800], [800, 400, 400, 1200]]);
+    expect(ledger.at(-1)?.paymentDate).toBe('2026-03-07');
+    expect(ledger.at(-1)?.runningBalance).toBe(calculateRentArrearsTotals(schedule).totalOutstanding);
   });
 });

@@ -508,6 +508,7 @@ export default function CaseDetailPage() {
         jurisdiction: caseDetails.jurisdiction as 'england' | 'wales' | 'scotland' | 'northern-ireland',
         route: facts.eviction_route,
         hasInventoryData,
+        noticeAlreadyServed: facts.notice_already_served === true,
       });
       setPackContents(contents);
     } catch (err) {
@@ -914,6 +915,7 @@ export default function CaseDetailPage() {
       noticePeriodDays,
       hasArrears,
       includeArrearsSchedule,
+      noticeAlreadyServed: facts.notice_already_served === true,
       grounds: facts.ground_codes || null,
       hasInventoryData,
     };
@@ -932,6 +934,7 @@ export default function CaseDetailPage() {
       has_arrears: params.hasArrears,
       include_arrears_schedule: params.includeArrearsSchedule,
       hasInventoryData: params.hasInventoryData,
+      noticeAlreadyServed: params.noticeAlreadyServed,
     });
   };
 
@@ -942,6 +945,17 @@ export default function CaseDetailPage() {
       return {
         title: 'What to do next',
         steps: ['Review your documents and follow the included instructions.'],
+      };
+    }
+
+    if (params.product === 'complete_pack' && params.jurisdiction === 'england' && params.noticeAlreadyServed) {
+      return {
+        title: 'Check the notice and filing position',
+        steps: [
+          'Read the Court Readiness Status before relying on the claim papers.',
+          'Find the exact notice sent to the tenant, all attachments and the evidence of delivery.',
+          'Check the dates, grounds and filing deadline before signing or submitting the papers.',
+        ],
       };
     }
 

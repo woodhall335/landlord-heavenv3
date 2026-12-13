@@ -1,45 +1,41 @@
-CASE ID
-golden-complete-pack-001
-JURISDICTION
-england
-GENERATED
-7 December 2026
-SECTION 8 SUPPORTING DOCUMENT
+Page 1 of 1 Landlord Heaven
+S E C T I O N 8 S U P P O R T I N G D O C U M E N T
 Court Readiness Status
 REVIEW RISKS BEFORE ISSUE
-Prepare and issue the possession claim using the forms and guidance in this pack once the claim is eligible on or
-after 6 January 2027.
-Property
-16 Willow Mews York YO24 3HX
-Tenant
-Ivy Carleton
-Notice
-Form 3A notice
-Dates used in this pack
-Deemed service: 9 December 2026. Earliest proceedings: 6 January 2027.
-Automatic date and consistency checks do not verify your evidence or establish that the notice has been served.
-Check the flagged risks below before use.
-Readiness check
-Recorded
-Deposit compliance recorded
-Deposit protection and prescribed information are
-recorded with TDS on 15 January 2024.
-Recorded
-Gas safety evidence recorded
-Gas safety evidence is recorded on 10 January 2024.
-Recorded
-EPC record recorded
-EPC evidence is recorded.
-Recorded
-How to Rent record recorded
-How to Rent service is recorded on 15 January 2024.
-Recorded
-Notice timeline recorded
-Notice served on 7 December 2026 with earliest
-proceedings date 6 January 2027.
+Ground 8 threshold exactly met
+Update the rent account before service, issue and the hearing; review the other grounds.
+Dates to check against the served notice
+Service date entered
+13 December 2026
+Deemed service date used
+16 December 2026
+Notice expiry date
+13 January 2027
+Earliest proceedings date
+13 January 2027
+Property 16 Willow Mews York YO24 3HX
+Tenant Ivy Carleton
+Notice Form 3A notice
+Checks to resolve before relying on the pack
 Check required
 Ground 8 threshold exactly met
 Any further payment may take the balance below the
 mandatory threshold.
-Action: Update the rent account before service, issue
-and the hearing; review the other grounds.
+Recorded in the case answers
+Deposit compliance recorded
+Deposit protection and prescribed information are
+recorded with TDS on 15 January 2024.
+Gas safety evidence recorded
+Gas safety evidence is recorded on 10 January 2024.
+EPC record recorded
+EPC evidence is recorded.
+How to Rent record recorded
+How to Rent service is recorded on 15 January 2024.
+C A S E I D
+golden-complete-pack-001
+J U R I S D I C T I O N
+england
+G E N E R AT E D
+13 December 2026
+
+-- 1 of 1 --
