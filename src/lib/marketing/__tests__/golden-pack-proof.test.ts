@@ -1,9 +1,13 @@
+import { readFileSync } from 'fs';
 import { describe, expect, it } from 'vitest';
+import { GET as getSamplePdf } from '@/app/api/golden-pack-samples/[packKey]/[documentType]/route';
+import { GET as redirectRegionalSample } from '@/app/samples/regional/[file]/route';
 import {
   getGoldenPackAsset,
   getGoldenPackProofData,
   isGoldenPackKey,
 } from '@/lib/marketing/golden-pack-proof';
+import { getRegionalTenancySamplePdfHref, regionalTenancySamples } from '@/lib/marketing/regional-tenancy-samples';
 
 const EXPECTED_GOLDEN_PACK_KEYS = [
   'notice_only',
@@ -96,11 +100,11 @@ describe('getGoldenPackProofData', () => {
 
     expect(walesFixed?.featuredEntries[0]).toMatchObject({
       title: 'Fixed-Term Standard Occupation Contract',
-      pageCount: 35,
+      documentType: 'wales_fixed_standard_occupation_contract',
     });
     expect(walesPeriodic?.featuredEntries[0]).toMatchObject({
       title: 'Periodic Standard Occupation Contract',
-      pageCount: 40,
+      documentType: 'wales_periodic_standard_occupation_contract',
     });
     expect(scotland?.featuredEntries.map((entry) => entry.title)).toContain(
       'Statutory Terms Supporting Notes (April 2024)'
@@ -111,6 +115,29 @@ describe('getGoldenPackProofData', () => {
     expect(northernIreland?.featuredEntries.map((entry) => entry.title)).toContain(
       'Northern Ireland Rent Book'
     );
+  });
+
+  it.each(regionalTenancySamples)('serves the current agreement sample for $title', async (sample) => {
+    const origin = 'https://landlordheaven.co.uk';
+    const href = getRegionalTenancySamplePdfHref(sample);
+    expect(href).toMatch(new RegExp(`^/api/golden-pack-samples/${sample.packKey}/${sample.documentType}\\?v=\\d+$`));
+
+    const redirect = await redirectRegionalSample(new Request(`${origin}/samples/regional/${sample.legacyFile}`), {
+      params: Promise.resolve({ file: sample.legacyFile }),
+    });
+    expect(redirect.status).toBe(307);
+    expect(redirect.headers.get('cache-control')).toBe('no-store');
+    expect(redirect.headers.get('location')).toBe(`${origin}${href}`);
+
+    const asset = getGoldenPackAsset(sample.packKey, sample.documentType, 'pdf');
+    expect(asset).not.toBeNull();
+    const pdf = await getSamplePdf(new Request(`${origin}${href}`), {
+      params: Promise.resolve({ packKey: sample.packKey, documentType: sample.documentType }),
+    });
+    expect(pdf.status).toBe(200);
+    expect(pdf.headers.get('content-type')).toBe('application/pdf');
+    const bytes = Buffer.from(await pdf.arrayBuffer());
+    expect(bytes.equals(readFileSync(asset!.absolutePath))).toBe(true);
   });
 
   it('resolves a whitelisted sample PDF asset from the golden pack manifest', () => {

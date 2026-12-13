@@ -465,6 +465,7 @@ const nextConfig = {
       './artifacts/update/Form_3A_guidance_for_landlords.pdf',
     ],
     '/api/golden-pack-samples/**': ['./artifacts/golden-packs/**/*'],
+    '/samples/regional/*': ['./artifacts/golden-packs/manifest.json', './artifacts/golden-packs/*/manifest.json'],
   },
   // Allow localhost for development
   allowedDevOrigins: ['localhost:5000', 'localhost:3000'],

@@ -7,6 +7,7 @@ import { UniversalHero } from '@/components/landing/UniversalHero';
 import { Container } from '@/components/ui/Container';
 import { getGoldenPackProofData } from '@/lib/marketing/golden-pack-proof';
 import { productSamplePages } from '@/lib/marketing/product-sample-pages';
+import { getRegionalTenancySamplePdfHref, regionalTenancySamples } from '@/lib/marketing/regional-tenancy-samples';
 import { PRODUCTS } from '@/lib/pricing/products';
 import { getCanonicalUrl } from '@/lib/seo';
 import {
@@ -51,37 +52,6 @@ const sampleDirectoryGroups = [
       'hmo-tenancy-agreement-example',
       'lodger-agreement-example',
     ],
-  },
-] as const;
-
-const regionalTenancySamples = [
-  {
-    jurisdiction: 'Wales',
-    title: 'Fixed-term Standard Occupation Contract',
-    description: 'Preview the generated Wales fixed-term contract before starting the Wales-specific wizard.',
-    sampleHref: '/samples/regional/wales-fixed-standard-occupation-contract-sample.pdf',
-    productHref: '/tenancy-agreements/wales',
-  },
-  {
-    jurisdiction: 'Wales',
-    title: 'Periodic Standard Occupation Contract',
-    description: 'Preview the generated Wales periodic contract and its jurisdiction-specific structure.',
-    sampleHref: '/samples/regional/wales-periodic-standard-occupation-contract-sample.pdf',
-    productHref: '/tenancy-agreements/wales',
-  },
-  {
-    jurisdiction: 'Scotland',
-    title: 'Standard Private Residential Tenancy',
-    description: 'Preview the generated open-ended Scotland PRT and supporting structure.',
-    sampleHref: '/samples/regional/scotland-prt-sample.pdf',
-    productHref: '/tenancy-agreements/scotland',
-  },
-  {
-    jurisdiction: 'Northern Ireland',
-    title: 'Standard Private Tenancy Agreement',
-    description: 'Preview the generated Northern Ireland agreement before using the regional wizard.',
-    sampleHref: '/samples/regional/northern-ireland-tenancy-agreement-sample.pdf',
-    productHref: '/tenancy-agreements/northern-ireland',
   },
 ] as const;
 
@@ -144,6 +114,10 @@ export const metadata: Metadata = {
 };
 
 export default function SamplesPage() {
+  const regionalSamples = regionalTenancySamples.map((sample) => ({
+    ...sample,
+    sampleHref: getRegionalTenancySamplePdfHref(sample),
+  }));
   const samplePacks = productSamplePages
     .map((config) => {
       const proof = getGoldenPackProofData(config.packKey);
@@ -264,13 +238,13 @@ export default function SamplesPage() {
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {regionalTenancySamples.map((sample) => (
-                <article key={sample.sampleHref} className="flex h-full flex-col rounded-2xl border border-[#e4d8fb] bg-white p-5 shadow-[0_12px_30px_rgba(67,44,126,0.06)]">
+              {regionalSamples.map((sample) => (
+                <article key={sample.packKey} className="flex h-full flex-col rounded-2xl border border-[#e4d8fb] bg-white p-5 shadow-[0_12px_30px_rgba(67,44,126,0.06)]">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6d28d9]">{sample.jurisdiction}</p>
                   <h3 className="mt-2 text-xl font-bold leading-tight text-[#1c1431]">{sample.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-[#5d5672]">{sample.description}</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                    <Link href={sample.sampleHref} target="_blank" className="inline-flex items-center justify-center rounded-lg bg-[#6d28d9] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5b21b6]">Open sample PDF</Link>
+                    {sample.sampleHref && <Link href={sample.sampleHref} target="_blank" className="inline-flex items-center justify-center rounded-lg bg-[#6d28d9] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5b21b6]">Open sample PDF</Link>}
                     <Link href={sample.productHref} className="inline-flex items-center justify-center rounded-lg border border-[#cbb7f5] px-4 py-2.5 text-sm font-semibold text-[#5b21b6] hover:bg-[#f7f2ff]">Create agreement</Link>
                   </div>
                 </article>

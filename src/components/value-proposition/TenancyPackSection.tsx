@@ -56,12 +56,12 @@ const REGIONAL_SAMPLE_PACKS: Partial<
     {
       key: 'wales_fixed_standard_occupation_contract',
       title: 'Fixed-Term Standard Occupation Contract sample',
-      description: 'Inspect the generated 35-page fixed-term contract and its Wales-specific inventory and compliance documents.',
+      description: 'Inspect the generated fixed-term contract and its Wales-specific inventory and compliance documents.',
     },
     {
       key: 'wales_periodic_standard_occupation_contract',
       title: 'Periodic Standard Occupation Contract sample',
-      description: 'Inspect the generated 40-page periodic contract and its Wales-specific inventory and compliance documents.',
+      description: 'Inspect the generated periodic contract and its Wales-specific inventory and compliance documents.',
     },
   ],
   scotland: [
