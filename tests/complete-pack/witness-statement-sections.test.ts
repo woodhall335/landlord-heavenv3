@@ -39,7 +39,8 @@ describe("Witness Statement Sections Builder", () => {
     expect(statement.timeline).not.toContain("August 2026");
     expect(statement.evidence_references).toContain("The exact notice and any attachments delivered to the tenant");
     expect(statement.evidence_references).not.toContain("Completed Form N215");
-    expect(statement.grounds_summary).toContain("the rules that applied to it");
+    expect(statement.grounds_summary).toContain("Ground 8");
+    expect(statement.grounds_summary).not.toContain("Check the grounds on the actual notice");
     expect(statement.grounds_summary).not.toContain("3 months' rent");
   });
 

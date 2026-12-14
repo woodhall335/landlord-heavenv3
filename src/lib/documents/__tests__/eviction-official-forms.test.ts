@@ -363,7 +363,7 @@ describe('England eviction official forms', () => {
       fillN5Form(data, options).then(getFieldMap),
       fillN119Form(data, options).then(getFieldMap),
     ]);
-    expect(getFieldByNamePart(n119, '5. The following steps')).toContain('reports serving a Section 8 notice on 29 April 2026');
+    expect(getFieldByNamePart(n119, '5. The following steps')).toBe('The claimant reports serving a Section 8 notice on 29 April 2026 by Email.');
     expect(getFieldByNamePart(n119, '6. Other type of notice')).toBe('Reported Section 8 notice');
     expect(getFieldByNamePart(n119, '6. Day and month notice served')).toBe('');
     const circumstances = String(getFieldByNamePart(n119, '7. The following information'));
@@ -379,6 +379,7 @@ describe('England eviction official forms', () => {
       notice_already_served: false,
     }, options));
     expect(getFieldByNamePart(awaitingService, '5. The following steps')).toContain('A Form 3A has been prepared.');
+    expect(getFieldByNamePart(awaitingService, '6. Other type of notice')).toBe('');
     expect(getFieldByNamePart(awaitingService, '6. Day and month notice served')).toBe('');
   });
 

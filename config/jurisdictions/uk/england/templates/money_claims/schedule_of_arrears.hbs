@@ -285,7 +285,7 @@
   {{/if}}
   <dl class="lh-ledger-metrics">
     <div class="lh-ledger-balance">
-      <dt>Total arrears claimed</dt>
+      <dt>{{#if court_evidence}}Balance shown in this schedule{{else}}Total arrears claimed{{/if}}</dt>
       <dd>{{currency arrears_total}}</dd>
     </div>
     <div>
@@ -349,7 +349,7 @@
     </tr>
     {{/each}}
     <tr class="total-row">
-      <td colspan="4"><strong>Total Arrears Outstanding</strong></td>
+      <td colspan="4"><strong>{{#if court_evidence}}Balance shown in this schedule{{else}}Total Arrears Outstanding{{/if}}</strong></td>
       <td class="amount"><strong>{{currency arrears_total}}</strong></td>
       <td class="amount"><strong>{{currency arrears_total}}</strong></td>
     </tr>
@@ -368,6 +368,7 @@
 {{/if}}
 
 <!-- Calculation and evidence notes -->
+{{#unless court_evidence}}
 <div class="info-box arrears-notes">
   <p><strong>Payment Allocation Method:</strong>
   {{#if arrears_schedule_is_summary}}
@@ -378,13 +379,14 @@
   </p>
   <p><strong>Evidence Requirements:</strong> Attach proof of payments received, bank statements, and rent ledgers behind this schedule. The County Court expects the arrears figure to be supported by clear tenancy and rent-account evidence.</p>
 </div>
+{{/unless}}
 
 <!-- Footer -->
 <div class="doc-footer">
   <p><strong>Generated:</strong> {{format_date generation_date "long"}}</p>
   {{#unless clean_output}}
   <p><strong>{{#if pack_context_label}}{{pack_context_label}}{{else}}Landlord Heaven Possession Pack{{/if}}</strong> | England</p>
-  <p><em>{{#if schedule_role_note}}{{schedule_role_note}}{{else}}This schedule supports the money claim for rent arrears.{{/if}}</em></p>
+  {{#unless court_evidence}}<p><em>{{#if schedule_role_note}}{{schedule_role_note}}{{else}}This schedule supports the money claim for rent arrears.{{/if}}</em></p>{{/unless}}
   {{/unless}}
 </div>
 

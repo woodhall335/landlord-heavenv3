@@ -1491,7 +1491,7 @@ export function buildEnglandPossessionDraftingModel(data: DraftingInput): Englan
     ...groundsBridgeParagraphs,
     buildNoticeTimelineSentence(data),
     userNarrative && !isThinEnglandNarrative(userNarrative) ? userNarrative : '',
-    userNarrative && isThinEnglandNarrative(userNarrative) ? `Additional case detail supplied by the landlord: ${userNarrative}` : '',
+    userNarrative && isThinEnglandNarrative(userNarrative) ? `Additional particulars: ${userNarrative}` : '',
   ]);
 
   const n119ReasonParagraphs = dedupeParagraphs([

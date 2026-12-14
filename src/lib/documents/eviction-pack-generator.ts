@@ -3638,7 +3638,7 @@ export async function generateCompleteEvictionPack(
             landlord_full_name: evictionCase.landlord_full_name,
             landlord_2_name: evictionCase.landlord_2_name,
             // Reference and arrears data
-            claimant_reference: wizardFacts?.claimant_reference || evictionCase.case_id,
+            claimant_reference: wizardFacts?.claimant_reference,
             arrears_schedule: arrearsData.arrears_schedule,
             arrears_total: arrearsData.arrears_total,
             // Schedule and notice dates
@@ -3662,14 +3662,10 @@ export async function generateCompleteEvictionPack(
             // Add generation date (legacy alias)
             generated_date: today,
             pack_context_label: 'Stage 2: Section 8 Court & Possession Pack',
-            arrears_position_heading: 'Rent Account at Generation',
-            arrears_position_note: reportedServedNotice
-              ? 'This is the rent account recorded in the case. Reconcile it against the payment ledger and the arrears stated on the notice actually sent before relying on it.'
-              : 'Check this schedule against the payment ledger and update the balance before issuing or attending a hearing.',
+            court_evidence: true,
+            arrears_position_heading: 'Rent Account Summary',
             periods_missed: periodsMissed,
             schedule_calculation_notes: scheduleCalculationNotes,
-            schedule_role_note:
-              'This schedule supports the arrears grounds, the witness evidence, and the court claim materials.',
           },
           isPreview: false,
           outputFormat: 'both',

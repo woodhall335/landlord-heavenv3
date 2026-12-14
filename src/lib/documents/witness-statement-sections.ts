@@ -461,10 +461,7 @@ function buildGroundsForPossession(
   const groundsList = grounds.join(' and ');
   lines.push(`I am seeking possession of the property relying on ${groundsList} of Schedule 2 to the Housing Act 1988.`);
   if (input.notice.reported_service && input.notice.served_date && Date.parse(input.notice.served_date) < Date.UTC(2026, 4, 1)) {
-    return paragraphsToHtml([
-      lines[0],
-      'The recorded service date is before 1 May 2026. Check the grounds on the actual notice and the rules that applied to it before relying on this statement.',
-    ]) || '';
+    return lines[0];
   }
 
   // Ground 8 specific content
@@ -523,7 +520,7 @@ function buildGroundsForPossession(
 
     // Reference to Schedule of Arrears
     lines.push('');
-    lines.push(`A detailed Schedule of Arrears${scheduleExhibit ? ` (Exhibit ${scheduleExhibit.label})` : ''} showing the period-by-period breakdown of rent due and payments received is attached to this pack.`);
+    lines.push(`I refer to the Schedule of Arrears${scheduleExhibit ? ` (Exhibit ${scheduleExhibit.label})` : ''}, which sets out the rent due and payments received for each period.`);
 
     // Commitment to provide updated schedule (Ground 8 proof requirement #3)
     lines.push('');
@@ -788,7 +785,7 @@ function buildRentArrearsNarrative(
   }
 
   const scheduleExhibit = getExhibitByKey(exhibits, 'schedule_of_arrears');
-  lines.push(`A detailed Schedule of Arrears${scheduleExhibit ? ` (Exhibit ${scheduleExhibit.label})` : ''} is attached to this pack, showing the period-by-period breakdown of rent due, payments received, and the running balance of arrears.`);
+  lines.push(`I refer to the Schedule of Arrears${scheduleExhibit ? ` (Exhibit ${scheduleExhibit.label})` : ''}, which sets out the rent due, payments received and running balance for each period.`);
   const lastRentDueDate = (input.arrears.items ?? []).reduce((latest, item) => {
     const dueDate = item.due_date || item.period_start;
     return /^\d{4}-\d{2}-\d{2}$/.test(dueDate) && dueDate > latest ? dueDate : latest;

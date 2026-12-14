@@ -2792,7 +2792,7 @@ export async function fillN119Form(data: CaseData, options: FormFillerOptions = 
   // For Section 21 cases, we use "Section 21 Notice"
 
   // Determine notice type based on claim type
-  const noticeType = section8CourtPackCalculation?.q6Text || (workingData.claim_type === 'section_8'
+  const noticeType = section8CourtPackCalculation?.q6Text ?? (workingData.claim_type === 'section_8'
     ? workingData.jurisdiction === 'england'
       ? 'Notice seeking possession (Form 3A)'
       : 'Notice seeking possession'

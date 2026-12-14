@@ -575,21 +575,21 @@ export async function buildEnglandSection8CourtPackCalculation(params: {
 
   const q4aText =
     hasGround8 || hasGround10
-      ? `The defendant has failed to pay rent as required under the tenancy agreement. The rent account supplied for this draft records arrears of ${formatSterling(totalArrears)}. See the attached Schedule of Arrears.`
+      ? `The defendant has failed to pay rent as required under the tenancy agreement. The schedule of arrears records a balance of ${formatSterling(totalArrears)}.`
       : buildStatutoryGroundsText(groundCodes);
 
   const q5Text = reportedNotice
-    ? `The claimant reports serving a Section 8 notice${recordedServiceDate ? ` on ${formatUKLegalDate(recordedServiceDate)}` : ''}${rawServiceMethod ? ` by ${serviceMethodText}` : ''}. Check the original notice, proof of service and filing deadline before filing.`
+    ? `The claimant reports serving a Section 8 notice${recordedServiceDate ? ` on ${formatUKLegalDate(recordedServiceDate)}` : ''}${rawServiceMethod ? ` by ${serviceMethodText}` : ''}.`
     : pendingService
-      ? 'A Form 3A has been prepared. Record actual service and check the applicable filing dates before filing.'
+      ? 'A Form 3A has been prepared.'
       : `A Form 3A notice seeking possession was served on the defendant on ${formatUKLegalDate(rawServiceDate)} by ${serviceMethodText}. The notice expires on ${formatUKLegalDate(noticeExpiryDate)}.`;
   const q6Text = reportedNotice
     ? 'Reported Section 8 notice'
     : pendingService
-      ? 'Service to be completed'
+      ? ''
       : `Form 3A notice served on ${formatUKLegalDate(rawServiceDate)} with an expiry date of ${formatUKLegalDate(noticeExpiryDate)}.`;
   const q7Text = buildQ7DefendantCircumstances(sources);
-  const q8Text = `The claimant is a private individual landlord acting without legal representation. The claimant asks the court to take into account the arrears of ${formatSterling(totalArrears)} shown in the rent account supplied for this draft.`;
+  const q8Text = `The claimant asks the court to take into account the total arrears of ${formatSterling(totalArrears)} shown in the rent account.`;
 
   const conflicts: EnglandSection8ConsistencyConflict[] = [];
   const arrearsAtNoticeDate = totalArrears;

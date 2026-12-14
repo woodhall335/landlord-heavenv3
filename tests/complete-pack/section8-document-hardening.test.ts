@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFTextField } from 'pdf-lib';
 
 import {
   generateCompleteEvictionPack,
@@ -285,6 +285,30 @@ describe('Section 8 document hardening', () => {
     expect(toPlainText(getHtml(pack, 'what_happens_next'))).toContain(
       'Wait to file the claim until the required checks are complete.',
     );
+    expect(toPlainText(getHtml(pack, 'service_instructions'))).toContain('signed notice and any attachments the tenant received');
+
+    const courtForms = ['n5_claim', 'n119_particulars'];
+    const courtEvidence = ['witness_statement', 'arrears_schedule', 'court_bundle_index'];
+    for (const type of [...courtForms, ...courtEvidence]) {
+      expect(pack.documents.some((doc) => doc.document_type === type && doc.pdf), type).toBe(true);
+    }
+    for (const doc of pack.documents) {
+      let text = toPlainText(doc.html || '');
+      if (courtForms.includes(doc.document_type) && doc.pdf) {
+        const pdf = await PDFDocument.load(doc.pdf);
+        text = pdf.getForm().getFields()
+          .filter((field): field is PDFTextField => field instanceof PDFTextField)
+          .map((field) => field.getText() || '')
+          .join(' ');
+      }
+      expectNoDebugLeakage(text);
+      expect(text, doc.document_type).not.toMatch(/\[(?:insert|enter|describe|add)\b/i);
+      if ([...courtForms, ...courtEvidence].includes(doc.document_type)) {
+        expect(text, doc.document_type).not.toMatch(
+          /check the original notice|verify before signing|supplied for this draft|check the grounds on the actual notice|amend the statement|reconcile it against the payment ledger|notice evidence to supply|bundle preparation notes|attach proof of payments/i,
+        );
+      }
+    }
     expect(pack.documents.map((doc) => doc.document_type)).not.toContain('section8_notice');
   }, 120000);
 
@@ -380,25 +404,28 @@ describe('Section 8 document hardening', () => {
   });
 
   it('distinguishes unknown compliance data from confirmed Section 8 failures', async () => {
-    const complianceChecklist = await generateDocument({
-      templatePath: 'uk/england/templates/eviction/compliance_checklist.hbs',
-      data: {
-        selected_notice_route: 'section_8',
-        notice_name: 'Form 3A notice',
-        property_address: '16 Willow Mews, York, YO24 3HX',
-        tenancy_start_date: '2024-01-01',
-        current_date: '2026-04-06',
-        clean_output: true,
+    const pack = await generateCompleteEvictionPack(buildEnglandSection8CompletePackFacts({
+      overrides: {
+        notice_already_served: true,
+        total_arrears: 3600,
+        rent_arrears_amount: 3600,
+        arrears_items: buildArrearsItems(3),
+        deposit_protected: undefined,
+        deposit_protection_date: undefined,
+        deposit_scheme_name: undefined,
+        prescribed_info_served: undefined,
+        prescribed_info_given: undefined,
+        prescribed_information_date: undefined,
+        how_to_rent_provided: undefined,
+        how_to_rent_date: undefined,
       },
-      isPreview: false,
-      outputFormat: 'html',
-    });
-    const complianceText = toPlainText(complianceChecklist.html);
+    }));
+    const complianceText = toPlainText(getHtml(pack, 'court_readiness_status'));
 
-    expect(complianceText).toContain('Deposit protection status is not confirmed in the current pack data');
-    expect(complianceText).toContain('How to Rent service is not confirmed in the current pack data');
+    expect(complianceText).toContain('Deposit protection status is not confirmed in the answers provided');
+    expect(complianceText).toContain('How to Rent record not confirmed');
     expect(complianceText).not.toContain('The deposit is not recorded as protected in an approved scheme');
-  });
+  }, 120000);
 
   it(
     'renders non-arrears England packs without arrears-centric bundle or hearing language',
