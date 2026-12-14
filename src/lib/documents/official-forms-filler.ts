@@ -44,6 +44,7 @@ import {
   buildN119StepsTakenText,
 } from '@/lib/england-possession/pack-drafting';
 import { toWinAnsiFormFieldText } from './pdf-safe-text';
+import { fillN119Narrative } from './n119-continuation';
 // Note: flattenPdf import removed - official forms should NEVER be flattened
 // to preserve user editability for final adjustments before court submission
 
@@ -2735,11 +2736,9 @@ export async function fillN119Form(data: CaseData, options: FormFillerOptions = 
   // Q4(b) - Other Breach Details
   // Use deterministic post-2026 drafting so the field is never silently blank
   // for arrears-only claims and still reflects any non-rent grounds where present.
-  const reasonBText = buildN119OtherBreachDetailsText(workingData);
+  const reasonBText = buildN119OtherBreachDetailsText(workingData) || workingData.other_breach_details;
   if (reasonBText) {
-    setTextOptional(form, N119_FIELDS.REASON_B, reasonBText, ctx);
-  } else if (workingData.other_breach_details) {
-    setTextOptional(form, N119_FIELDS.REASON_B, workingData.other_breach_details, ctx);
+    await fillN119Narrative(pdfDoc, N119_FIELDS.REASON_B, '4(b)', reasonBText, workingData);
   }
 
   // Q4(c) - Statutory Grounds
@@ -2835,7 +2834,7 @@ export async function fillN119Form(data: CaseData, options: FormFillerOptions = 
 
   const defendantCircumstances = section8CourtPackCalculation?.q7Text || buildN119DefendantCircumstancesText(workingData);
   if (defendantCircumstances) {
-    setTextOptional(form, N119_FIELDS.DEFENDANT_CIRCUMSTANCES, defendantCircumstances, ctx);
+    await fillN119Narrative(pdfDoc, N119_FIELDS.DEFENDANT_CIRCUMSTANCES, '7', defendantCircumstances, workingData);
   }
 
   const financialInfo = section8CourtPackCalculation?.q8Text || buildN119FinancialInfoText(workingData);

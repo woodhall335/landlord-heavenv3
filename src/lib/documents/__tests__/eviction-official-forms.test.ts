@@ -311,6 +311,42 @@ describe('England eviction official forms', () => {
     expect(reasonC).toContain('Ground 8');
 
     expectAutoFieldsPopulated(fields, N119_FIELD_MATRIX.autoFields, 'N119');
+    expect([...fields.keys()].some((name) => name.startsWith('N119 continuation'))).toBe(false);
+  });
+
+  it('preserves long answers to questions 4(b) and 7 on editable continuation pages', async () => {
+    const otherBreaches = Array.from({ length: 84 }, (_, index) =>
+      `Incident ${index + 1} was recorded in the claimant's log and reported to the managing agent.`,
+    ).join(' ');
+    const defendantCircumstances = Array.from({ length: 19 }, (_, index) =>
+      `Update ${index + 1} records that the defendant advised the claimant about a delay in receiving benefits.`,
+    ).join(' ');
+
+    const pdf = await PDFDocument.load(await fillN119Form({
+      ...BASE_CASE_DATA,
+      other_breach_details: otherBreaches,
+      tenant_vulnerability_details: defendantCircumstances,
+    }));
+    const form = pdf.getForm();
+
+    expect(form.getTextField('4. (b) The reason the claimant is asking for possession is:').getText())
+      .toBe('See the attached N119 continuation for question 4(b).');
+    expect(form.getTextField('7. The following information is known about the defendant’s circumstances:').getText())
+      .toBe('See the attached N119 continuation for question 7.');
+
+    const breachContinuation = form.getFields()
+      .filter((field) => field.getName().startsWith('N119 continuation 4(b) page '))
+      .map((field) => form.getTextField(field.getName()));
+    const circumstancesContinuation = form.getTextField('N119 continuation 7 page 1');
+    expect(breachContinuation.length).toBeGreaterThan(1);
+    expect(breachContinuation.map((field) => field.getText()).join(' ').replace(/\s+/g, ' '))
+      .toBe(otherBreaches);
+    expect(circumstancesContinuation.getText()?.replace(/\s+/g, ' ')).toContain(defendantCircumstances);
+    for (const field of [...breachContinuation, circumstancesContinuation]) {
+      expect(field.isReadOnly()).toBe(false);
+      expect(field.acroField.getWidgets()[0].getAppearances()?.normal).toBeDefined();
+    }
+    expect(pdf.getPageCount()).toBe(5 + breachContinuation.length + 1);
   });
 
   it('leaves only explicitly classified non-auto blanks on the generated N119 sample', async () => {
