@@ -1082,15 +1082,15 @@ function buildPackRiskLine(_supportProfile?: EnglandGroundSupportProfile): strin
 
 function buildPackStatusLabel(
   stage: EnglandSection8PackStage,
-  items: ComplianceStatusItem[],
+  primaryItem: ComplianceStatusItem | null,
+  reportedServedNotice: boolean,
 ): string {
-  const hasCritical = items.some((item) => item.severity === 'critical');
-  if (hasCritical) {
-    return stage === 'stage1' ? 'DO NOT SERVE - CASE MAY FAIL' : 'DO NOT ISSUE - CASE MAY FAIL';
+  if (primaryItem?.severity === 'critical') {
+    if (stage === 'stage1') return 'Review required before serving';
+    return reportedServedNotice ? 'Notice review required before filing' : 'Review required before filing';
   }
 
-  const hasRisk = items.some((item) => item.severity === 'risk');
-  if (hasRisk) {
+  if (primaryItem?.severity === 'risk') {
     return stage === 'stage1'
       ? 'REVIEW RISKS BEFORE SERVICE'
       : 'REVIEW RISKS BEFORE ISSUE';
@@ -1454,7 +1454,7 @@ function buildEnglandSection8PackSummaryData(params: {
       : 'Case Summary — Stage 2 Court & Possession';
   const primaryStatusItem = buildPrimaryStatusItem(complianceStatusItems);
   const filingOnHold = stage === 'stage2' && primaryStatusItem?.severity === 'critical';
-  const statusLabel = buildPackStatusLabel(stage, complianceStatusItems);
+  const statusLabel = buildPackStatusLabel(stage, primaryStatusItem, reportedServedNotice);
   const isSection8CourtGuide = stage === 'stage2' && evictionCase.jurisdiction === 'england'
     && evictionCase.case_type !== 'no_fault' && evictionCase.grounds.length > 0;
   const unresolvedChecks = [
@@ -1481,8 +1481,15 @@ function buildEnglandSection8PackSummaryData(params: {
       }
     : undefined;
   const nextSteps = buildPackNextSteps(stage, noticeExpiryDate, supportProfile);
-  if (filingOnHold) {
-    nextSteps[0] = { step: '1', title: primaryStatusItem.title, detail: primaryStatusItem.action || 'Resolve this check before filing.' };
+  if (primaryStatusItem?.severity === 'critical') {
+    const pauseInstruction = stage === 'stage1'
+      ? 'Wait to serve the notice until the required checks are complete.'
+      : 'Wait to file the claim until the required checks are complete.';
+    nextSteps[0] = {
+      step: '1',
+      title: primaryStatusItem.title,
+      detail: [primaryStatusItem.action, pauseInstruction].filter(Boolean).join(' '),
+    };
   }
 
   return {
@@ -1545,7 +1552,9 @@ function buildEnglandSection8PackSummaryData(params: {
     filing_on_hold: filingOnHold,
     key_risk_titles: buildTopRiskTitles(complianceStatusItems),
     what_this_pack_does: buildPackOutcomeBullets(stage, supportProfile),
-    next_step_text: filingOnHold ? nextSteps[0].detail : buildPackNextStep(stage, noticeExpiryDate),
+    next_step_text: primaryStatusItem?.severity === 'critical'
+      ? nextSteps[0].detail
+      : buildPackNextStep(stage, noticeExpiryDate),
     next_steps: nextSteps,
   };
 }

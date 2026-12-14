@@ -125,6 +125,7 @@ describe('Section 8 document hardening', () => {
       const serviceInstructions = getHtml(pack, 'service_instructions');
       const validityChecklist = getHtml(pack, 'validity_checklist');
       const complianceDeclaration = getHtml(pack, 'compliance_declaration');
+      const noticeSummaryText = toPlainText(getHtml(pack, 'case_summary'));
       const serviceText = toPlainText(serviceInstructions);
       const checklistText = toPlainText(validityChecklist);
       const expiryDate = extractLabeledDate(serviceText, 'Notice expiry date');
@@ -141,8 +142,11 @@ describe('Section 8 document hardening', () => {
       expect(checklistText).toContain('Earliest proceedings date');
 
       expect(complianceDeclaration).toContain('Form 3A notice');
-      expect(complianceDeclaration).toContain('Significant risk');
+      expect(complianceDeclaration).toContain('Prescribed information not confirmed');
       expect(complianceDeclaration).toContain('This does not automatically invalidate a Section 8 notice');
+      expect(noticeSummaryText).toContain('Review required before serving');
+      expect(noticeSummaryText).toContain('Wait to serve the notice until the required checks are complete.');
+      expect(noticeSummaryText).not.toMatch(/DO NOT SERVE|CASE MAY FAIL/i);
 
       expect(noticeHtml).not.toContain('<label>Telephone</label>');
       expect((noticeHtml.match(/class="signatory-block/g) || []).length).toBe(1);
@@ -271,12 +275,16 @@ describe('Section 8 document hardening', () => {
 
     for (const type of ['court_readiness_status', 'court_filing_guide', 'evidence_checklist', 'hearing_checklist']) {
       const text = toPlainText(getHtml(pack, type));
-      expect(text).toContain('DO NOT ISSUE');
+      expect(text).toContain('Notice review required before filing');
+      expect(text).not.toMatch(/DO NOT ISSUE - CASE MAY FAIL/i);
       expect(text).toContain('Service date reported 29 April 2026');
       expect(text).toContain('31 July 2026');
       expect(text).not.toContain('29 August 2026');
     }
     expect(toPlainText(getHtml(pack, 'court_filing_guide'))).toContain('Documents to assemble while issue is on hold');
+    expect(toPlainText(getHtml(pack, 'what_happens_next'))).toContain(
+      'Wait to file the claim until the required checks are complete.',
+    );
     expect(pack.documents.map((doc) => doc.document_type)).not.toContain('section8_notice');
   }, 120000);
 
