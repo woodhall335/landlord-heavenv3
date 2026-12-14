@@ -1327,14 +1327,13 @@ export async function fulfillOrder({
   const primaryFulfillmentProduct = fulfillmentProducts[0] || primaryRequestedProductType;
 
   // ==========================================================================
-  // SECTION 8 COMPLETE PACK: Auto-normalize signature_date to notice_expiry_date
-  // This ensures existing paid cases can regenerate successfully.
-  // The signature date MUST be >= notice_expiry_date for Section 8 court forms.
+  // Retain legacy date handling outside the England Section 8 pack.
+  // England court forms are generated unsigned and dated by the actual signer.
   // ==========================================================================
   const isSection8Route = route === 'section_8' || route === 'section8_notice';
   const isCompletePack = primaryFulfillmentProduct === 'complete_pack';
 
-  if (isSection8Route && isCompletePack) {
+  if (jurisdiction !== 'england' && isSection8Route && isCompletePack) {
     const noticeExpiryDate = wizardFacts.notice_expiry_date ||
                               wizardFacts.expiry_date ||
                               wizardFacts.notice?.expiry_date;

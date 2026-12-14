@@ -108,11 +108,23 @@ function cleanCaseText(value: any): string {
     .replace(/\s+/g, ' ')
     .trim();
 
+  // Remove the entire sentence containing a drafting prompt. Keep punctuation
+  // inside the prompt from splitting it into fragments that look like evidence.
+  text = text.replace(/\[(?:insert|enter|describe|add)\b[^\]]*\]/gi, '[unfilled drafting prompt]');
+  if (text.includes('[unfilled drafting prompt]')) {
+    text = text.replace(
+      /\bThe tenant has been identified as having vulnerabilities that may impact their ability to comply with tenancy obligations\.\s+Specific vulnerabilities include\s+\[unfilled drafting prompt\]\.?\s*(?:These factors may affect the tenant['’]s capacity to maintain regular rent payments and adhere to the terms of the tenancy agreement\.\s*)?/gi,
+      '',
+    );
+  }
   const sentences = text.match(/[^.!?]+[.!?]?/g) || [text];
   const cleanedSentences = sentences
     .map((sentence) => sentence.trim())
     .filter(Boolean)
-    .filter((sentence) => !INSTRUCTIONAL_PATTERNS.some((pattern) => pattern.test(sentence)));
+    .filter((sentence) =>
+      !sentence.includes('[unfilled drafting prompt]') &&
+      !INSTRUCTIONAL_PATTERNS.some((pattern) => pattern.test(sentence)),
+    );
 
   return dedupeTextFragments(cleanedSentences).join(' ').replace(/\s+/g, ' ').trim();
 }

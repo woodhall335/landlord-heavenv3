@@ -28,7 +28,7 @@ export interface EnglandSection8ConsistencyConflict {
 
 export interface EnglandSection8ValidationCheck {
   key: string;
-  status: 'passed' | 'failed';
+  status: 'passed' | 'failed' | 'review_required';
   message: string;
   documents?: string[];
 }
@@ -489,8 +489,11 @@ export async function buildEnglandSection8CourtPackCalculation(params: {
   const caseData = params.caseData || {};
   const evictionCase = params.evictionCase || {};
   const sources: SourceRecord[] = [wizardFacts, caseData, evictionCase];
+  const servedAnswer = sources.find((source) => typeof source?.notice_already_served === 'boolean')?.notice_already_served;
+  const reportedNotice = servedAnswer === true;
+  const pendingService = servedAnswer === false;
 
-  const rawServiceDate =
+  const recordedServiceDate =
     resolveStringField(
       sources,
       'notice_service_date',
@@ -499,7 +502,8 @@ export async function buildEnglandSection8CourtPackCalculation(params: {
       'notice_date',
       'notice.notice_date',
       'notice.service_date',
-    ) || new Date().toISOString().split('T')[0];
+    );
+  const rawServiceDate = recordedServiceDate || new Date().toISOString().split('T')[0];
 
   const rawServiceMethod =
     resolveNoticeServiceMethod(wizardFacts as any) ||
@@ -571,13 +575,21 @@ export async function buildEnglandSection8CourtPackCalculation(params: {
 
   const q4aText =
     hasGround8 || hasGround10
-      ? `The defendant has failed to pay rent as required under the tenancy agreement. The total arrears as at ${formatUKLegalDate(rawServiceDate)} stand at ${formatSterling(totalArrears)}. Full details are set out in the attached Schedule of Arrears (Exhibit TM1).`
+      ? `The defendant has failed to pay rent as required under the tenancy agreement. The rent account supplied for this draft records arrears of ${formatSterling(totalArrears)}. See the attached Schedule of Arrears.`
       : buildStatutoryGroundsText(groundCodes);
 
-  const q5Text = `A Form 3A notice seeking possession was served on the defendant on ${formatUKLegalDate(rawServiceDate)} by ${serviceMethodText}. The notice expires on ${formatUKLegalDate(noticeExpiryDate)}.`;
-  const q6Text = `Form 3A notice served on ${formatUKLegalDate(rawServiceDate)} with an expiry date of ${formatUKLegalDate(noticeExpiryDate)}.`;
+  const q5Text = reportedNotice
+    ? `The claimant reports serving a Section 8 notice${recordedServiceDate ? ` on ${formatUKLegalDate(recordedServiceDate)}` : ''}${rawServiceMethod ? ` by ${serviceMethodText}` : ''}. Check the original notice, proof of service and filing deadline before filing.`
+    : pendingService
+      ? 'A Form 3A has been prepared. Record actual service and check the applicable filing dates before filing.'
+      : `A Form 3A notice seeking possession was served on the defendant on ${formatUKLegalDate(rawServiceDate)} by ${serviceMethodText}. The notice expires on ${formatUKLegalDate(noticeExpiryDate)}.`;
+  const q6Text = reportedNotice
+    ? 'Reported Section 8 notice'
+    : pendingService
+      ? 'Service to be completed'
+      : `Form 3A notice served on ${formatUKLegalDate(rawServiceDate)} with an expiry date of ${formatUKLegalDate(noticeExpiryDate)}.`;
   const q7Text = buildQ7DefendantCircumstances(sources);
-  const q8Text = `The claimant is a private individual landlord acting without legal representation. The claimant asks the court to take into account the sustained non-payment of rent since ${formatUKLegalDate(firstUnpaidPeriodStart || rawServiceDate)} and the total arrears of ${formatSterling(totalArrears)} now outstanding.`;
+  const q8Text = `The claimant is a private individual landlord acting without legal representation. The claimant asks the court to take into account the arrears of ${formatSterling(totalArrears)} shown in the rent account supplied for this draft.`;
 
   const conflicts: EnglandSection8ConsistencyConflict[] = [];
   const arrearsAtNoticeDate = totalArrears;
@@ -599,10 +611,12 @@ export async function buildEnglandSection8CourtPackCalculation(params: {
     },
     {
       key: 'minimum_notice_period',
-      status: minimumNoticeSatisfied ? 'passed' : 'failed',
-      message: minimumNoticeSatisfied
-        ? `Minimum notice period is satisfied from deemed service (${formatUKLegalDate(deemedServiceDate)}).`
-        : `Earliest proceedings date falls before the required minimum notice date of ${formatUKLegalDate(toISODate(minimumNoticeDate))}.`,
+      status: servedAnswer !== undefined ? 'review_required' : minimumNoticeSatisfied ? 'passed' : 'failed',
+      message: servedAnswer !== undefined
+        ? 'The minimum notice period and filing deadline must be checked against the notice actually served.'
+        : minimumNoticeSatisfied
+          ? `Minimum notice period is satisfied from deemed service (${formatUKLegalDate(deemedServiceDate)}).`
+          : `Earliest proceedings date falls before the required minimum notice date of ${formatUKLegalDate(toISODate(minimumNoticeDate))}.`,
       documents: ['Form 3A', 'N215', 'N5', 'N119'],
     },
   ];

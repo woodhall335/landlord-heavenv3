@@ -349,6 +349,39 @@ describe('England eviction official forms', () => {
     expect(pdf.getPageCount()).toBe(5 + breachContinuation.length + 1);
   });
 
+  it('leaves reported old notice facts and court signatures unconfirmed in a draft pack', async () => {
+    const data = {
+      ...BASE_CASE_DATA,
+      notice_already_served: true,
+      section_8_notice_date: '2026-04-29',
+      notice_served_date: '2026-04-29',
+      notice_service_method: 'email',
+      tenant_vulnerability_details: 'The tenant has been identified as having vulnerabilities that may impact their ability to comply with tenancy obligations. Specific vulnerabilities include [insert known vulnerabilities, e.g. health issues]. The tenant has requested written correspondence.',
+    };
+    const options = { leaveStatementUnsigned: true };
+    const [n5, n119] = await Promise.all([
+      fillN5Form(data, options).then(getFieldMap),
+      fillN119Form(data, options).then(getFieldMap),
+    ]);
+    expect(getFieldByNamePart(n119, '5. The following steps')).toContain('reports serving a Section 8 notice on 29 April 2026');
+    expect(getFieldByNamePart(n119, '6. Other type of notice')).toBe('Reported Section 8 notice');
+    expect(getFieldByNamePart(n119, '6. Day and month notice served')).toBe('');
+    const circumstances = String(getFieldByNamePart(n119, '7. The following information'));
+    expect(circumstances).toContain('requested written correspondence');
+    expect(circumstances).not.toMatch(/\[insert|identified as having vulnerabilities|health issues/);
+    for (const fields of [n5, n119]) {
+      expect(fields.get('Statement of Truth signature box')).toBe('');
+      expect(getFieldByNamePart(fields, 'statement of truth is signed - dd')).toBe('');
+    }
+
+    const awaitingService = await getFieldMap(await fillN119Form({
+      ...BASE_CASE_DATA,
+      notice_already_served: false,
+    }, options));
+    expect(getFieldByNamePart(awaitingService, '5. The following steps')).toContain('A Form 3A has been prepared.');
+    expect(getFieldByNamePart(awaitingService, '6. Day and month notice served')).toBe('');
+  });
+
   it('leaves only explicitly classified non-auto blanks on the generated N119 sample', async () => {
     const pdfBytes = await fillN119Form(BASE_CASE_DATA);
     const fields = await getFieldMap(pdfBytes);

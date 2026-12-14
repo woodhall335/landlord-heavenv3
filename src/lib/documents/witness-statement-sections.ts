@@ -510,8 +510,7 @@ function buildGroundsForPossession(
     // Arrears at statement date (Ground 8 proof requirement #2)
     if (arrearsAtStatement > 0) {
       lines.push('');
-      const statementDate = input.signing?.signature_date || new Date().toISOString().split('T')[0];
-      let arrearsStatement = `As at the date of this statement (${formatUKDate(statementDate)}), the total rent arrears amount to ${formatCurrency(arrearsAtStatement)}`;
+      let arrearsStatement = `The rent account used for this statement records arrears of ${formatCurrency(arrearsAtStatement)}`;
       if (arrearsMonths > 0) {
         const periodEquivalent = formatArrearsPeriodEquivalent(arrearsMonths);
         if (periodEquivalent) {
@@ -772,7 +771,7 @@ function buildRentArrearsNarrative(
   const totalArrears = formatCurrency(input.arrears.total_arrears);
   const arrearsMonths = input.arrears.arrears_months || 0;
 
-  lines.push(`The tenant has failed to pay rent as required under the terms of the tenancy agreement. As at the date of this statement, the total arrears amount to ${totalArrears}.`);
+  lines.push(`The rent account used for this statement records arrears of ${totalArrears}.`);
 
   if (arrearsMonths > 0) {
     const periodEquivalent = formatArrearsPeriodEquivalent(arrearsMonths, {
@@ -790,6 +789,13 @@ function buildRentArrearsNarrative(
 
   const scheduleExhibit = getExhibitByKey(exhibits, 'schedule_of_arrears');
   lines.push(`A detailed Schedule of Arrears${scheduleExhibit ? ` (Exhibit ${scheduleExhibit.label})` : ''} is attached to this pack, showing the period-by-period breakdown of rent due, payments received, and the running balance of arrears.`);
+  const lastRentDueDate = (input.arrears.items ?? []).reduce((latest, item) => {
+    const dueDate = item.due_date || item.period_start;
+    return /^\d{4}-\d{2}-\d{2}$/.test(dueDate) && dueDate > latest ? dueDate : latest;
+  }, '');
+  if (lastRentDueDate) {
+    lines.push(`The last rent due date listed in that schedule is ${formatUKDate(lastRentDueDate)}.`);
+  }
 
   return lines.join(' ');
 }

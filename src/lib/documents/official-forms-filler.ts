@@ -772,6 +772,7 @@ export interface CaseData {
   section_8_notice_date?: string;
   section_21_notice_date?: string;
   notice_served_date?: string;
+  notice_already_served?: boolean;
   notice_service_method?: string;  // REQUIRED for N5B: e.g. "First class post", "By hand"
   notice_service_date?: string;
   notice_service_time?: string;
@@ -972,6 +973,7 @@ export interface FormFillerOptions {
    * compatibility but will log a warning if used to flatten official forms.
    */
   flatten?: boolean;
+  leaveStatementUnsigned?: boolean;
 }
 
 // =============================================================================
@@ -1588,10 +1590,12 @@ export async function fillN5Form(data: CaseData, options: FormFillerOptions = {}
   setCheckbox(form, N5_CHECKBOXES.HRA_NO, true, ctx);
 
   // === STATEMENT OF TRUTH ===
-  setTextOptional(form, N5_FIELDS.STATEMENT_SIGNATURE, data.signatory_name, ctx);
+  if (!options.leaveStatementUnsigned) {
+    setTextOptional(form, N5_FIELDS.STATEMENT_SIGNATURE, data.signatory_name, ctx);
+  }
   setTextRequired(form, N5_FIELDS.SIGNATORY_NAME, data.signatory_name, ctx);
 
-  const n5StatementDate = getStatementDateParts(ctx, data.signature_date);
+  const n5StatementDate = options.leaveStatementUnsigned ? null : getStatementDateParts(ctx, data.signature_date);
   if (n5StatementDate) {
     setTextOptional(form, N5_FIELDS.STATEMENT_DATE_DD, n5StatementDate.day, ctx);
     setTextOptional(form, N5_FIELDS.STATEMENT_DATE_MM, n5StatementDate.month, ctx);
@@ -2800,7 +2804,10 @@ export async function fillN119Form(data: CaseData, options: FormFillerOptions = 
   // Notice served date - Q6 requires a complete, readable date
   // Day/month field: "DD Month" format (e.g., "19 January") - field is 88px wide
   // Year field: 2-digit year (e.g., "26") - field is only 22px wide
-  const noticeDate = workingData.section_8_notice_date || workingData.section_21_notice_date || workingData.notice_served_date;
+  const unverifiedEnglandService = workingData.jurisdiction === 'england' && typeof workingData.notice_already_served === 'boolean';
+  const noticeDate = unverifiedEnglandService
+    ? undefined
+    : workingData.section_8_notice_date || workingData.section_21_notice_date || workingData.notice_served_date;
   if (noticeDate) {
     try {
       const date = new Date(noticeDate);
@@ -2852,10 +2859,12 @@ export async function fillN119Form(data: CaseData, options: FormFillerOptions = 
   setTextOptional(form, N119_FIELDS.CLAIMANT_TYPE_DETAILS, 'Private landlord', ctx);
 
   // === STATEMENT OF TRUTH ===
-  setTextOptional(form, N119_FIELDS.STATEMENT_SIGNATURE, workingData.signatory_name, ctx);
+  if (!options.leaveStatementUnsigned) {
+    setTextOptional(form, N119_FIELDS.STATEMENT_SIGNATURE, workingData.signatory_name, ctx);
+  }
   setTextOptional(form, N119_FIELDS.SIGNATORY_NAME, workingData.signatory_name, ctx);
 
-  const n119StatementDate = getStatementDateParts(ctx, workingData.signature_date);
+  const n119StatementDate = options.leaveStatementUnsigned ? null : getStatementDateParts(ctx, workingData.signature_date);
   if (n119StatementDate) {
     setTextOptional(form, N119_FIELDS.STATEMENT_DATE_DD, n119StatementDate.day, ctx);
     setTextOptional(form, N119_FIELDS.STATEMENT_DATE_MM, n119StatementDate.month, ctx);

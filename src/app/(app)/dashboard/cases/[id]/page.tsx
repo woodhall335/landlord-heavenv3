@@ -818,6 +818,9 @@ export default function CaseDetailPage() {
 
     // Get final documents status from orderStatus
     const hasFinalDocs = orderStatus?.has_final_documents || false;
+    if (hasFinalDocs && requiresServedNoticeReview) {
+      return { label: 'Notice review required', badgeVariant: 'warning' as const };
+    }
 
     const displayInfo = deriveDisplayStatus({
       caseStatus: caseDetails.status,
@@ -1038,6 +1041,11 @@ export default function CaseDetailPage() {
     caseDetails?.collected_facts?.eviction_route ||
     caseDetails?.collected_facts?.route ||
     null;
+  const requiresServedNoticeReview =
+    caseDetails?.jurisdiction === 'england' &&
+    (effectiveRoute === 'section_8' || effectiveRoute === 'section8_notice') &&
+    orderStatus?.product_type === 'complete_pack' &&
+    caseDetails?.collected_facts?.notice_already_served === true;
   const isCompletePackUpgradeEligible =
     orderStatus?.paid === true &&
     orderStatus.product_type === 'notice_only' &&
@@ -1572,9 +1580,13 @@ export default function CaseDetailPage() {
             <div className="flex items-start gap-3">
               <div className="text-success text-2xl">✔</div>
               <div className="flex-1">
-                <h3 className="text-xl font-semibold text-charcoal">Payment received — your documents are ready</h3>
+                <h3 className="text-xl font-semibold text-charcoal">
+                  {requiresServedNoticeReview ? 'Court drafts available for review' : 'Payment received — your documents are ready'}
+                </h3>
                 <p className="text-gray-700 mt-1">
-                  Your purchase is complete. Download your documents from the &quot;Your Documents&quot; section below and follow the next steps.
+                  {requiresServedNoticeReview
+                    ? 'Check the notice the tenant received, proof of service and the filing deadline before signing or filing the court forms. Start with the Court Readiness Status.'
+                    : 'Your purchase is complete. Download your documents from the "Your Documents" section below and follow the next steps.'}
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">

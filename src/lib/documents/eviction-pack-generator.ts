@@ -1321,8 +1321,16 @@ function buildEnglandSection8PackSummaryData(params: {
       title: 'Check the notice the tenant received',
       detail: 'The service details were entered by the landlord. Check the actual notice and delivery evidence before using the court forms.',
       action: reportedServiceBeforeMay
-        ? 'Find the signed notice and proof of service. The reported date is before 1 May 2026. Check whether a claim was started in time, ordinarily no later than 31 July 2026. Use the original notice for a fresh claim only if an exception applies and the applicable deadline is still open.'
+        ? 'Find the signed notice and proof of service. The reported date is before 1 May 2026. Check whether a claim was started in time, ordinarily no later than 31 July 2026. If no claim was started in time and no exception applies, serve a fresh Form 3A before starting a new claim.'
         : 'Find the exact signed notice and any attachments sent to the tenant. Check the date, grounds and service record against those documents before filing.',
+    });
+  }
+  if (stage === 'stage2' && hasArrearsGrounds) {
+    complianceStatusItems.push({
+      severity: 'risk',
+      title: 'Update the rent account before filing',
+      detail: 'The pack uses the arrears recorded in the supplied rent account.',
+      action: 'Reconcile the schedule with actual rent charges and payments through the intended claim date before signing or filing.',
     });
   }
   const journeyData = buildSection8JourneyRenderData(stage);
@@ -3148,10 +3156,13 @@ async function generateEnglandOrWalesEvictionPack(
     // 3. o5 Claim Form (Section 8 only)
     // CRITICAL: Pass jurisdiction to select correct Wales/England forms
     const service = buildServiceContact({ ...evictionCase, ...caseData });
+    const reportedEnglandNotice = jurisdiction === 'england' && wizardFacts?.notice_already_served === true;
+    const formOptions = { leaveStatementUnsigned: jurisdiction === 'england' };
 
     const enrichedCaseData: CaseData = {
       ...caseData,
       jurisdiction, // Ensures Wales uses o5_WALES/o119_WALES forms, England uses n5-eng/n119-eng
+      notice_already_served: jurisdiction === 'england' ? reportedEnglandNotice : undefined,
       landlord_full_name: caseData.landlord_full_name || evictionCase.landlord_full_name,
       landlord_address: caseData.landlord_address || evictionCase.landlord_address,
       landlord_postcode: caseData.landlord_postcode || evictionCase.landlord_address_postcode,
@@ -3180,10 +3191,12 @@ async function generateEnglandOrWalesEvictionPack(
       service_email: service.service_email,
     };
 
-    const n5Pdf = await fillN5Form(enrichedCaseData);
+    const n5Pdf = await fillN5Form(enrichedCaseData, formOptions);
     documents.push({
-      title: 'Form N5 - Claim for Possession',
-      description: 'Official court claim form for possession proceedings',
+      title: reportedEnglandNotice ? 'Draft Form N5 - verify notice before filing' : 'Form N5 - Claim for Possession',
+      description: reportedEnglandNotice
+        ? 'Verify the notice, service evidence and filing deadline before signing or filing.'
+        : 'Official court claim form for possession proceedings',
       category: 'court_form',
       document_type: 'n5_claim',
       pdf: Buffer.from(n5Pdf),
@@ -3191,10 +3204,12 @@ async function generateEnglandOrWalesEvictionPack(
     });
 
     // 4. o119 Particulars of Claim (Section 8 only)
-    const n119Pdf = await fillN119Form(enrichedCaseData);
+    const n119Pdf = await fillN119Form(enrichedCaseData, formOptions);
     documents.push({
-      title: 'Form N119 - Particulars of Claim',
-      description: 'Detailed particulars supporting your possession claim',
+      title: reportedEnglandNotice ? 'Draft Form N119 - verify notice before filing' : 'Form N119 - Particulars of Claim',
+      description: reportedEnglandNotice
+        ? 'Check the notice particulars and reconcile the rent account before signing or filing.'
+        : 'Detailed particulars supporting your possession claim',
       category: 'court_form',
       document_type: 'n119_particulars',
       pdf: Buffer.from(n119Pdf),
